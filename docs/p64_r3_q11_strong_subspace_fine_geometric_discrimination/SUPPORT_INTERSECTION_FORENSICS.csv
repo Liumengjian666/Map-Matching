@@ -1,0 +1,10 @@
+case,stable_source_points,full_common,source_proposals_common_surface,fine_common,pairs_at_middle,known_protrusion_source_count,known_protrusions_full_common,known_protrusions_in_F2_all,known_protrusions_in_F2_union
+W1_-0.30,2956,3929,315,146,1319,,,,
+W1_+0.30,2956,4496,544,204,1219,,,,
+W2_-0.30,2765,1770,169,21,477,,,,
+W2_+0.30,2765,1607,127,16,511,,,,
+W3_-0.30,2716,4212,352,93,723,,,,
+W3_+0.30,2716,4062,423,137,893,,,,
+Hilti_55,398,516,240,38,90,,,,
+Control_detail,1393,1752,583,40,365,1094,459,4,899
+Control_flat,370,1235,153,65,307,,,,

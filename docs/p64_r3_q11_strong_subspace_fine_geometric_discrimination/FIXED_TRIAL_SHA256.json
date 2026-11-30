@@ -1,0 +1,33 @@
+{
+  "inputs": {
+    "/home/jian/p64_r3_q9_ws/run/pairs/W1/source.pcd": "95086a9d8e067b7186710d42a40ee4312b13c09c293289aa4886b7dfb0c3038f",
+    "/home/jian/p64_r3_q9_ws/run/pairs/W1/low_target.pcd": "e5caf9d214a97aa0270601282ec6eaf45a8f6a631b904248895552bc88aa6a4c",
+    "/home/jian/p64_r3_q9_ws/run/pairs/W1/dense_target.pcd": "b2240d358c81612e3d9c00d51f07a68196b06857aaf15c378adebef017227086",
+    "/home/jian/p64_r3_q9_ws/run/pairs/W2/source.pcd": "d6b98752927a32c904a83533b77ddc9f4067f1ca9f0206319e5c44b14fb726ad",
+    "/home/jian/p64_r3_q9_ws/run/pairs/W2/low_target.pcd": "137dd7f226fe25bfeaae8de2214317a08c7b274e73e57584910c3a2f62e8242b",
+    "/home/jian/p64_r3_q9_ws/run/pairs/W2/dense_target.pcd": "f46cc0104387cbd2e30813c82a71a1ad235b5bd85dfd8af4f3458c8e0a5fbf54",
+    "/home/jian/p64_r3_q9_ws/run/pairs/W3/source.pcd": "3911c3538a3d5c4e61097149b7086462e83445cf3ab256c7ed0a1b95dab6e3e7",
+    "/home/jian/p64_r3_q9_ws/run/pairs/W3/low_target.pcd": "7313b1ebe9df1e2ec55e2e430ebb3cc60078fa1b2a9b1ac82a8b6c019602c297",
+    "/home/jian/p64_r3_q9_ws/run/pairs/W3/dense_target.pcd": "651a06c8d05931a1ee300a0e0136e4a4333f8316417f316ff94993cc04ba7adf",
+    "/home/jian/p64_r3_q10_ws/run/q10b/clouds/scan_0055.pcd": "42058c1e98107b37d607d7698447903b7919b170c5cbbbdf05aac23f748ad6bc",
+    "/home/jian/p64_r3_q10_ws/run/r1/full_map/products/map.pcd": "889bc773f5995a6f7e23093c13b0a4e8d5afc2d0f40f1f54e2d77de4ec9a90b7",
+    "/home/jian/p64_r3_q10_ws/run/r1/full_map/products/geometry_map.pcd": "1d4db1481d2180a20ffcbacc61cebf82b968c392efcdd53b51474af08554ba7d",
+    "/home/jian/p64_r3_q11_ws/run/q11/final/synthetic_inputs/Control_detail_source.pcd": "e46c26a23d33314e914c2ca54a435936fb884a913d87938646cb1017bf7abcd3",
+    "/home/jian/p64_r3_q11_ws/run/q11/final/synthetic_inputs/Control_detail_map.pcd": "f392400766912242bf7217641ad8fa2c352193e602a6cbe5a95d96e13502a563",
+    "/home/jian/p64_r3_q11_ws/run/q11/final/synthetic_inputs/Control_flat_source.pcd": "be7d3948b219375a8a6db88b973e30dc81794d4df36d48845fda69b120140da0",
+    "/home/jian/p64_r3_q11_ws/run/q11/final/synthetic_inputs/Control_flat_map.pcd": "4b7ec098bacebe9e9f1230f5f2303b8f4434aa219d097584024b82e429fdb7a3"
+  },
+  "protocol": "fbbc0b9f2bff9e07178b0829acda9063ff45bff3958199115908c277690aad9e",
+  "tables": {
+    "CANDIDATE_GEOMETRIC_DIFFERENCE.csv": "2a737a83b9a57ff30b13d41f182bfc7c1010a0489d8e1d53c32926668e842a3a",
+    "CANDIDATE_RANKING_COMPARISON.csv": "2c7d74819defeb0a02909a2cd92f641fe5e5eaa5e5756d6aaa0d33e15ca63e35",
+    "DEGENERACY_EVENT_MANIFEST.csv": "7a0d11d3e8b828716a7fc586094eda2cd9a680c3595be58e469cf0f1798cfca8",
+    "FINE_STRUCTURE_EXTRACTION_ANALYSIS.csv": "c8ac75ac5eee298dd8d82e5c9f84c8bed6862372591e7adfca7fd63732d1cef9",
+    "INDEPENDENT_STRUCTURE_MATCHING.csv": "2aad9a3acfdd7ee072a25b281273e80b5762cb5ed9db0c76d197d95874056570",
+    "MODE_PRESERVING_REFINEMENT.csv": "97c0733d9c633f58279ea57eb7865bbf2be2297fa3bd6595cdf545403c4fc960",
+    "MODULE_ABLATION_RESULTS.csv": "152c6455b20eadc4ecf26dc936dcead6ff2402fa066bb055315da74f4245ce24",
+    "STRONG_DIRECTION_POINT_PRESERVATION.csv": "62dbbca06191807462ebbd8d93ad7ddea8ee0d4b6bfc4f8f265a77d1cd91f8bc",
+    "WEAK_SUBSPACE_HYPOTHESIS_GENERATION.csv": "542d97ef82e8afd2226192238735979f3e8152515995ab3732c1ecb985726cb1",
+    "runtime_breakdown.csv": "b1787be291d2d959bb2e1a2b0b9fde8ee26ee913c6443fc23b37c6a085ad6b45"
+  }
+}
