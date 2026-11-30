@@ -1,0 +1,48 @@
+Panels: []
+Visualization Manager:
+  Global Options:
+    Fixed Frame: map
+  Displays:
+    - Class: rviz/PointCloud2
+      Name: map
+      Topic: /r3_live/map
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: scan
+      Topic: /r3_live/scan
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: strong
+      Topic: /r3_live/strong
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: details
+      Topic: /r3_live/details
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: retained
+      Topic: /r3_live/retained
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: removed
+      Topic: /r3_live/removed
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: target_matches
+      Topic: /r3_live/target_matches
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/Path
+      Name: Trajectory
+      Topic: /r3_live/trajectory
+      Enabled: true
+    - Class: rviz/PoseArray
+      Name: Hypotheses
+      Topic: /r3_live/candidates
+      Enabled: true
