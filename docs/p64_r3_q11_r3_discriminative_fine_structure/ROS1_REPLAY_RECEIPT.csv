@@ -1,0 +1,2 @@
+source,frames,updates_per_scan_max,offline_live_xyz_max_m,output_topics
+Measured LiDAR and IMU bag without trajectory messages,100,1,0.0,/r3_live/map;/r3_live/scan;/r3_live/strong;/r3_live/details;/r3_live/retained;/r3_live/removed;/r3_live/target_matches;/r3_live/candidates;/r3_live/trajectory
