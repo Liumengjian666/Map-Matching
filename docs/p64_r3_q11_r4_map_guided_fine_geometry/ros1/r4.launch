@@ -1,0 +1,18 @@
+<launch>
+  <arg name="runner"/>
+  <arg name="map"/>
+  <arg name="cache"/>
+  <arg name="anchor"/>
+  <arg name="output"/>
+  <arg name="rviz" default="true"/>
+  <arg name="finish_after_scans" default="0"/>
+  <node pkg="p64_r3_r4_live" type="live.py" name="r4_live" output="screen">
+    <param name="runner" value="$(arg runner)"/>
+    <param name="map" value="$(arg map)"/>
+    <param name="cache" value="$(arg cache)"/>
+    <param name="anchor" value="$(arg anchor)"/>
+    <param name="output" value="$(arg output)"/>
+    <param name="finish_after_scans" value="$(arg finish_after_scans)" type="int"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="r4.rviz" args="-d $(find p64_r3_r4_live)/r4.rviz" />
+</launch>

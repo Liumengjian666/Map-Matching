@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>p64_r3_r4_live</name><version>0.1.0</version>
+  <description>R4 research NDT and IMU streaming frontend</description>
+  <maintainer email="research@example.org">P64 Research</maintainer><license>BSD-3-Clause</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>rospy</exec_depend><exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend><exec_depend>nav_msgs</exec_depend><exec_depend>rviz</exec_depend>
+</package>
