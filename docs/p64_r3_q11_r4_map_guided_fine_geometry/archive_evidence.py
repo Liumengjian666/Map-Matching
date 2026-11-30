@@ -11,7 +11,7 @@ online=read(run/'live_verified/track/trajectory.csv')
 offline=read(run/'refit/C/trajectory.csv')
 assert len(online)==len(offline)==100
 with (out/'ROS1_REPLAY_RECEIPT.csv').open('w') as f:
-    w=csv.writer(f)
+    w=csv.writer(f,lineterminator="\n")
     w.writerow(['frame','stamp_ns','translation_delta_m','max_state_matrix_element_delta','updates'])
     for a,b in zip(online,offline):
         assert a['stamp_ns']==b['stamp_ns'] and a['updates']==b['updates']
@@ -45,7 +45,7 @@ with (out/(p.name+'.gz')).open('wb') as dest:
     with gzip.GzipFile(filename='',fileobj=dest,mode='wb',mtime=0) as gz:
         gz.write(p.read_bytes())
 with p.open('w') as f:
-    w=csv.DictWriter(f,fieldnames=list(rows[0])+['archive_group_rows','csv_sampling_stride'])
+    w=csv.DictWriter(f,fieldnames=list(rows[0])+['archive_group_rows','csv_sampling_stride'],lineterminator="\n")
     w.writeheader()
     for g in by.values():
         stride=max(1,math.ceil(len(g)/120))
