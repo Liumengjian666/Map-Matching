@@ -1,0 +1,2 @@
+scope,status,reason
+corridor_localization,NOT_RUN,MISSING_DECODABLE_CORRIDOR_BAG_AND_LEICA_MERGED_MAP

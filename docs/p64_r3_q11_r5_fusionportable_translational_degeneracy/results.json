@@ -1,0 +1,64 @@
+{
+  "status": "BENCHMARK_BLOCKED_ON_PUBLIC_ASSETS",
+  "baseline": "e41e7a3fb9c200cf8874dfdb6de3935cbec0e434",
+  "reference": {
+    "scope": "AS_PUBLISHED_NO_ALIGNMENT_NO_PHYSICAL_ORIGIN_CERTIFICATION",
+    "official": {
+      "rows": 5727,
+      "first_ns": 1645005900402228355,
+      "last_ns": 1645006472980718613,
+      "duration_s": 572.578490258,
+      "median_interval_s": 0.0999999045
+    },
+    "paloc": {
+      "rows": 5724,
+      "first_ns": 1645005900600840000,
+      "last_ns": 1645006472882970000,
+      "duration_s": 572.28213,
+      "median_interval_s": 0.1
+    },
+    "time_tolerance_ms": 25,
+    "matched": 5724,
+    "median_abs_time_s": 0.0008505445,
+    "position_rmse_m": 0.11324149562623564,
+    "position_p95_m": 0.21430768921276974,
+    "position_max_m": 0.9008852817956586,
+    "rotation_rmse_deg": 0.8251290603091116,
+    "xyz_rmse_m": [
+      0.10787442309352682,
+      0.024562340647167776,
+      0.02415443221932615
+    ],
+    "relative_1s_pairs": 5713,
+    "relative_1s_position_difference_rmse_m": 0.04266881436434836,
+    "relative_1s_rotation_difference_rmse_deg": 0.530590383550804
+  },
+  "stream_extractor_fixture": {
+    "stream_exhausted": true,
+    "topics": {
+      "/stim300/imu/data_raw": {
+        "type": "sensor_msgs/Imu",
+        "count": 3,
+        "first_bag_ns": 1000000000,
+        "frame": "i",
+        "first_header_ns": 1000000000,
+        "last_bag_ns": 3000000000
+      },
+      "/os_cloud_node/points": {
+        "type": "sensor_msgs/PointCloud2",
+        "count": 3,
+        "first_bag_ns": 1000000000,
+        "frame": "l",
+        "first_header_ns": 1000000000,
+        "fields": [],
+        "is_bigendian": false,
+        "width": 0,
+        "height": 0,
+        "last_bag_ns": 3000000000
+      }
+    }
+  },
+  "corridor_baselines": "NOT_RUN",
+  "ros1_localization": "NOT_RUN",
+  "stable_project_modified": false
+}
