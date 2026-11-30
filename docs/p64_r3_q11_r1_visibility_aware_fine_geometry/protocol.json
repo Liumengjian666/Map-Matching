@@ -1,0 +1,20 @@
+{
+  "base": "4da0c22b4a44b3b402acdecb412bd9f36a73c732",
+  "synth_development_seed": 23017,
+  "synth_holdout_seeds": [72137, 90401],
+  "grid_m": [-0.5, -0.25, 0, 0.25, 0.5],
+  "beam_plane_support_radius_m": 0.085,
+  "beam_sigma_m": 0.018,
+  "beam_abs_gate_m": 0.034,
+  "conflict_extra_m": 0.018,
+  "geometry_clip_m": 0.12,
+  "min_comparable": 12,
+  "min_independent_blocks": 3,
+  "block_m": 0.22,
+  "minimum_block_mean_gain": 0.055,
+  "min_support_fraction": 0.08,
+  "strong_wall_clock_s": 1.25,
+  "heldout_hilti_frames": [108, 113, 119],
+  "cloud_pair_residual_model": "positive occupied first patch conditional on provenance; opaque observations are censored from paired decisions",
+  "continuous_policy": "Only an arm passing geometric qualification can replace native updates."
+}
