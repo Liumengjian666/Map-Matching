@@ -1,0 +1,3 @@
+slot,positive_pairs,actual_beam_joins,fine_grid_supported,coarse_grid_supported,both_supported,consistent_depth,median_agreed_return_error_m,confirmed_conflict,status
+0,100,100,67,6,6,2,0.30920032482960047,0,COVERAGE_UNKNOWN_NONBLOCKING
+19,118,118,62,3,3,3,0.06531100238182896,0,COVERAGE_UNKNOWN_NONBLOCKING
