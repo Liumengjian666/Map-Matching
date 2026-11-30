@@ -1,0 +1,9 @@
+arm,scope,scans,evaluated,position_rmse_m,rotation_rmse_deg,position_p95_m,position_max_m,replacements,maps_per_scan_max,reason
+A,EXECUTED_CAUSAL_Q11_R1_100_FRAMES,100,94,1.0907225710488706,30.220749577405247,2.002522438359408,2.1064314308692054,0,1,
+H,EXECUTED_CAUSAL_Q11_R1_100_FRAMES,100,94,0.17937651580891942,6.658199523442686,0.2957611686173858,0.4372270073802944,2,1,
+B,NOT_RUN_CONTINUOUS,,,,,,,,,No qualified real visibility or structure replacement; fixed-frame diagnostics are separate
+C,NOT_RUN_CONTINUOUS,,,,,,,,,No qualified real visibility or structure replacement; fixed-frame diagnostics are separate
+D,NOT_RUN_CONTINUOUS,,,,,,,,,No qualified real visibility or structure replacement; fixed-frame diagnostics are separate
+E,NOT_RUN_CONTINUOUS,,,,,,,,,No qualified real visibility or structure replacement; fixed-frame diagnostics are separate
+F,NOT_RUN_CONTINUOUS,,,,,,,,,No qualified real visibility or structure replacement; fixed-frame diagnostics are separate
+G,NOT_RUN_CONTINUOUS,,,,,,,,,No qualified real visibility or structure replacement; fixed-frame diagnostics are separate

@@ -1,0 +1,464 @@
+{
+  "start": "4da0c22b4a44b3b402acdecb412bd9f36a73c732",
+  "status": "NEED_FIRST_SURFACE_COVERAGE_QUALIFICATION",
+  "legacy": {
+    "V0": {
+      "correct": 4,
+      "cases": 6,
+      "weak_rmse_m": 0.29361249483538343
+    },
+    "V1": {
+      "correct": 6,
+      "cases": 6,
+      "weak_rmse_m": 0.034645944852208475
+    }
+  },
+  "real_ray_acceptances": {
+    "V2": 0,
+    "V3": 0,
+    "V5": 0
+  },
+  "real_confirmed_conflicts": 0,
+  "heldout": [
+    108,
+    113,
+    119
+  ],
+  "synthetic_positive_and_negative": [
+    {
+      "case": "C1",
+      "seed": "72137",
+      "arm": "V2",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "1181"
+    },
+    {
+      "case": "C1",
+      "seed": "72137",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "1181"
+    },
+    {
+      "case": "C1",
+      "seed": "72137",
+      "arm": "V5",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "1181"
+    },
+    {
+      "case": "C2",
+      "seed": "72137",
+      "arm": "V2",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C2",
+      "seed": "72137",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C2",
+      "seed": "72137",
+      "arm": "V5",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C3",
+      "seed": "72137",
+      "arm": "V2",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "2052"
+    },
+    {
+      "case": "C3",
+      "seed": "72137",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "2052"
+    },
+    {
+      "case": "C3",
+      "seed": "72137",
+      "arm": "V5",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "2052"
+    },
+    {
+      "case": "C4",
+      "seed": "72137",
+      "arm": "V2",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "1181"
+    },
+    {
+      "case": "C4",
+      "seed": "72137",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "1181"
+    },
+    {
+      "case": "C4",
+      "seed": "72137",
+      "arm": "V5",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "1181"
+    },
+    {
+      "case": "C5",
+      "seed": "72137",
+      "arm": "V2",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C5",
+      "seed": "72137",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C5",
+      "seed": "72137",
+      "arm": "V5",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C6",
+      "seed": "72137",
+      "arm": "V2",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "314"
+    },
+    {
+      "case": "C6",
+      "seed": "72137",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "314"
+    },
+    {
+      "case": "C6",
+      "seed": "72137",
+      "arm": "V5",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "314"
+    },
+    {
+      "case": "C7",
+      "seed": "72137",
+      "arm": "V2",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "800"
+    },
+    {
+      "case": "C7",
+      "seed": "72137",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "800"
+    },
+    {
+      "case": "C7",
+      "seed": "72137",
+      "arm": "V5",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "800"
+    },
+    {
+      "case": "C1",
+      "seed": "90401",
+      "arm": "V2",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "1185"
+    },
+    {
+      "case": "C1",
+      "seed": "90401",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "1185"
+    },
+    {
+      "case": "C1",
+      "seed": "90401",
+      "arm": "V5",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "1185"
+    },
+    {
+      "case": "C2",
+      "seed": "90401",
+      "arm": "V2",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C2",
+      "seed": "90401",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C2",
+      "seed": "90401",
+      "arm": "V5",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C3",
+      "seed": "90401",
+      "arm": "V2",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "2075"
+    },
+    {
+      "case": "C3",
+      "seed": "90401",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "2075"
+    },
+    {
+      "case": "C3",
+      "seed": "90401",
+      "arm": "V5",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "2075"
+    },
+    {
+      "case": "C4",
+      "seed": "90401",
+      "arm": "V2",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "1185"
+    },
+    {
+      "case": "C4",
+      "seed": "90401",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "1185"
+    },
+    {
+      "case": "C4",
+      "seed": "90401",
+      "arm": "V5",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "1185"
+    },
+    {
+      "case": "C5",
+      "seed": "90401",
+      "arm": "V2",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C5",
+      "seed": "90401",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C5",
+      "seed": "90401",
+      "arm": "V5",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "0"
+    },
+    {
+      "case": "C6",
+      "seed": "90401",
+      "arm": "V2",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "324"
+    },
+    {
+      "case": "C6",
+      "seed": "90401",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "324"
+    },
+    {
+      "case": "C6",
+      "seed": "90401",
+      "arm": "V5",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "324"
+    },
+    {
+      "case": "C7",
+      "seed": "90401",
+      "arm": "V2",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "787"
+    },
+    {
+      "case": "C7",
+      "seed": "90401",
+      "arm": "V3",
+      "selected": "",
+      "outcome": "AMBIGUOUS",
+      "offset_error_m": "",
+      "active_source_rays": "787"
+    },
+    {
+      "case": "C7",
+      "seed": "90401",
+      "arm": "V5",
+      "selected": "0",
+      "outcome": "SELECTED",
+      "offset_error_m": "0",
+      "active_source_rays": "787"
+    }
+  ],
+  "causal": [
+    {
+      "arm": "A",
+      "scope": "EXECUTED_CAUSAL_Q11_R1_100_FRAMES",
+      "scans": 100,
+      "evaluated": 94,
+      "position_rmse_m": 1.0907225710488706,
+      "rotation_rmse_deg": 30.220749577405247,
+      "position_p95_m": 2.002522438359408,
+      "position_max_m": 2.1064314308692054,
+      "replacements": 0,
+      "maps_per_scan_max": 1
+    },
+    {
+      "arm": "H",
+      "scope": "EXECUTED_CAUSAL_Q11_R1_100_FRAMES",
+      "scans": 100,
+      "evaluated": 94,
+      "position_rmse_m": 0.17937651580891942,
+      "rotation_rmse_deg": 6.658199523442686,
+      "position_p95_m": 0.2957611686173858,
+      "position_max_m": 0.4372270073802944,
+      "replacements": 2,
+      "maps_per_scan_max": 1
+    },
+    {
+      "arm": "B",
+      "scope": "NOT_RUN_CONTINUOUS",
+      "reason": "No qualified real visibility or structure replacement; fixed-frame diagnostics are separate"
+    },
+    {
+      "arm": "C",
+      "scope": "NOT_RUN_CONTINUOUS",
+      "reason": "No qualified real visibility or structure replacement; fixed-frame diagnostics are separate"
+    },
+    {
+      "arm": "D",
+      "scope": "NOT_RUN_CONTINUOUS",
+      "reason": "No qualified real visibility or structure replacement; fixed-frame diagnostics are separate"
+    },
+    {
+      "arm": "E",
+      "scope": "NOT_RUN_CONTINUOUS",
+      "reason": "No qualified real visibility or structure replacement; fixed-frame diagnostics are separate"
+    },
+    {
+      "arm": "F",
+      "scope": "NOT_RUN_CONTINUOUS",
+      "reason": "No qualified real visibility or structure replacement; fixed-frame diagnostics are separate"
+    },
+    {
+      "arm": "G",
+      "scope": "NOT_RUN_CONTINUOUS",
+      "reason": "No qualified real visibility or structure replacement; fixed-frame diagnostics are separate"
+    }
+  ],
+  "real_max_rss_kib": 994428
+}
