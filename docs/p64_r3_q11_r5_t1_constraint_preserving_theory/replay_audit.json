@@ -1,0 +1,23 @@
+{
+  "rows": 5723,
+  "truncated_frames": [
+    "5723"
+  ],
+  "first_frame": "0",
+  "last_frame": "5722",
+  "geometry_samples": 447,
+  "original_trajectory_sha256": "6761829651a95778c51bc53cc6e991b8add03da29e4f241078757800f6829fdd",
+  "native_elapsed_s": {
+    "mean": 0.34401479413943736,
+    "p95": 0.4906739665,
+    "max": 2.524033586
+  },
+  "observed_seconds": 572.17959315,
+  "stream_status": "READER_EOF_ERROR",
+  "log_wall": "32:54.21",
+  "update_counts": {
+    "1": 5723
+  },
+  "raw_point_times_audited": 9,
+  "total_t1_selection_arms": 201
+}

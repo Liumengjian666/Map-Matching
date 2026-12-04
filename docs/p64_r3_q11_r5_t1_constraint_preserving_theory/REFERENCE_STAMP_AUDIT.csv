@@ -1,0 +1,3 @@
+source,rows,first_s,last_s,median_spacing_ms,sampled_lidar_inside_span,median_nearest_lidar_ms,worst_nearest_lidar_ms,verified_physical_origin,map_world_transform
+official,5727,1645005900.4022284,1645006472.9807186,99.99990463256836,9,3.9069652557373047,7.405757904052734,UNVERIFIED,UNVERIFIED
+paloc,5724,1645005900.60084,1645006472.88297,100.00014305114746,8,3.1461715698242188,196.05374336242676,UNVERIFIED,UNVERIFIED

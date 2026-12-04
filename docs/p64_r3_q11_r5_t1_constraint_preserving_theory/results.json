@@ -1,0 +1,60 @@
+{
+  "task": "P64-R3-Q11-R5-T1-CONSTRAINT-PRESERVING-MULTIRESOLUTION-THEORY",
+  "verdict": "LOCAL_MODEL_VALIDATED_COMPRESSION_ADVANTAGE_NOT_ESTABLISHED",
+  "base": "37f81c9600400b40c3c55af79c3d69b32043c5d2",
+  "real_frames": [
+    0,
+    300,
+    1350,
+    1360,
+    1370,
+    1380,
+    1390,
+    1400,
+    1410
+  ],
+  "native_real_rematches": 201,
+  "native_real_converged": 201,
+  "local_fixed_optimizer_success": 199,
+  "local_requery_optimizer_success": 11,
+  "matched_relative_tolerance": {
+    "translation_m": 0.02,
+    "rotation_deg": 0.2
+  },
+  "fifty_percent_passing": {
+    "D1": 9,
+    "D2_45101": 8,
+    "D2_45102": 9,
+    "D2_45103": 9,
+    "D3": 1,
+    "D4": 7,
+    "D5": 9,
+    "D6": 1
+  },
+  "legacy_replay": {
+    "rows": 5723,
+    "truncated_frames": [
+      "5723"
+    ],
+    "first_frame": "0",
+    "last_frame": "5722",
+    "geometry_samples": 447,
+    "original_trajectory_sha256": "6761829651a95778c51bc53cc6e991b8add03da29e4f241078757800f6829fdd",
+    "native_elapsed_s": {
+      "mean": 0.34401479413943736,
+      "p95": 0.4906739665,
+      "max": 2.524033586
+    },
+    "observed_seconds": 572.17959315,
+    "stream_status": "READER_EOF_ERROR",
+    "log_wall": "32:54.21",
+    "update_counts": {
+      "1": 5723
+    },
+    "raw_point_times_audited": 9,
+    "total_t1_selection_arms": 201
+  },
+  "absolute_error_evaluation": "NOT_RUN_UNCERTIFIED_REFERENCE_CONTRACT",
+  "online_t1_selection": "NOT_RUN",
+  "stable_project_touched": false
+}
