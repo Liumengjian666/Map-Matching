@@ -1,0 +1,3 @@
+protocol,event,original_geometry_s,cache_geometry_s,candidate_modes,max_pose_element_difference,identical_submissions,qualification
+STATE_1.9,12,0.34937678100000003,0.22590818099999999,3,0.0,True,ENGINEERING_REPLAY_SHARED_MACHINE
+OPTIMIZER_1.9,12,0.40360064200000001,0.22153915499999999,3,0.0,True,ENGINEERING_REPLAY_SHARED_MACHINE

@@ -1,0 +1,7 @@
+case,d_m,epsilon_m,qualified,predicted_m2,worst_m2,correct,ambiguous,incorrect,status
+common_plane,0.0,0.012,1,0.0,0.0,0,101,0,NO_STRICT_CERTIFICATE
+true_bump,0.08,0.015,1,0.004,0.004,101,0,0,SUFFICIENT
+repeated_doors,0.0,0.015,1,0.0,0.0,0,101,0,NO_STRICT_CERTIFICATE
+noisy_detail,0.028,0.023,1,-0.000504,-0.0005039999999999999,81,0,20,NO_STRICT_CERTIFICATE
+indistinguishable,0.0,0.0,1,0.0,0.0,0,101,0,NO_STRICT_CERTIFICATE
+map_gap,0.08,0.015,0,,,,,,UNKNOWN

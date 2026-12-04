@@ -1,0 +1,3 @@
+export R5=run/corridor_complete T3=docs/p64_r3_q11_r5_t3_strong_fine_coupling OUT=run/t5_recovery BAG=/home/jian/下载/20220216_corridor_day.bag.7z
+export R1="$PWD/run/t2_regional/read/docs/p64_r3_q11_r5_t1_constraint_preserving_theory" R2="$PWD/run/t3_strong_fine/read/docs/p64_r3_q11_r5_t2_regional_objective_preservation" RH="$PWD/run/t2_regional/read/docs/p64_r3_q11_r5_fusionportable_translational_degeneracy"
+export PYTHONPATH="$R2:$R1:$RH:$PWD/docs/p64_r3_q11_r4_map_guided_fine_geometry:$PWD/run/t2_regional/read/docs/p64_r3_q11_strong_subspace_fine_geometric_discrimination:${PYTHONPATH:-}" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1

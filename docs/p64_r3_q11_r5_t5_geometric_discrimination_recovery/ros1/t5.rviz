@@ -1,0 +1,56 @@
+Panels: []
+Visualization Manager:
+  Global Options:
+    Fixed Frame: map
+  Displays:
+    - Class: rviz/PointCloud2
+      Name: map
+      Topic: /r4_live/map
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: scan
+      Topic: /r4_live/scan
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: strong
+      Topic: /r4_live/strong
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: details
+      Topic: /r4_live/details
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: retained
+      Topic: /r4_live/retained
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: removed
+      Topic: /r4_live/removed
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/PointCloud2
+      Name: target_matches
+      Topic: /r4_live/target_matches
+      Size (Pixels): 3
+      Enabled: true
+    - Class: rviz/Path
+      Name: Trajectory
+      Topic: /r4_live/trajectory
+      Enabled: true
+    - Class: rviz/Path
+      Name: Published reference coordinates
+      Topic: /r4_live/reference
+      Enabled: false
+    - Class: rviz/Marker
+      Name: Weak translation direction
+      Marker Topic: /r4_live/weak_axis
+      Enabled: true
+    - Class: rviz/PoseArray
+      Name: Hypotheses
+      Topic: /r4_live/candidates
+      Enabled: true

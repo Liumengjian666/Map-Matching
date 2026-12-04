@@ -1,0 +1,8 @@
+{
+  "scans": 24,
+  "observations": 24,
+  "first_imu": 20,
+  "max_elementwise_difference": 0.0,
+  "candidate_event_dirs": 21,
+  "graphical_rviz": "HEADLESS_ONLY"
+}
