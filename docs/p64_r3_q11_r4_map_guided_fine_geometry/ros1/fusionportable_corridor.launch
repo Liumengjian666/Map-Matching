@@ -1,0 +1,28 @@
+<launch>
+  <arg name="runner"/>
+  <arg name="map"/>
+  <arg name="cache"/>
+  <arg name="anchor"/>
+  <arg name="output"/>
+  <arg name="rviz" default="true"/>
+  <arg name="finish_after_scans" default="100"/>
+  <arg name="arm" default="R4_C"/>
+  <arg name="reference" default=""/>
+  <node pkg="p64_r3_r4_live" type="live.py" name="r4_live" output="screen">
+    <param name="runner" value="$(arg runner)"/>
+    <param name="map" value="$(arg map)"/>
+    <param name="cache" value="$(arg cache)"/>
+    <param name="anchor" value="$(arg anchor)"/>
+    <param name="output" value="$(arg output)"/>
+    <param name="arm" value="$(arg arm)"/>
+    <param name="reference" value="$(arg reference)" type="str"/>
+    <param name="finish_after_scans" value="$(arg finish_after_scans)" type="int"/>
+    <param name="start_ns" value="1645005900402228355" type="str"/>
+    <param name="imu_topic" value="/stim300/imu/data_raw"/>
+    <param name="lidar_topic" value="/os_cloud_node/points"/>
+    <param name="ouster_xyzi" value="true" type="bool"/>
+    <rosparam param="imu_quaternion_xyzw">[0.004028, -0.002505, 0.003725, 0.999982]</rosparam>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="r4_rviz"
+        args="-d $(find p64_r3_r4_live)/r4.rviz"/>
+</launch>

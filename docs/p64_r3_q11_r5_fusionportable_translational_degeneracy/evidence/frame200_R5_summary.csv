@@ -1,0 +1,2 @@
+query,source_points,observed,target_detail_ids,same_base_pair_ids,two_sided_ids,supported_difference_ids,unknown_ids,baseline,slots,modes,tiles_with_nearby_return,map_query_s,selection_refine_s,wall_s,status
+raw,185451,135051,6476,1401,97285,1259,50400,0,2,2,1,0.3097451060000367,0.3633927650000146,0.81164794700004,ABSTAIN

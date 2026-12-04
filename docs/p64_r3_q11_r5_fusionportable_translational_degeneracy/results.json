@@ -1,5 +1,5 @@
 {
-  "status": "BENCHMARK_BLOCKED_ON_PUBLIC_ASSETS",
+  "status": "VERIFIED_ARCHIVE_SHORT_BENCHMARK_COMPLETED_FULL_NATIVE_STREAM_RUNNING",
   "baseline": "e41e7a3fb9c200cf8874dfdb6de3935cbec0e434",
   "reference": {
     "scope": "AS_PUBLISHED_NO_ALIGNMENT_NO_PHYSICAL_ORIGIN_CERTIFICATION",
@@ -58,7 +58,96 @@
       }
     }
   },
-  "corridor_baselines": "NOT_RUN",
+  "map_member": {
+    "status": "RECOVERED_AND_CRC_VERIFIED_FROM_PARTIAL_ARCHIVE",
+    "path": "run/assets/leica/20220222_corridor/merged_scan.pcd",
+    "points": 27443149,
+    "bytes": 548867076,
+    "sha256": "b7c05bde58ab43619dd2290b3f8663dc9663f95fbd05dbd03c910bdfba800a63",
+    "coordinate_note": "map and references plotted as published; no transform or alignment applied"
+  },
+  "garden_archive": {
+    "path": "/home/jian/下载/20220126_garden-004.7z",
+    "bytes": 2820637267,
+    "sha256": "db46ae183b3fcb43aeeba4ccaa98ebdf08d0b5c81ea6651d442ac2d5a6c4b9a6",
+    "scope": "Leica map and station scans only; no query LiDAR or IMU rosbag"
+  },
+  "corridor_map_download": {
+    "path": "/home/jian/下载/未确认 139418.crdownload",
+    "received_bytes": 6792724471,
+    "expected_bytes": 13118034723,
+    "fraction": 0.517805,
+    "last_modified_local": "2026-12-02T22:59:42+08:00",
+    "writer_observed_at_2026_12_02_23_47": false
+  },
+  "disk_and_watcher": {
+    "root_free_bytes": 177989656576,
+    "usb_mounted": false,
+    "minimum_free_reserve_bytes": 200000000000,
+    "watcher_session": "current",
+    "watches_downloads_and_common_usb_mounts": true,
+    "writes_110_scan_output_beside_source_only_after_200_gib_reserve_check": true
+  },
+  "prcv_challenge_mirror": {
+    "status": "REJECTED_NO_LIDAR",
+    "source": "https://github.com/JokerJohn/PRCV-VSLAM-Challenge-2022",
+    "reason": "official challenge description marks 3D LiDAR as not provided"
+  },
+  "map_reference_overview": "docs/p64_r3_q11_r5_fusionportable_translational_degeneracy/figures/map_reference_overview.png",
+  "corridor_baselines": "NOT_RUN_NO_DECODABLE_QUERY_BAG",
   "ros1_localization": "NOT_RUN",
-  "stable_project_modified": false
+  "stable_project_modified": false,
+  "corridor_query_archive": {
+    "bytes": 32244197311,
+    "sha256": "764b06f65301164dd982bc030fc7c8d3a0d3abf01aa52474bd2d0d1225d38df3",
+    "member_crc_status": "PASSED",
+    "integrity_log": "run/corridor_complete/archive_integrity.log"
+  },
+  "corridor_preliminary_replay": {
+    "frames": 500,
+    "duration_s": 49.900380204,
+    "converged": 500,
+    "single_map_updates": 500,
+    "max_map_updates_per_scan": 1,
+    "minimum_association_fraction": 0.6585142704126035,
+    "median_association_fraction": 0.9609020492342517,
+    "zero_association_frames": 0,
+    "estimated_path_length_m": 46.89757218378401,
+    "maximum_position_delta_from_prior_replay_first_250_m": 0.0
+  },
+  "corridor_short_benchmark": {
+    "frames_per_arm": 500,
+    "completed_runs": 10,
+    "natural_screened_intervals": 0,
+    "minimum_weak_information_ratio": {
+      "N": 0.09337300222876904,
+      "R10": 0.024596011899637303,
+      "R5": 0.0011997158043211015
+    },
+    "R2_R4_natural_search_events": 0,
+    "ROS1_real_message_frames": 30,
+    "R5_frame200_two_mode_pair": {
+      "separation_m": 1.05,
+      "supported_difference_ids": 1259,
+      "D0_to_D5": "NO_CANDIDATE_ADMITTED"
+    }
+  },
+  "natural_extended_replay": {
+    "screened_frames": [
+      1350,
+      1410
+    ],
+    "sampled_every_frames": 10,
+    "window_seconds": [
+      135.0,
+      141.0
+    ],
+    "longitudinal_position_loss_confirmed": false,
+    "native_primary_peak_offset_m": 0,
+    "frame1350_secondary_peak_offset_m": -1.85,
+    "frame1350_secondary_relative_reward": 0.9445,
+    "frame1350_D5": "ABSTAIN",
+    "frame1350_D2_seeds_primary_admitted": 1,
+    "frame1350_D2_seeds_total": 5
+  }
 }

@@ -42,6 +42,14 @@ Visualization Manager:
       Name: Trajectory
       Topic: /r4_live/trajectory
       Enabled: true
+    - Class: rviz/Path
+      Name: Published reference coordinates
+      Topic: /r4_live/reference
+      Enabled: false
+    - Class: rviz/Marker
+      Name: Weak translation direction
+      Marker Topic: /r4_live/weak_axis
+      Enabled: true
     - Class: rviz/PoseArray
       Name: Hypotheses
       Topic: /r4_live/candidates

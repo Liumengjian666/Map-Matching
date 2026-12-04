@@ -1,0 +1,21 @@
+
+7-Zip [64] 16.02 : Copyright (c) 1999-2016 Igor Pavlov : 2016-05-21
+p7zip Version 16.02 (locale=C.UTF-8,Utf16=on,HugeFiles=on,64 bits,16 CPUs AMD Ryzen 7 5800H with Radeon Graphics          (A50F00),ASM,AES-NI)
+
+Scanning the drive for archives:
+1 file, 32244197311 bytes (31 GiB)
+
+Testing archive: /home/jian/下载/20220216_corridor_day.bag.7z
+--
+Path = /home/jian/下载/20220216_corridor_day.bag.7z
+Type = 7z
+Physical Size = 32244197311
+Headers Size = 202
+Method = LZMA2:24
+Solid = -
+Blocks = 1
+
+Everything is Ok
+
+Size:       104445029452
+Compressed: 32244197311

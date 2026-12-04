@@ -1,2 +1,2 @@
-protocol,status,reason
-N,NOT_RUN,NO_LOCALIZATION_ESTIMATOR_TRACE
+protocol,arm,start_frame,end_frame,evidence
+ALL,ALL,,,NO_ZERO_ASSOCIATION_EVENT

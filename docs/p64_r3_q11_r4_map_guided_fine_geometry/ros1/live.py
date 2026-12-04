@@ -16,10 +16,11 @@ from scipy.spatial.transform import Rotation
 import rospy
 from sensor_msgs.msg import PointCloud2, Imu
 from sensor_msgs import point_cloud2
-from geometry_msgs.msg import PoseArray, Pose, PoseStamped, TransformStamped
+from geometry_msgs.msg import Point, PoseArray, Pose, PoseStamped, TransformStamped
 import tf2_ros
 from nav_msgs.msg import Path as NavPath
 from std_msgs.msg import Header
+from visualization_msgs.msg import Marker
 
 HERE=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(HERE))
@@ -50,11 +51,22 @@ class Live:
         self.seen=0
         self.last_cb=0.
         self.stop_count=int(rospy.get_param("~finish_after_scans",0))
+        self.start_ns=int(rospy.get_param("~start_ns","0"))
+        self.imu_rotation=Rotation.from_quat(rospy.get_param("~imu_quaternion_xyzw",[0.,0.,0.,1.])).as_matrix()
+        self.ouster=rospy.get_param("~ouster_xyzi",False)
+        if self.ouster:
+            prefix=next(HERE.parent.glob("p64_r3_q11_r5_fusionportable*"))
+            sys.path.insert(0,str(prefix))
+            from prepare_prefix_replay import pointcloud_xyzi, write_pcd
+            self.read_scan=pointcloud_xyzi
+            self.write_scan=write_pcd
         self.sonar={}
         for key in ("map","scan","strong","details","retained","removed","target_matches"):
             self.sonar[key]=rospy.Publisher("~"+key,PointCloud2,queue_size=1,latch=key=="map")
         self.path_pub=rospy.Publisher("~trajectory",NavPath,queue_size=1,latch=True)
         self.cand_pub=rospy.Publisher("~candidates",PoseArray,queue_size=1)
+        self.weak_pub=rospy.Publisher("~weak_axis",Marker,queue_size=1)
+        self.ref_pub=rospy.Publisher("~reference",NavPath,queue_size=1,latch=True)
         self.path=NavPath(header=Header(frame_id="map"))
         self.tf=tf2_ros.TransformBroadcaster()
         self.socket=self.root/"worker.sock"
@@ -80,8 +92,19 @@ class Live:
         self.imuf=(self.ins/"imu.tsv").open("w",buffering=1)
         self.map=read_pcd(Path(rospy.get_param("~map")))
         self.publish_cloud("map",self.map,0)
-        rospy.Subscriber("/gpsimu_driver/imu_data",Imu,self.observe_imu,queue_size=1000)
-        rospy.Subscriber("/velodyne_points",PointCloud2,self.observe_scan,queue_size=300)
+        reference=rospy.get_param("~reference","")
+        if reference:
+            path=NavPath(header=Header(frame_id="map"))
+            for t,x,y,z,qx,qy,qz,qw in np.loadtxt(reference,ndmin=2):
+                pose=PoseStamped(header=Header(stamp=rospy.Time.from_sec(t),frame_id="map"))
+                pose.pose.position.x,pose.pose.position.y,pose.pose.position.z=x,y,z
+                pose.pose.orientation.x,pose.pose.orientation.y,pose.pose.orientation.z,pose.pose.orientation.w=qx,qy,qz,qw
+                path.poses.append(pose)
+            self.ref_pub.publish(path)
+        rospy.Subscriber(rospy.get_param("~imu_topic","/gpsimu_driver/imu_data"),
+                         Imu,self.observe_imu,queue_size=1000)
+        rospy.Subscriber(rospy.get_param("~lidar_topic","/velodyne_points"),
+                         PointCloud2,self.observe_scan,queue_size=30,buff_size=64*1024*1024)
         rospy.on_shutdown(self.close)
         self.reader=None
         self.headers=None
@@ -92,18 +115,29 @@ class Live:
         self.sonar[name].publish(msg)
 
     def observe_scan(self,msg):
-        data=np.array(list(point_cloud2.read_points(msg,("x","y","z"),skip_nans=True)))
+        ns=msg.header.stamp.to_nsec()
+        if ns<self.start_ns:
+            return
+        data=(self.read_scan(msg) if self.ouster else
+              np.array(list(point_cloud2.read_points(msg,("x","y","z"),skip_nans=True))))
         if len(data)<10:
             return
         with self.lock:
+            if self.stop_count and self.seen>=self.stop_count:
+                return
             self.seen+=1
-            self.scans.append((msg.header.stamp.to_nsec(),data))
+            self.scans.append((ns,data))
             self.last_cb=time.monotonic()
 
     def observe_imu(self,msg):
+        ns=msg.header.stamp.to_nsec()
+        if ns<self.start_ns:
+            return
         a,w=msg.linear_acceleration,msg.angular_velocity
         with self.lock:
-            self.imu.append((msg.header.stamp.to_nsec(),(a.x,a.y,a.z,w.x,w.y,w.z)))
+            accel=self.imu_rotation @ [a.x,a.y,a.z]
+            gyro=self.imu_rotation @ [w.x,w.y,w.z]
+            self.imu.append((ns,(*accel,*gyro)))
             self.last_cb=time.monotonic()
 
     def published(self):
@@ -141,6 +175,22 @@ class Live:
             if f.exists():
                 data=np.loadtxt(f,ndmin=2)
                 self.cand_pub.publish(PoseArray(header=entry.header,poses=[set_pose(v.reshape(4,4)) for v in data[:,4:]]))
+                axis_file=event/"axis.tsv"
+                pred_file=event/"pred.tsv"
+                if axis_file.is_file() and pred_file.is_file():
+                    axis=np.loadtxt(axis_file).ravel()[:3]
+                    direction=np.loadtxt(pred_file).reshape(4,4)[:3,:3]@axis
+                    norm=np.linalg.norm(direction)
+                    if norm>1e-6:
+                        start=T[:3,3]
+                        end=start+direction/norm
+                        marker=Marker(header=entry.header,ns="weak_translation",id=0,type=Marker.ARROW)
+                        marker.pose.orientation.w=1.
+                        marker.points=[Point(*start),Point(*end)]
+                        marker.scale.x,marker.scale.y,marker.scale.z=.04,.09,.15
+                        marker.color.r,marker.color.g,marker.color.a=1.,.5,1.
+                        marker.lifetime=rospy.Duration(1.)
+                        self.weak_pub.publish(marker)
                 for topic,name in (("details","matches_scan"),("retained","retained"),("removed","removed"),
                                    ("target_matches","matches_map"),("strong","strong")):
                     p=event/f"{name}.pcd"
@@ -173,10 +223,13 @@ class Live:
                     send=[]
             if ready:
                 file=self.ins/f"scan_{fed:04}.pcd"
-                pcd(file,points)
+                if self.ouster:
+                    self.write_scan(file,points)
+                else:
+                    pcd(file,points)
                 self.scan_by_ns[ns]=file
                 for i,imu in send:
-                    if i>self.last_imu_written:
+                    if i>self.last_imu_written and (not self.stop_count or fed+1<self.stop_count or i<=ns):
                         print(i,*imu,file=self.imuf)
                         self.last_imu_written=i
                 print(ns,file.name,file=self.sf)

@@ -1,0 +1,19 @@
+{
+  "frames": 110,
+  "frames_with_uniform_column_t_across_rings": 110,
+  "large_positive_jumps_per_first_ring": {
+    "2": 107,
+    "3": 3
+  },
+  "jump_ns_min_max": [
+    294872306,
+    950054880
+  ],
+  "diagnostic_subtraction_per_jump_ns": 950000000,
+  "resulting_span_ns_min_median_max": [
+    -850124380,
+    99937005.0,
+    100362290
+  ],
+  "applied_in_replay": false
+}

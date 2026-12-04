@@ -4,8 +4,10 @@ paloc_corridor_day.txt,COMPLETE,831557,831557,13c52a711eb4ac9995cc31886f80f8e222
 body_imu.yaml,COMPLETE,775,775,59bd4b974b87b95705a126ae826c74302f7ce689fedf9980f82f18525d985a5d,https://drive.google.com/file/d/1f3pukeVADIOyv9_lWCx4xaPP53lXrHIy/view,
 ouster00_imu.yaml,COMPLETE,415,415,f7b91dec9aa3f3b394c0b14bf6d5584a7ebbfddaa3664199151ef5a83ff66158,https://drive.google.com/file/d/12r2Y8r2q3TZW2mxwSdW3KScFzDBYvMev/view,
 ouster00.yaml,COMPLETE,2055,2055,73fae39a5efa8fca9373f27a3bd9226856319faf0406d70439861780f35e7d77,https://drive.google.com/file/d/1l-wV1aueEvPLpVU5wWAkQUW5jYSvQcMa/view,
-20220216_corridor_day.bag.7z,PARTIAL_RANGES,32244197311,9437248,,https://drive.google.com/file/d/1RI3nHok-IEvqRF2XHk8P6-3A1-YdPe0Z/view,"metadata and one 8 MiB payload range, no decodable prefix"
-20220222_corridor.7z,METADATA_ONLY,13118034723,1048640,,https://drive.google.com/file/d/1JHQahl4jgcTUADRGBMJPgNRbZn4m8CrO/view,no complete map member
-merged_scan.pcd,NOT_ACQUIRED,548867076,0,,https://drive.google.com/file/d/1JHQahl4jgcTUADRGBMJPgNRbZn4m8CrO/view,CRC 6ADBA54B per archive directory
-20220216_corridor_day.bag,NOT_ACQUIRED,104445029452,0,,https://drive.google.com/file/d/1RI3nHok-IEvqRF2XHk8P6-3A1-YdPe0Z/view,CRC BAE23A82 per archive directory
+20220216_corridor_day.bag.7z,DOWNLOADED_CRC_VERIFIED_SHA256_RECORDED,32244197311,32244197311,764b06f65301164dd982bc030fc7c8d3a0d3abf01aa52474bd2d0d1225d38df3,https://drive.google.com/file/d/1RI3nHok-IEvqRF2XHk8P6-3A1-YdPe0Z/view,7-Zip full member test passed; SHA-256 computed locally
+20220222_corridor.7z,PARTIAL_DOWNLOAD_STALLED_NO_WRITER,13118034723,6792724471,,https://drive.google.com/file/d/1JHQahl4jgcTUADRGBMJPgNRbZn4m8CrO/view,partial Chrome download at 51.8%; last write 2026-12-02 22:59:42 CST; no writer observed at 23:55 CST
+merged_scan.pcd,RECOVERED_AND_CRC_VERIFIED,548867076,548867076,b7c05bde58ab43619dd2290b3f8663dc9663f95fbd05dbd03c910bdfba800a63,https://drive.google.com/file/d/1JHQahl4jgcTUADRGBMJPgNRbZn4m8CrO/view,extracted from the first compressed block using official archive directory; member CRC 6ADBA54B passed
+20220216_corridor_day.bag,MEMBER_CRC_VERIFIED,104445029452,104445029452,,https://drive.google.com/file/d/1RI3nHok-IEvqRF2XHk8P6-3A1-YdPe0Z/view,Streamed from archive; 7-Zip member CRC BAE23A82 verified by test
 47 Leica station PCDs and transformation.yaml,METADATA_ONLY,,0,,https://drive.google.com/file/d/1JHQahl4jgcTUADRGBMJPgNRbZn4m8CrO/view,member directory verified
+20220126_garden-004.7z,COMPLETE_MAP_ONLY,2820637267,2820637267,db46ae183b3fcb43aeeba4ccaa98ebdf08d0b5c81ea6651d442ac2d5a6c4b9a6,https://fusionportable.github.io/dataset/fusionportable/,local archive contains merged Leica map; eight station scans; transformation.yaml and previews; no LiDAR/IMU query bag
+PRCV_corridor_challenge_bag,REJECTED_NO_3D_LIDAR,,,,https://github.com/JokerJohn/PRCV-VSLAM-Challenge-2022,official challenge README states 3D LiDAR is not provided; not a valid NDT query input

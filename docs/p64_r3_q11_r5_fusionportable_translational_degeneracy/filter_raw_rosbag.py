@@ -52,57 +52,58 @@ def unpack(compression, data):
         return roslz4.decompress(data)
     raise ValueError(f"unsupported ROS chunk compression {compression!r}")
 
-def keep(stream, output, topics, scan_limit):
+def messages(stream, topics):
     if exact(stream,len(MAGIC)) != MAGIC:
         raise ValueError("expected ROS bag v2 stream")
     connections = {}
+    for header, data in records(stream):
+        if header[b"op"] != b"\x05":
+            continue
+        chunk = unpack(header[b"compression"],data)
+        if len(chunk) != UINT.unpack(header[b"size"])[0]:
+            raise ValueError("uncompressed chunk size mismatch")
+        for rec, raw in records(io.BytesIO(chunk)):
+            op = rec[b"op"]
+            if op not in (b"\x07", b"\x02"):
+                continue
+            cid = UINT.unpack(rec[b"conn"])[0]
+            if op == b"\x07":
+                meta = fields(raw)
+                topic = rec[b"topic"].decode()
+                dtype = meta[b"type"].decode()
+                connections[cid] = (topic, dtype, meta)
+                continue
+            topic,dtype,meta = connections[cid]
+            if topic not in topics or dtype not in TYPES:
+                continue
+            yield topic, dtype, meta, rec, raw
+
+
+def keep(stream, output, topics, scan_limit):
     stats = {}
     remaining = scan_limit
     complete = True
     with rosbag.Bag(str(output),"w",compression="lz4") as bag:
-        for header, data in records(stream):
-            if header[b"op"] != b"\x05":
-                continue
-            chunk = unpack(header[b"compression"],data)
-            if len(chunk) != UINT.unpack(header[b"size"])[0]:
-                raise ValueError("uncompressed chunk size mismatch")
-            for rec, raw in records(io.BytesIO(chunk)):
-                op = rec[b"op"]
-                if op not in (b"\x07", b"\x02"):
-                    continue
-                cid = UINT.unpack(rec[b"conn"])[0]
-                if op == b"\x07":
-                    meta = fields(raw)
-                    topic = rec[b"topic"].decode()
-                    dtype = meta[b"type"].decode()
-                    connections[cid] = (topic, dtype, meta)
-                    continue
-                topic,dtype,meta = connections[cid]
-                if topic not in topics or dtype not in TYPES:
-                    continue
-                seconds,nanosecs = struct.unpack("<II",rec[b"time"])
-                stamp = rospy.Time(seconds,nanosecs)
-                msg = TYPES[dtype]()
+        for topic, dtype, meta, rec, raw in messages(stream, topics):
+            seconds,nanosecs = struct.unpack("<II",rec[b"time"])
+            stamp = rospy.Time(seconds,nanosecs)
+            msg = TYPES[dtype]()
+            if dtype == "sensor_msgs/PointCloud2" or topic not in stats:
+                msg.deserialize(raw)
+            item = stats.setdefault(topic,dict(type=dtype,count=0,first_bag_ns=stamp.to_nsec()))
+            if "frame" not in item:
+                item.update(frame=msg.header.frame_id,first_header_ns=msg.header.stamp.to_nsec())
                 if dtype == "sensor_msgs/PointCloud2":
-                    msg.deserialize(raw)
-                elif topic not in stats:
-                    msg.deserialize(raw)
-                item = stats.setdefault(topic,dict(type=dtype,count=0,first_bag_ns=stamp.to_nsec()))
-                if "frame" not in item:
-                    item.update(frame=msg.header.frame_id,first_header_ns=msg.header.stamp.to_nsec())
-                    if dtype == "sensor_msgs/PointCloud2":
-                        item.update(fields=[(f.name,f.offset,f.datatype,f.count) for f in msg.fields],
-                                    is_bigendian=msg.is_bigendian,width=msg.width,height=msg.height)
-                bag.write(topic, (dtype,raw,meta[b"md5sum"].decode(),0,TYPES[dtype]), t=stamp, raw=True)
-                item["count"] += 1
-                item["last_bag_ns"] = stamp.to_nsec()
-                if scan_limit and dtype == "sensor_msgs/PointCloud2":
-                    remaining -= 1
-                    if not remaining:
-                        complete = False
-                        break
-            if not complete:
-                break
+                    item.update(fields=[(f.name,f.offset,f.datatype,f.count) for f in msg.fields],
+                                is_bigendian=msg.is_bigendian,width=msg.width,height=msg.height)
+            bag.write(topic, (dtype,raw,meta[b"md5sum"].decode(),0,TYPES[dtype]), t=stamp, raw=True)
+            item["count"] += 1
+            item["last_bag_ns"] = stamp.to_nsec()
+            if scan_limit and dtype == "sensor_msgs/PointCloud2":
+                remaining -= 1
+                if not remaining:
+                    complete = False
+                    break
     if not stats or any(topic not in stats for topic in topics):
         raise ValueError(f"required topic absent: {sorted(set(topics)-set(stats))}")
     return dict(stream_exhausted=complete,topics=stats)
@@ -113,10 +114,23 @@ if __name__=="__main__":
     p.add_argument("--lidar",default="/os_cloud_node/points")
     p.add_argument("--imu",default="/stim300/imu/data_raw")
     p.add_argument("--limit",type=int,default=0,help="0 consumes full stream")
+    p.add_argument("--drain-after-limit",action="store_true",
+                   help="drain stdin to EOF after writing the requested LiDAR prefix so an upstream archive extractor can verify the complete member")
     a=p.parse_args()
     temporary=a.out.with_name(a.out.name+".partial")
-    if a.out.exists() or temporary.exists() or a.limit < 0:
+    if a.out.exists() or temporary.exists() or a.limit < 0 or (a.drain_after_limit and a.limit == 0):
         p.error("choose a new output path and nonnegative scan limit")
     receipt=keep(sys.stdin.buffer,temporary,(a.lidar,a.imu),a.limit)
+    if a.drain_after_limit:
+        drained=0
+        while True:
+            block=sys.stdin.buffer.read(8*1024*1024)
+            if not block:
+                break
+            drained+=len(block)
+        receipt["source_stream_drained_after_limit"] = True
+        receipt["source_bytes_drained_after_limit"] = drained
+    else:
+        receipt["source_stream_drained_after_limit"] = False
     temporary.rename(a.out)
     print(json.dumps(receipt, indent=2))

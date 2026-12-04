@@ -86,7 +86,7 @@ def map_difference(bank,poses,w,source,pred,mode,rewards):
     return all_,f,stable,physical,spread,priorities/np.maximum(stable,1),base_similar,perf_counter()-t
 
 
-def pool_select(p,valid,priority,physical):
+def pool_select(p,valid,priority,physical,random_seed=45101):
     s=np.flatnonzero(valid)
     masks={"D0":s}
     if len(s)<4:
@@ -94,7 +94,7 @@ def pool_select(p,valid,priority,physical):
     k=len(s)//2
     order=np.argsort(-priority[s],kind="stable")[:k]
     lab=blocks(p[s],.55)
-    masks.update(D1=s[voxel(p[s],k)],D2=s[quota_random(lab,order,np.random.default_rng(45101))],
+    masks.update(D1=s[voxel(p[s],k)],D2=s[quota_random(lab,order,np.random.default_rng(random_seed))],
                  D3=s[order])
     if (physical[s]>0).sum()>=8:
         quotas=np.bincount(lab[order],minlength=lab.max()+1)
@@ -108,7 +108,7 @@ def pool_select(p,valid,priority,physical):
     return masks
 
 
-def choose(event,scan,bank,enabled="D0",query="raw",audit=False):
+def choose(event,scan,bank,enabled="D0",query="raw",audit=False,random_seed=45101):
     t0=perf_counter()
     table=np.loadtxt(event/"slots.tsv",ndmin=2)
     mode=table[:,0].astype(int)
@@ -130,7 +130,7 @@ def choose(event,scan,bank,enabled="D0",query="raw",audit=False):
     # Frozen source-side presence and constant weights. Both candidates must
     # explain the same IDs for any comparison; require only one fine label.
     on=detail.any(0)
-    masks=pool_select(p,legal&on,priority,physical)
+    masks=pool_select(p,legal&on,priority,physical,random_seed)
     w=np.ones(len(p))
     tsel=perf_counter()
     ranking=[];pairs=[];corr=[]
