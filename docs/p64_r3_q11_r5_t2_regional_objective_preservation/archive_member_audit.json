@@ -1,0 +1,18 @@
+{
+  "test_member_only": "CLEAN_EOF",
+  "test_member_with_original_trailer": "EOFError: Compressed file ended before the end-of-stream marker was reached",
+  "archive_bytes": 32244197311,
+  "packed_from": 32,
+  "packed_to_exclusive": 32244197141,
+  "raw_decoder_end_marker": 32244197140,
+  "decoded_bag_size": 104445029452,
+  "next_header_offset": 32244197141,
+  "trailing_container_bytes": 170,
+  "blocks": 562069,
+  "dictionary_resets": [
+    [
+      32,
+      0
+    ]
+  ]
+}

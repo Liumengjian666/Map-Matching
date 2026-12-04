@@ -1,0 +1,2 @@
+frame,mode,points,zero_weights,reward_abs,gradient_max_abs,hessian_max_abs
+1350,scalar,7,1,0.0,0.0,1.8189894035458565e-12

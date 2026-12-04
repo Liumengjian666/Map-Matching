@@ -1,0 +1,9 @@
+{
+  "messages": {
+    "/stim300/imu/data_raw": 114567,
+    "/os_cloud_node/points": 5730
+  },
+  "compressed_bytes": 32244197109,
+  "exhausted": true,
+  "clean_ros_parser_eof": true
+}

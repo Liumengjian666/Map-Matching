@@ -1,0 +1,26 @@
+{
+  "raw_scans": 5730,
+  "imu_messages": 114567,
+  "clock_status": "RAW_HEADERS_STRICTLY_MONOTONE",
+  "median_scan_period_ms": 99.999754,
+  "median_imu_period_ms": 4.999708,
+  "median_nearest_imu_header_ms": 1.312921,
+  "nearest_imu_header_p95_ms": 2.3822641,
+  "median_bag_minus_scan_header_ms": 25.2123685,
+  "plausible_point_timing_rows": 5589,
+  "quarantined_point_timing_rows": 141,
+  "replay_exact_timestamps": 5723,
+  "replay_rows": 5723,
+  "raw_headers_before_replay": [
+    1645005900006009931,
+    1645005900106327421,
+    1645005900206150335,
+    1645005900307013420
+  ],
+  "raw_headers_after_replay": [
+    1645006472684318580,
+    1645006472785902892,
+    1645006472884385956
+  ],
+  "note": "Header proximity does not certify clock offset or scan anchoring"
+}

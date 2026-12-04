@@ -1,0 +1,73 @@
+{
+  "task": "P64-R3-Q11-R5-T2-MULTIRESOLUTION-REGIONAL-OBJECTIVE-PRESERVATION",
+  "baseline": "4b7e78bb88e58ee4e1752fcaaf9093c6d4811f4d",
+  "real_frame_count": 10,
+  "rematches": 1290,
+  "native_pose_contract": "RELATIVE_ONLY",
+  "sensor_scans_scanned": 5730,
+  "sensor_status": {
+    "PLAUSIBLE": 5589,
+    "QUARANTINED": 141
+  },
+  "complete_sensor_parser_verified": true,
+  "fine_rows": 354,
+  "fine_admitted_offline": 79,
+  "online": "NOT_RUN",
+  "gates": {
+    "A": "PASS_WEIGHTED_NATIVE_EQUIVALENCE",
+    "B": "PASS_FINITE_POSE_REPRESENTATION",
+    "C": "PARTIAL_HELDOUT_OBJECTIVE_RETAINED_REMATCH_NOT_STABLE",
+    "D": "FAIL_SPARSE_COARSE_POSE_RETENTION",
+    "E": "OFFLINE_R4_RAN_ON_DEVELOPMENT_AND_HELDOUT_ONLINE_NOT_RUN"
+  },
+  "candidate_coverage": {
+    "DEVELOPMENT:M0_NATIVE": [
+      5,
+      6
+    ],
+    "DEVELOPMENT:M1_COARSE": [
+      4,
+      6
+    ],
+    "DEVELOPMENT:M2_COARSER_SOURCE": [
+      6,
+      6
+    ],
+    "DEVELOPMENT:M3_COARSE_REPRESENTATIVES": [
+      6,
+      6
+    ],
+    "DEVELOPMENT:M4_NATIVE_REVERIFY_WITH_BASE": [
+      6,
+      6
+    ],
+    "DEVELOPMENT:M4_FULL_COARSE_GUARD": [
+      6,
+      6
+    ],
+    "HELDOUT:M0_NATIVE": [
+      6,
+      6
+    ],
+    "HELDOUT:M1_COARSE": [
+      6,
+      6
+    ],
+    "HELDOUT:M2_COARSER_SOURCE": [
+      6,
+      6
+    ],
+    "HELDOUT:M3_COARSE_REPRESENTATIVES": [
+      6,
+      6
+    ],
+    "HELDOUT:M4_NATIVE_REVERIFY_WITH_BASE": [
+      6,
+      6
+    ],
+    "HELDOUT:M4_FULL_COARSE_GUARD": [
+      6,
+      6
+    ]
+  }
+}

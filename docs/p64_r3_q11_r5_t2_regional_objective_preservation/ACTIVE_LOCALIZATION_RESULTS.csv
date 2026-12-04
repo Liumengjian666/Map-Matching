@@ -1,0 +1,4 @@
+arm,status,scans,reason
+FROZEN_R5_NDT_IMU_UKF,INHERITED_REAL_REPLAY,5723,Verified previous continuous estimates
+T2_REGIONAL_WEIGHTED,NOT_RUN,0,Sparse rematch and coarse candidate gate not met
+R4_REFINEMENT_FIXED_T2_BANKS,RAN_FIXED_SCANS_ONLY,0,Offline pose outputs; zero filter submissions by design
