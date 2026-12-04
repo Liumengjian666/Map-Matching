@@ -1,0 +1,1 @@
+200 sampled controls plus stationary and constrained endpoint cases. Maximum excess cost 2.77556e-17

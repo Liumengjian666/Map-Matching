@@ -1,0 +1,31 @@
+{
+  "imu_topics": {
+    "/stim300/imu/data_raw": 5993,
+    "/stereo/davis_left/imu/data_raw": 29927,
+    "/stereo/davis_right/imu/data_raw": 29912,
+    "/os_cloud_node/imu/data_raw": 2997
+  },
+  "duration_s": 30.0,
+  "status": "GYRO_NORM_NO_REFERENCE_FIT",
+  "first_header_difference_s": 0.011172294616699219,
+  "estimates": [
+    {
+      "begin_s": 1.0,
+      "end_s": 10.0,
+      "ouster_plus_lag_to_stim_s": 0.07299999999999998,
+      "r": 0.9665983253480612
+    },
+    {
+      "begin_s": 10.0,
+      "end_s": 20.0,
+      "ouster_plus_lag_to_stim_s": 0.07299999999999998,
+      "r": 0.9596907225651602
+    },
+    {
+      "begin_s": 20.0,
+      "end_s": 29.0,
+      "ouster_plus_lag_to_stim_s": 0.08199999999999999,
+      "r": 0.9223419820060962
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+reference,check,points,matched,median_signed_ms,p95_abs_ms,x_rms_m,yz_rms_m,rotation_rms_deg,rpe_translation_rms_m,rpe_rotation_rms_deg
+official,published_header,5727,5726,-3.8503408432006836,6.851613521575928,,,,,
+official,header_plus_plausible_span,5727,5586,-3.7369728088378906,4.43112850189209,,,,,
+paloc,published_header,5724,5724,-3.1774044036865234,8.176684379577635,,,,,
+paloc,header_plus_plausible_span,5724,5583,-2.9790401458740234,5.986928939819331,,,,,
+official_vs_paloc,unfitted_published_pose_difference,5724,5724,,,0.10760042573922013,0.03447757224908504,0.8246387688923137,0.042504496291783475,0.529652294271562

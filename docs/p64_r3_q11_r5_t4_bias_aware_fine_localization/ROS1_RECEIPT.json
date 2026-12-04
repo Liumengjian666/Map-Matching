@@ -1,0 +1,15 @@
+{
+  "scans": 24,
+  "updates": 24,
+  "first_frame_imus": 20,
+  "max_pose_element_difference_from_file_replay": 0.0,
+  "candidate_event_dirs": 21,
+  "visualization_assets": {
+    "strong": 20,
+    "retained": 20,
+    "removed": 20,
+    "matches_scan": 20,
+    "matches_map": 20
+  },
+  "graphical_rviz_test": "NOT_RUN_HEADLESS"
+}
