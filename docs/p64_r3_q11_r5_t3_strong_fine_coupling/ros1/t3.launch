@@ -1,0 +1,28 @@
+<launch>
+  <arg name="runner"/>
+  <arg name="map"/>
+  <arg name="tile"/>
+  <arg name="cache"/>
+  <arg name="anchor"/>
+  <arg name="output"/>
+  <arg name="start_ns" default="1645006047002201113"/>
+  <arg name="finish_after_scans" default="24"/>
+  <arg name="arm" default="T3_D"/>
+  <arg name="rviz" default="true"/>
+  <node pkg="p64_t3_replay" type="live_t3.py" name="r4_live" output="screen">
+    <env name="T3_FINE_TILE" value="$(arg tile)"/>
+    <param name="runner" value="$(arg runner)"/>
+    <param name="map" value="$(arg map)"/>
+    <param name="anchor" value="$(arg anchor)"/>
+    <param name="cache" value="$(arg cache)"/>
+    <param name="output" value="$(arg output)"/>
+    <param name="arm" value="$(arg arm)"/>
+    <param name="start_ns" value="$(arg start_ns)" type="str"/>
+    <param name="finish_after_scans" value="$(arg finish_after_scans)" type="int"/>
+    <param name="imu_topic" value="/stim300/imu/data_raw"/>
+    <param name="lidar_topic" value="/os_cloud_node/points"/>
+    <param name="ouster_xyzi" value="true"/>
+    <rosparam param="imu_quaternion_xyzw">[0.004028, -0.002505, 0.003725, 0.999982]</rosparam>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="t3_rviz" args="-d $(find p64_t3_replay)/t3.rviz"/>
+</launch>

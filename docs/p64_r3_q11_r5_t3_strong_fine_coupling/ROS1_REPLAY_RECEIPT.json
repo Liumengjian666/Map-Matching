@@ -1,0 +1,8 @@
+{
+  "ros_scans": 24,
+  "max_updates": 1,
+  "exact_sensor_header_matches": 24,
+  "matrix_max_abs": 0.0,
+  "algorithm": "REAL_CAUSAL_BACKEND_T3_D_ROS1_REPACKED_PUBLIC_SENSOR_MESSAGES",
+  "rviz_headless": true
+}
