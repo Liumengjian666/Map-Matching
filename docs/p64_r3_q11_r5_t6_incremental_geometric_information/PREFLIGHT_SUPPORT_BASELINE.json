@@ -1,0 +1,29 @@
+[
+  {
+    "radius": 0.1,
+    "source": 9855,
+    "few_neighbors_A": 9773,
+    "few_neighbors_B": 9359,
+    "common": 0,
+    "A": 0,
+    "B": 0
+  },
+  {
+    "radius": 0.16,
+    "source": 9855,
+    "few_neighbors_A": 9675,
+    "few_neighbors_B": 9265,
+    "common": 0,
+    "A": 27,
+    "B": 25
+  },
+  {
+    "radius": 0.24,
+    "source": 9855,
+    "few_neighbors_A": 1927,
+    "few_neighbors_B": 1634,
+    "common": 1089,
+    "A": 2417,
+    "B": 2243
+  }
+]
