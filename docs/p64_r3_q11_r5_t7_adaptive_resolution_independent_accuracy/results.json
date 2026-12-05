@@ -1,0 +1,14 @@
+{
+  "base": "A1_FINE",
+  "base_weak_frame_median_m": 0.021061548645755736,
+  "adaptive_weak_frame_median_m": 0.022847528436636788,
+  "relative_median_improvement": -0.08479812291680447,
+  "regions_better": 3,
+  "gate_b": false,
+  "gate_c": "DEVELOPMENT_PROXY_ONLY_SHARED_WITH_COARSE",
+  "gate_d": "DIRECTIONAL_CONTROLS_ONLY",
+  "heldout": 12,
+  "local_repair": "REUSED_SAMPLES",
+  "fusionportable_absolute": "NOT_QUALIFIED",
+  "causal_runs": 25
+}
