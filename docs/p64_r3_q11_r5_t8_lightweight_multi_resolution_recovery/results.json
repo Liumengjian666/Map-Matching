@@ -1,0 +1,129 @@
+{
+  "dev_A": {
+    "scan_ms": 112.5539005,
+    "recovery_ms": 0.0,
+    "first_recovery_ms": 0.0,
+    "tracked": 24,
+    "triggered": 0,
+    "switches": 0,
+    "bank_ms": 0.0,
+    "phase_medians_ms": {
+      "imu_predict": 0.17925049999999998,
+      "native_ndt": 75.39385,
+      "native_diagnostics": 24.328685,
+      "detection": 0.0,
+      "candidate_bank": 0.0,
+      "point_plane_refinement": 0.0,
+      "strong_guard": 0.0,
+      "ukf_correct": 0.0301015
+    },
+    "peak_rss_kib": 237972,
+    "max_pose_difference_from_t7": 0.0
+  },
+  "zero_cost_diagnostic": {
+    "remaining_if_bank_free_ms": 365.644612,
+    "remaining_if_bank_and_modes_free_ms": 323.2851214999999,
+    "non_search_first_ms": 321.18054399999994
+  },
+  "dev_D": {
+    "scan_ms": 1202.0759575000002,
+    "recovery_ms": 1069.8192015,
+    "first_recovery_ms": 1455.242413,
+    "tracked": 24,
+    "triggered": 12,
+    "switches": 1,
+    "bank_ms": 713.677156,
+    "phase_medians_ms": {
+      "imu_predict": 0.18504199999999998,
+      "native_ndt": 54.6410295,
+      "native_diagnostics": 24.544810499999997,
+      "detection": 10.737998999999999,
+      "prepare": 21.102238999999997,
+      "coarse_profile": 48.621191499999995,
+      "candidate_bank": 713.677156,
+      "mode_refinement": 42.9377475,
+      "candidate_ranking": 0.000978,
+      "point_plane_refinement": 131.70043049999998,
+      "strong_guard": 117.8086915,
+      "ukf_correct": 0.033384
+    },
+    "peak_rss_kib": 265364,
+    "max_pose_difference_from_t7": 0.0
+  },
+  "deep_D": {
+    "scan_ms": 1227.0370245,
+    "recovery_ms": 1090.0375239999998,
+    "first_recovery_ms": 1485.033706,
+    "tracked": 24,
+    "triggered": 12,
+    "switches": 1,
+    "bank_ms": 732.286742,
+    "phase_medians_ms": {
+      "imu_predict": 0.18186750000000002,
+      "native_ndt": 54.9078245,
+      "native_diagnostics": 25.1193985,
+      "detection": 10.742469,
+      "prepare": 21.214893,
+      "coarse_profile": 49.726856999999995,
+      "candidate_bank": 732.286742,
+      "mode_refinement": 43.870833,
+      "candidate_ranking": 0.000978,
+      "point_plane_refinement": 132.8466735,
+      "strong_guard": 120.856237,
+      "ukf_correct": 0.0337335
+    },
+    "peak_rss_kib": 265180,
+    "max_pose_difference_from_t7": 0.0
+  },
+  "normal_A": {
+    "scan_ms": 130.3104395,
+    "recovery_ms": 0.0,
+    "first_recovery_ms": 0.0,
+    "tracked": 12,
+    "triggered": 0,
+    "switches": 0,
+    "bank_ms": 0.0,
+    "phase_medians_ms": {
+      "imu_predict": 0.179772,
+      "native_ndt": 90.57046749999999,
+      "native_diagnostics": 27.9814795,
+      "detection": 0.0,
+      "candidate_bank": 0.0,
+      "point_plane_refinement": 0.0,
+      "strong_guard": 0.0,
+      "ukf_correct": 0.029927
+    },
+    "peak_rss_kib": 78572,
+    "max_pose_difference_from_t7": 0.0
+  },
+  "normal_D": {
+    "scan_ms": 141.4211135,
+    "recovery_ms": 11.681072,
+    "first_recovery_ms": 11.6443,
+    "tracked": 12,
+    "triggered": 0,
+    "switches": 0,
+    "bank_ms": 0.0,
+    "phase_medians_ms": {
+      "imu_predict": 0.182883,
+      "native_ndt": 90.29050749999999,
+      "native_diagnostics": 27.936291999999998,
+      "detection": 11.681072,
+      "candidate_bank": 0.0,
+      "point_plane_refinement": 0.0,
+      "strong_guard": 0.0,
+      "ukf_correct": 0.029543
+    },
+    "peak_rss_kib": 142392,
+    "max_pose_difference_from_t7": 0.0
+  },
+  "controlled_final_weak_proxy_m": -0.0108489990234375,
+  "stage": {
+    "A": "MEASURED_FROZEN_REPLAY",
+    "B": "ORIGINAL_SOURCES_COMPARED",
+    "C": "THEORY_ONLY",
+    "D": "PROTOCOL_ONLY",
+    "natural_loss": "NOT_QUALIFIED_THIS_STAGE",
+    "online_new_algorithms": "NOT_RUN_BY_SCOPE"
+  }
+}
