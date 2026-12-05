@@ -1,0 +1,49 @@
+<launch>
+  <arg name="runner"/>
+  <arg name="map"/>
+  <arg name="tile"/>
+  <arg name="cache"/>
+  <arg name="anchor"/>
+  <arg name="output"/>
+  <arg name="start_ns" default="1645006047002201113"/>
+  <arg name="finish_after_scans" default="24"/>
+  <arg name="arm" default="T5_D"/>
+  <arg name="rviz" default="true"/>
+  <arg name="variant" default="E0"/>
+  <arg name="screen" default="B2"/>
+  <arg name="risk" default="C2"/>
+  <arg name="transport" default="memory"/>
+  <arg name="visualize_messages" default="true"/>
+  <arg name="sensor" default="ouster"/>
+  <arg name="imu_topic" default="/stim300/imu/data_raw"/>
+  <arg name="lidar_topic" default="/os_cloud_node/points"/>
+  <arg name="imu_start_ns" default="0"/>
+  <arg name="imu_scale" default="1.0"/>
+  <arg name="imu_quat" default="[0.004028, -0.002505, 0.003725, 0.999982]"/>
+  <node pkg="p64_t11_replay" type="live_t11.py" name="r4_live" output="screen">
+    <env name="T3_FINE_TILE" value="$(arg tile)"/>
+    <env name="T9_VARIANT" value="$(arg variant)"/>
+    <env name="T10_SCREEN" value="$(arg screen)"/>
+    <env name="T10_RISK" value="$(arg risk)"/>
+    <env name="T10_LIGHT_DIAGNOSTICS" value="1"/>
+    <env name="T4_VISUALIZE" value="1"/>
+    <param name="runner" value="$(arg runner)"/>
+    <param name="map" value="$(arg map)"/>
+    <param name="anchor" value="$(arg anchor)"/>
+    <param name="cache" value="$(arg cache)"/>
+    <param name="output" value="$(arg output)"/>
+    <param name="arm" value="$(arg arm)"/>
+    <param name="start_ns" value="$(arg start_ns)" type="str"/>
+    <param name="finish_after_scans" value="$(arg finish_after_scans)" type="int"/>
+    <param name="imu_topic" value="$(arg imu_topic)"/>
+    <param name="lidar_topic" value="$(arg lidar_topic)"/>
+    <param name="ouster_xyzi" value="true"/>
+    <rosparam param="imu_quaternion_xyzw" subst_value="true">$(arg imu_quat)</rosparam>
+    <param name="transport" value="$(arg transport)"/>
+    <param name="visualize_messages" value="$(arg visualize_messages)" type="bool"/>
+    <param name="sensor" value="$(arg sensor)"/>
+    <param name="imu_start_ns" value="$(arg imu_start_ns)" type="str"/>
+    <param name="imu_scale" value="$(arg imu_scale)" type="double"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="t11.rviz" args="-d $(find p64_t11_replay)/t11.rviz"/>
+</launch>

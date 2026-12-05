@@ -1,0 +1,167 @@
+{
+  "windows": [
+    {
+      "window": {
+        "window": "east",
+        "planned": {
+          "start": 1738773197,
+          "end": 1738773214,
+          "axis": "X",
+          "intent": "straight east interior"
+        },
+        "frames": 169,
+        "map_sha256": "c72c5d6f19b622759f421f05c01c3ee09433ed9967a4b2df0f313129c744f158",
+        "reference_sha256": "4d2cb85d45765292f3c101d5d3ad39630138c125bc6c6536201fe803d3d49ea1",
+        "reference_rows_sha256": "fed805224728567cc28c2ba40aaef022ddb0996688cded9a2b35c2be7836a8f6"
+      },
+      "receipt": {
+        "url": "https://open-datasets.inesctec.pt/Aja94l1j/benchmark/livox_mid-360/livox_nav_a_omni_2025-02-05-16-30-32.bag",
+        "start": 1738773197,
+        "end": 1738773214,
+        "ranges": [
+          {
+            "first": 0,
+            "last": 4095,
+            "sha256": "e7e573715adf8d9d316bdf6d767c762e10467c7efdb2eb898836316a7740b6af"
+          },
+          {
+            "first": 2211148413,
+            "last": 2217148412,
+            "sha256": "83187d14fe3e786a8580a53b8c78a344742ccc5ee9f5eae910aec8c227186b00"
+          },
+          {
+            "first": 930515099,
+            "last": 1035796765,
+            "sha256": "57666f3812e039980f46b2ade6f7b223f61d38aa4d424e809993b4da10ac1d0f"
+          }
+        ],
+        "counts": {
+          "/eve/livox/imu": 3600,
+          "/eve/lidar3d": 180
+        }
+      }
+    },
+    {
+      "window": {
+        "window": "loop_independent",
+        "planned": {
+          "start": 1738866298,
+          "end": 1738866311
+        },
+        "frames": 129,
+        "map_sha256": "c72c5d6f19b622759f421f05c01c3ee09433ed9967a4b2df0f313129c744f158",
+        "reference_sha256": "0f4d579bccc6d4edda535f291d16d421baace7022e05e91e69db800c8d9a02ff",
+        "reference_rows_sha256": "9dcdccef039b0daa6f12fbe75c840a337a5fcfc2e7c43a465a9472dd5f1c440f"
+      },
+      "receipt": {
+        "url": "https://open-datasets.inesctec.pt/Aja94l1j/benchmark/livox_mid-360/livox_loop_2025-02-06-18-24-40.bag",
+        "start": 1738866298,
+        "end": 1738866311,
+        "ranges": [
+          {
+            "first": 0,
+            "last": 4095,
+            "sha256": "7967dc43219c3cbd18574ad22dd27d756e9d7f4d8b1012f0a94f44eee3aeff5d"
+          },
+          {
+            "first": 3560867325,
+            "last": 3566867324,
+            "sha256": "06f60f2c3d9b7af8999891f24fe9038460b76219bf558a64c1f450d791f141dd"
+          },
+          {
+            "first": 87679938,
+            "last": 170043660,
+            "sha256": "eb189836ce546c90a24093ab4bfa7d398964b3b7bf2f7aee225901cb300dd7b4"
+          }
+        ],
+        "counts": {
+          "/eve/livox/imu": 2799,
+          "/eve/lidar3d": 140
+        }
+      }
+    },
+    {
+      "window": {
+        "window": "turn",
+        "planned": {
+          "start": 1738773043,
+          "end": 1738773055,
+          "axis": "X",
+          "intent": "normal curved entrance"
+        },
+        "frames": 119,
+        "map_sha256": "c72c5d6f19b622759f421f05c01c3ee09433ed9967a4b2df0f313129c744f158",
+        "reference_sha256": "4d2cb85d45765292f3c101d5d3ad39630138c125bc6c6536201fe803d3d49ea1",
+        "reference_rows_sha256": "10be2662617c7c59af07f62b0898426b5411c611c7c8f20ae890b759a541077d"
+      },
+      "receipt": {
+        "url": "https://open-datasets.inesctec.pt/Aja94l1j/benchmark/livox_mid-360/livox_nav_a_omni_2025-02-05-16-30-32.bag",
+        "start": 1738773043,
+        "end": 1738773055,
+        "ranges": [
+          {
+            "first": 0,
+            "last": 4095,
+            "sha256": "e7e573715adf8d9d316bdf6d767c762e10467c7efdb2eb898836316a7740b6af"
+          },
+          {
+            "first": 2211148413,
+            "last": 2217148412,
+            "sha256": "83187d14fe3e786a8580a53b8c78a344742ccc5ee9f5eae910aec8c227186b00"
+          },
+          {
+            "first": 49349611,
+            "last": 126023783,
+            "sha256": "d9a337955cb6d22d8ea4b02f86dcf959d7ae15790d9bc1e572df53589ffddd61"
+          }
+        ],
+        "counts": {
+          "/eve/livox/imu": 2600,
+          "/eve/lidar3d": 130
+        }
+      }
+    },
+    {
+      "window": {
+        "window": "west",
+        "planned": {
+          "start": 1738773295,
+          "end": 1738773334,
+          "axis": "X",
+          "intent": "straight west interior and exit"
+        },
+        "frames": 389,
+        "map_sha256": "c72c5d6f19b622759f421f05c01c3ee09433ed9967a4b2df0f313129c744f158",
+        "reference_sha256": "4d2cb85d45765292f3c101d5d3ad39630138c125bc6c6536201fe803d3d49ea1",
+        "reference_rows_sha256": "eeb2bd51fe4172bb622b7b67fc7dda2d4d20c89a27f84ad29e94a35958c15334"
+      },
+      "receipt": {
+        "url": "https://open-datasets.inesctec.pt/Aja94l1j/benchmark/livox_mid-360/livox_nav_a_omni_2025-02-05-16-30-32.bag",
+        "start": 1738773295,
+        "end": 1738773334,
+        "ranges": [
+          {
+            "first": 0,
+            "last": 4095,
+            "sha256": "e7e573715adf8d9d316bdf6d767c762e10467c7efdb2eb898836316a7740b6af"
+          },
+          {
+            "first": 2211148413,
+            "last": 2217148412,
+            "sha256": "83187d14fe3e786a8580a53b8c78a344742ccc5ee9f5eae910aec8c227186b00"
+          },
+          {
+            "first": 1491258096,
+            "last": 1722423675,
+            "sha256": "edce0861e8b847d11f3f146cc9ff3a777e364971ce093f569c655a39d7f150d7"
+          }
+        ],
+        "counts": {
+          "/eve/livox/imu": 8000,
+          "/eve/lidar3d": 400
+        }
+      }
+    }
+  ],
+  "fine_adapted_map_sha256": "5df2d6cfec4a1a33e85e97a75a0517c58ab513499cc2e8acf172692beeefa5d5"
+}

@@ -1,0 +1,22 @@
+digraph system {
+ graph [rankdir=TB, bgcolor=white, fontname="DejaVu Sans", nodesep=.22, ranksep=.35, margin=.12];
+ node [shape=box, style="rounded,filled", color="#244359", fillcolor="#eef5f9", fontname="DejaVu Sans", fontsize=11];
+ edge [color="#526e80", fontname="DejaVu Sans", fontsize=9];
+ source [label="Timestamped LiDAR & IMU"];
+ prior [label="Fixed map and known initial pose"];
+ input [label="Common preprocessing\nDisk PCD or volatile memfd"];
+ imu [label="Causal IMU prediction"];
+ ndt [label="Native 1 m DIRECT7 NDT"];
+ screen [label="B2: Reused Hessian / physical fine-map check"];
+ risk [shape=diamond,label="C2 risk state"];
+ probe [label="E0: shared strong profile + weak candidates"];
+ select [shape=diamond,label="Separated mode\nwith competitive score?"];
+ guard [label="Point-plane refinement + full-source strong guard"];
+ ukf [label="Single UKF map correction"];
+ out [label="Pose, risk and measured latency"];
+ test [label="Offline only\nIndependent reference and evaluation",fillcolor="#fff6dd"];
+ source->input; source->imu; input->ndt; imu->ndt; prior->ndt;
+ ndt->screen->risk; risk->ukf [label="S0 / S1"]; risk->probe [label="S2 / active check"];
+ probe->select; select->ukf [label="native fallback"]; select->guard [label="yes"];
+ guard->ukf [label="accepted or native fallback"]; ukf->out; out->test;
+}

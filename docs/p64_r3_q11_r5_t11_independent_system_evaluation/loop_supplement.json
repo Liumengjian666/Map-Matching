@@ -1,0 +1,10 @@
+{
+  "window":"loop_independent",
+  "start":1738866298,
+  "end":1738866311,
+  "reference_sha256":"0f4d579bccc6d4edda535f291d16d421baace7022e05e91e69db800c8d9a02ff",
+  "source_url":"https://open-datasets.inesctec.pt/Aja94l1j/benchmark/livox_mid-360/livox_loop_2025-02-06-18-24-40.bag",
+  "source_total_bytes":3566867325,
+  "selection":"First long interior translation after initial turn, frozen after inspecting reference coverage only.",
+  "test":"All normal arms; no changes to the primary controlled matrix."
+}

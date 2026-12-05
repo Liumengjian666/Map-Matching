@@ -1,0 +1,8 @@
+<package format="2">
+  <name>p64_t11_replay</name><version>0.1.0</version>
+  <description>FusionPortable T3 research replay through the actual NDT and UKF runner</description>
+  <maintainer email="3106055683@qq.com">Map-Matching research</maintainer>
+  <license>BSD-3-Clause</license>
+  <exec_depend>rospy</exec_depend><exec_depend>rviz</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend><exec_depend>nav_msgs</exec_depend><exec_depend>tf2_ros</exec_depend>
+</package>

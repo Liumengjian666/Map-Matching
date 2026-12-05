@@ -1,0 +1,18 @@
+{
+  "source_sha":"38c81bb76437cd764dd535f7b9bd3964891c3d8e",
+  "qualification_sources":["IILABS Nav A Omni/Loop","SuperLoc Corridor01/02","Hilti 2022 Exp07"],
+  "windows":{
+    "turn":{"start":1738773043,"end":1738773055,"axis":"X","intent":"normal curved entrance"},
+    "east":{"start":1738773197,"end":1738773214,"axis":"X","intent":"straight east interior"},
+    "west":{"start":1738773295,"end":1738773334,"axis":"X","intent":"straight west interior and exit"}
+  },
+  "controlled_frames":48,
+  "controlled":[["X",-0.6],["X",0.6],["X",-1.5],["X",1.5],["Y",-0.8],["Y",0.8]],
+  "independent_recovery":{"position_m":0.2,"strong_m":0.2,"attitude_deg":2,"consecutive_scans":5},
+  "rpe_seconds":1.0,
+  "rpe_timestamp_tolerance_ms":55,
+  "comparison_threads":1,
+  "normal_non_inferiority_cm":5,
+  "full_recovery_budget_ms":320.95,
+  "ros_hz_target":10
+}
