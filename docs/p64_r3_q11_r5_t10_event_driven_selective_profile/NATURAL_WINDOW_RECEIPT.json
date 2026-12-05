@@ -1,0 +1,26 @@
+{
+  "url": "https://open-datasets.inesctec.pt/Aja94l1j/benchmark/livox_mid-360/livox_nav_a_omni_2025-02-05-16-30-32.bag",
+  "start": 1738773103,
+  "end": 1738773115,
+  "ranges": [
+    {
+      "first": 0,
+      "last": 4095,
+      "sha256": "e7e573715adf8d9d316bdf6d767c762e10467c7efdb2eb898836316a7740b6af"
+    },
+    {
+      "first": 2211148413,
+      "last": 2217148412,
+      "sha256": "83187d14fe3e786a8580a53b8c78a344742ccc5ee9f5eae910aec8c227186b00"
+    },
+    {
+      "first": 392655464,
+      "last": 469327980,
+      "sha256": "27f4eb70aa09c55845b207816ac50c21dfbc7a02597623efd93ae8f346a4b755"
+    }
+  ],
+  "counts": {
+    "/eve/livox/imu": 2600,
+    "/eve/lidar3d": 130
+  }
+}

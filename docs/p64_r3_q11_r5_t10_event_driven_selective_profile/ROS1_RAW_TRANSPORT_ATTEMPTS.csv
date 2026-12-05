@@ -1,0 +1,5 @@
+arm,expected,observed,status
+A,24,22,INCOMPLETE
+D0,24,24,COMPLETE
+E0,24,24,COMPLETE
+T10,24,24,COMPLETE
