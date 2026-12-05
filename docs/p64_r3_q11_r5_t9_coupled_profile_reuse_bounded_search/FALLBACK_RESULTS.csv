@@ -1,0 +1,16 @@
+run,first_guard,full_bank_guard
+production/development/E3R/-1.9,NOT_RUN,NOT_RUN
+production/development/E3R/-1.9,NOT_RUN,NOT_RUN
+production/development/E3R/0,NOT_RUN,NOT_RUN
+production/development/E3R/1.9,NOT_RUN,NOT_RUN
+production/transfer/E3R/0,NOT_RUN,NOT_RUN
+production/transfer/E3R/0,FINAL_STRONG_REJECTED,FINAL_STRONG_REJECTED
+production/transfer/E3R/0,NOT_RUN,NOT_RUN
+production/transfer/E3R/0,NOT_RUN,NOT_RUN
+production/transfer/E3R/1.9,NOT_RUN,NOT_RUN
+production/transfer/E3R/1.9,NOT_RUN,NOT_RUN
+production/transfer/E3R/1.9,NOT_RUN,NOT_RUN
+production/transfer/E3R/1.9,NOT_RUN,NOT_RUN
+production/transfer/E3R/1.9,NOT_RUN,NOT_RUN
+profile_audit/E3,NOT_RUN,FINAL_PASS
+profile_audit/E3,NOT_RUN,NOT_RUN

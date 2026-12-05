@@ -1,0 +1,39 @@
+header:
+  seq: 1
+  stamp:
+    secs: 1645006048
+    nsecs: 999457191
+  frame_id: "map"
+ns: "t9_recovery"
+id: 19
+type: 9
+action: 0
+pose:
+  position:
+    x: 58.16852951049805
+    y: 21.387083053588867
+    z: 1.1133884906768798
+  orientation:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0
+scale:
+  x: 0.0
+  y: 0.0
+  z: 0.2
+color:
+  r: 1.0
+  g: 0.699999988079071
+  b: 0.20000000298023224
+  a: 1.0
+lifetime:
+  secs: 1
+  nsecs:         0
+frame_locked: False
+points: []
+colors: []
+text: "REFINEMENT_IMPROVED FINAL_STRONG_REJECTED switch=0"
+mesh_resource: ''
+mesh_use_embedded_materials: False
+---
