@@ -1,0 +1,36 @@
+<launch>
+  <arg name="runner"/>
+  <arg name="map"/>
+  <arg name="tile"/>
+  <arg name="cache"/>
+  <arg name="anchor"/>
+  <arg name="ouster_metadata"/>
+  <arg name="output"/>
+  <arg name="enable" default="1"/>
+  <arg name="rviz" default="true"/>
+  <arg name="frames" default="329"/>
+  <node pkg="m2_r1_replay" type="live_m2.py" name="r4_live" output="screen">
+    <env name="T3_FINE_TILE" value="$(arg tile)"/>
+    <env name="T9_VARIANT" value="D0"/>
+    <env name="T10_SCREEN" value="B0"/>
+    <env name="T10_RISK" value="C0"/>
+    <env name="T10_LIGHT_DIAGNOSTICS" value="1"/>
+    <env name="M1_METHOD" value="OFF"/><env name="M2_ENABLE" value="$(arg enable)"/>
+    <param name="m2_enabled" type="bool" value="$(eval str(arg('enable')) == '1')"/>
+    <param name="normalized_input" type="bool" value="true"/>
+    <param name="ouster_metadata" value="$(arg ouster_metadata)"/>
+    <param name="runner" value="$(arg runner)"/>
+    <param name="map" value="$(arg map)"/>
+    <param name="anchor" value="$(arg anchor)"/>
+    <param name="cache" value="$(arg cache)"/>
+    <param name="output" value="$(arg output)"/>
+    <param name="arm" value="T5_A"/>
+    <param name="finish_after_scans" type="int" value="$(arg frames)"/>
+    <param name="lidar_topic" value="/ouster/points_imu"/>
+    <param name="imu_topic" value="/ouster/imu"/>
+    <param name="ouster_xyzi" type="bool" value="true"/>
+    <param name="transport" value="memory"/>
+    <param name="sensor" value="ouster"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="m2_rviz" args="-d $(find m2_r1_replay)/m2.rviz"/>
+</launch>

@@ -1,0 +1,9 @@
+Panels: []
+Visualization Manager:
+  Global Options:
+    Fixed Frame: map
+  Displays:
+    - {Class: rviz/PointCloud2, Name: Prior map, Topic: /r4_live/map, Enabled: true, Size (Pixels): 2}
+    - {Class: rviz/PointCloud2, Name: Current scan, Topic: /r4_live/scan, Enabled: true, Size (Pixels): 3}
+    - {Class: rviz/Path, Name: Localization trajectory, Topic: /r4_live/trajectory, Enabled: true}
+    - {Class: rviz/MarkerArray, Name: Degeneracy and weak subspaces, Marker Topic: /r4_live/m2_subspace, Enabled: true}
