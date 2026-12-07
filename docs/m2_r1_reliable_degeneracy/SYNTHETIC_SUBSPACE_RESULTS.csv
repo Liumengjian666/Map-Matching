@@ -1,0 +1,6 @@
+case,state,joint,t,r,t_axis_angle_deg,projector_frobenius,expected_pass
+well_conditioned,NORMAL,0,0,0,0,0,1
+single_null_like,DEGENERATE,1,1,0,0,0,1
+two_close_modes,DEGENERATE,2,2,0,90,0,1
+zero_information,UNCERTAIN,0,0,0,0,0,1
+coupled_null,DEGENERATE,1,1,1,0,0,1

@@ -1,0 +1,134 @@
+{
+  "task": "M2-R1-RELIABLE-DEGENERACY-SUBSPACE-ESTIMATION",
+  "base": "6e3d1317bed9b5a19bc1fe963ae18f35e8ad858f",
+  "gates": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "PASS",
+    "F": "PASS",
+    "G": "FAIL",
+    "ROS1": "PASS"
+  },
+  "formal_normal_label": "BLOCKED unless independent scan-visibility observability is evidenced",
+  "deployment_10hz": "FAIL",
+  "M3": "NOT_STARTED",
+  "metrics": {
+    "map_axis": [
+      0.9314479600629533,
+      -0.36387456313208105,
+      -0.0
+    ],
+    "map_axis_geometry_disagreement_deg": 0.06999816732592305,
+    "baseline": {
+      "ENWIDE": {
+        "frames": 1189,
+        "unchanged": true
+      },
+      "west": {
+        "frames": 389,
+        "unchanged": true
+      },
+      "east": {
+        "frames": 169,
+        "unchanged": true
+      },
+      "turn": {
+        "frames": 119,
+        "unchanged": true
+      },
+      "FUSION": {
+        "frames": 24,
+        "unchanged": true
+      }
+    },
+    "tunnel_map_single_axis_PRE": {
+      "labelled": 1069,
+      "valid": 957,
+      "hit_le20_deg": 957,
+      "coverage": 0.8952291861552854,
+      "accuracy": 1.0,
+      "scene_uncertain": 2
+    },
+    "tunnel_map_single_axis_POST": {
+      "labelled": 1069,
+      "valid": 953,
+      "hit_le20_deg": 953,
+      "coverage": 0.8914873713751169,
+      "accuracy": 1.0,
+      "scene_uncertain": 1
+    },
+    "tunnel_entire_PRE": {
+      "labelled": 1189,
+      "valid": 1038,
+      "hit_le20_deg": 1036,
+      "coverage": 0.8730025231286795,
+      "accuracy": 0.9980732177263969,
+      "scene_uncertain": 2
+    },
+    "normal_map_sufficient_proxy_frames": 603,
+    "normal_map_sufficient_proxy_false_degenerate": 47,
+    "normal_proxy_uncertain": 52,
+    "conditional_error_gt_1m_frames": 937,
+    "those_frames_marked_degenerate": 936,
+    "consecutive_rank2_actual_pairs": 134,
+    "rank2_median_axis_deg": 1.078571074879855,
+    "rank2_median_projector_principal_deg": 0.4948591951918948,
+    "subset_state_disagreements": 32,
+    "subset_t_rank_changes": 3,
+    "synthetic_all_pass": true,
+    "ros": [
+      {
+        "enabled": "0",
+        "pose_exact": true,
+        "frames": 329,
+        "input_hz": 9.929232666878239,
+        "output_hz": 3.365083457663772,
+        "mean_core_ms": 297.1929172674771,
+        "p95_core_ms": 441.8695147999998,
+        "peak_backlog": 238,
+        "p95_stamp_lag_ms": 22169.972722599996,
+        "bridge_cpu_s": 104.249393,
+        "child_cpu_s": 95.05044,
+        "cpu_percent_processes_over_loop_wall": 199.19693013673574,
+        "bridge_peak_rss_kib": 526440,
+        "child_peak_rss_kib": 77144
+      },
+      {
+        "enabled": "1",
+        "pose_exact": true,
+        "frames": 329,
+        "input_hz": 9.966566049357121,
+        "output_hz": 3.5649406496891336,
+        "mean_core_ms": 280.4694197568389,
+        "p95_core_ms": 422.54943839999976,
+        "peak_backlog": 230,
+        "p95_stamp_lag_ms": 21765.652302399998,
+        "bridge_cpu_s": 102.945472,
+        "child_cpu_s": 90.54253,
+        "cpu_percent_processes_over_loop_wall": 204.4874325458724,
+        "bridge_peak_rss_kib": 555424,
+        "child_peak_rss_kib": 81520
+      }
+    ],
+    "paired_runtime": [
+      {
+        "enabled": "0",
+        "frames": 119,
+        "same_pose": true,
+        "median_ms": 104.948514,
+        "p95_ms": 121.5242441
+      },
+      {
+        "enabled": "1",
+        "frames": 119,
+        "same_pose": true,
+        "median_ms": 108.145661,
+        "p95_ms": 124.5514524
+      }
+    ],
+    "reuse_including_serialization_max_group_median_ms": 1.6810209999999999,
+    "normal_proxy_false_degenerate_fraction": 0.0779436152570481
+  }
+}

@@ -1,0 +1,49 @@
+--------------------------------------------------------------------------------
+Node [/m2_rviz]
+Publications:
+ * /rosout [rosgraph_msgs/Log]
+
+Subscriptions:
+ * /r4_live/m2_subspace [visualization_msgs/MarkerArray]
+ * /r4_live/map [sensor_msgs/PointCloud2]
+ * /r4_live/scan [sensor_msgs/PointCloud2]
+ * /r4_live/trajectory [nav_msgs/Path]
+ * /tf [tf2_msgs/TFMessage]
+ * /tf_static [tf2_msgs/TFMessage]
+
+Services:
+ * /m2_rviz/get_loggers
+ * /m2_rviz/load_config
+ * /m2_rviz/load_config_discarding_changes
+ * /m2_rviz/reload_shaders
+ * /m2_rviz/save_config
+ * /m2_rviz/set_logger_level
+
+
+contacting node http://jian-Lenovo-ThinkBook-14p-Gen-2:36213/ ...
+Pid: 214841
+Connections:
+ * topic: /rosout
+    * to: /rosout
+    * direction: outbound (50307 - 127.0.0.1:59806) [37]
+    * transport: TCPROS
+ * topic: /tf
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:46105/)
+    * direction: inbound (34918 - jian-Lenovo-ThinkBook-14p-Gen-2:39989) [46]
+    * transport: TCPROS
+ * topic: /r4_live/map
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:46105/)
+    * direction: inbound (34898 - jian-Lenovo-ThinkBook-14p-Gen-2:39989) [43]
+    * transport: TCPROS
+ * topic: /r4_live/scan
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:46105/)
+    * direction: inbound (34900 - jian-Lenovo-ThinkBook-14p-Gen-2:39989) [44]
+    * transport: TCPROS
+ * topic: /r4_live/trajectory
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:46105/)
+    * direction: inbound (34906 - jian-Lenovo-ThinkBook-14p-Gen-2:39989) [45]
+    * transport: TCPROS
+ * topic: /r4_live/m2_subspace
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:46105/)
+    * direction: inbound (34932 - jian-Lenovo-ThinkBook-14p-Gen-2:39989) [41]
+    * transport: TCPROS
