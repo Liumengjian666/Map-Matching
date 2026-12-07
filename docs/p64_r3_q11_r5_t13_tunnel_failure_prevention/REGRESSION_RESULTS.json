@@ -1,0 +1,32 @@
+{
+  "P_IILABS": {
+    "frames": 389,
+    "position_rmse_m": 0.03393584345996622,
+    "rotation_rmse_deg": 0.6263505169324748,
+    "median_ms": 152.95083,
+    "p95_ms": 180.09255960000002
+  },
+  "T10_IILABS": {
+    "frames": 389,
+    "position_rmse_m": 0.03393584345996622,
+    "rotation_rmse_deg": 0.6263505169324748,
+    "median_ms": 152.829026,
+    "p95_ms": 179.7161824
+  },
+  "P_FUSION": {
+    "frames": 24,
+    "condition": "historical paired +1.90 m injected, no independent GT",
+    "final_relative_map_x_m": -0.0463104248046875,
+    "final_relative_position_m": 0.046317554427137454,
+    "final_relative_position_5frame_max_m": 0.05877415224405386,
+    "actual_mode_updates": 1
+  },
+  "T10_FUSION": {
+    "frames": 24,
+    "condition": "historical paired +1.90 m injected, no independent GT",
+    "final_relative_map_x_m": -0.0463104248046875,
+    "final_relative_position_m": 0.046317554427137454,
+    "final_relative_position_5frame_max_m": 0.05877415224405386,
+    "actual_mode_updates": 1
+  }
+}

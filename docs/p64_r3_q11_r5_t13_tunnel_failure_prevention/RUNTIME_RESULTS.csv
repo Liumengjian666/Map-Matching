@@ -1,0 +1,11 @@
+method,frames,median_ms,p95_ms,maximum_ms,peak_rss_kib,scope
+ND,1189,312.97481700000003,486.2358169999996,1297.268904,77424,CPU co-run; frozen and experimental frames
+ICP,1189,466.93109,785.4259499999998,1538.583826,106864,CPU co-run; frozen and experimental frames
+GICP,1189,269.25763800000004,468.627058,2141.2064480000004,92584,CPU co-run; frozen and experimental frames
+MRNDT,1189,691.4900630000001,1000.2062219999995,1491.5958170000001,132788,CPU co-run; frozen and experimental frames
+D0,329,1600.540254,3695.0978307999994,4786.097451,109928,CPU co-run; frozen and experimental frames
+E0,329,822.778908,1271.4371135999995,1467.731581,108056,CPU co-run; frozen and experimental frames
+T10,1189,190.461036,298.23276219999997,793.877562,105444,CPU co-run; frozen and experimental frames
+K,351,262.713464,575.6602745,926.768141,106320,CPU co-run; frozen and experimental frames
+A_DESKEW,351,219.147707,272.5053565,404.879687,77208,CPU co-run; frozen and experimental frames
+P,1189,201.60673100000002,322.3115871999999,728.235636,109064,CPU co-run; frozen and experimental frames

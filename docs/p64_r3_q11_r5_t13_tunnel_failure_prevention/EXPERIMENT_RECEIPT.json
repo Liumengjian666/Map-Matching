@@ -1,0 +1,13 @@
+{
+  "enwide_raw_chord_A_m": 0.43587595916157706,
+  "enwide_A_deskew_chord_m": 1.1002005745893673,
+  "enwide_proto_chord_m": 0.7303183360851704,
+  "deskew_max_point_shift_m": 0.19245277692363794,
+  "rviz_frames": 329,
+  "rviz_exact_core_prefix": 329,
+  "P_IILABS_vs_T10_IILABS_identical": 389,
+  "P_FUSION19_vs_P_FUSION0_identical": 12,
+  "rviz_max_backlog": 243,
+  "rviz_output_hz": 3.136518338014379,
+  "rviz_proto_inflation_activations": 3
+}

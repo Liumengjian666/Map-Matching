@@ -1,0 +1,28 @@
+<launch>
+  <arg name="runner"/>
+  <arg name="map"/>
+  <arg name="tile"/>
+  <arg name="cache"/>
+  <arg name="anchor"/>
+  <arg name="ouster_metadata"/>
+  <arg name="output"/>
+  <arg name="reference" default=""/>
+  <arg name="frames" default="329"/>
+  <arg name="rviz" default="true"/>
+  <env name="T13_POLICY" value="P"/>
+  <param name="/r4_live/reference" value="$(arg reference)"/>
+  <include file="$(find p64_t12_replay)/enwide.launch">
+    <arg name="method" value="T10"/>
+    <arg name="runner" value="$(arg runner)"/>
+    <arg name="map" value="$(arg map)"/>
+    <arg name="tile" value="$(arg tile)"/>
+    <arg name="cache" value="$(arg cache)"/>
+    <arg name="anchor" value="$(arg anchor)"/>
+    <arg name="ouster_metadata" value="$(arg ouster_metadata)"/>
+    <arg name="output" value="$(arg output)"/>
+    <arg name="lidar_topic" value="/ouster/points_imu"/>
+    <arg name="normalized_input" value="true"/>
+    <arg name="finish_after_scans" value="$(arg frames)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+  </include>
+</launch>

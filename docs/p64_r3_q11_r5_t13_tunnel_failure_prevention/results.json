@@ -1,0 +1,81 @@
+{
+  "task": "P64-R3-Q11-R5-T13-TUNNEL-LONGITUDINAL-FAILURE-MECHANISM-AND-PREVENTION",
+  "parent_sha": "787e20772ecd80c0fec92e01dc813829f16c4a59",
+  "gates": {
+    "A": "BLOCKED",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "PASS",
+    "F": "PASS",
+    "G": "FAIL"
+  },
+  "absolute_accuracy": "BLOCKED_NO_OFFICIAL_COMMON_SURVEY_FRAME",
+  "development_chord": {
+    "frames": [
+      200,
+      329
+    ],
+    "ms60_m": 25.11225492193215,
+    "ndt_m": 0.43587595916157706,
+    "prototype_m": 0.7303183360851704,
+    "ndt_error_m": 24.67637896277057,
+    "prototype_error_m": 24.38193658584698,
+    "relative_error_reduction": 0.01193215493115174,
+    "required_reduction": 0.5
+  },
+  "full_position_rmse_m_conditional": {
+    "ND": 33.06661178435263,
+    "ICP": 32.26320206569155,
+    "GICP": 31.234104943705784,
+    "MRNDT": 35.114409058546606,
+    "T10": 33.66323975589768,
+    "P": 37.56819889850765
+  },
+  "ros1": {
+    "enwide_raw_chord_A_m": 0.43587595916157706,
+    "enwide_A_deskew_chord_m": 1.1002005745893673,
+    "enwide_proto_chord_m": 0.7303183360851704,
+    "deskew_max_point_shift_m": 0.19245277692363794,
+    "rviz_frames": 329,
+    "rviz_exact_core_prefix": 329,
+    "P_IILABS_vs_T10_IILABS_identical": 389,
+    "P_FUSION19_vs_P_FUSION0_identical": 12,
+    "rviz_max_backlog": 243,
+    "rviz_output_hz": 3.136518338014379,
+    "rviz_proto_inflation_activations": 3
+  },
+  "regression": {
+    "P_IILABS": {
+      "frames": 389,
+      "position_rmse_m": 0.03393584345996622,
+      "rotation_rmse_deg": 0.6263505169324748,
+      "median_ms": 152.95083,
+      "p95_ms": 180.09255960000002
+    },
+    "T10_IILABS": {
+      "frames": 389,
+      "position_rmse_m": 0.03393584345996622,
+      "rotation_rmse_deg": 0.6263505169324748,
+      "median_ms": 152.829026,
+      "p95_ms": 179.7161824
+    },
+    "P_FUSION": {
+      "frames": 24,
+      "condition": "historical paired +1.90 m injected, no independent GT",
+      "final_relative_map_x_m": -0.0463104248046875,
+      "final_relative_position_m": 0.046317554427137454,
+      "final_relative_position_5frame_max_m": 0.05877415224405386,
+      "actual_mode_updates": 1
+    },
+    "T10_FUSION": {
+      "frames": 24,
+      "condition": "historical paired +1.90 m injected, no independent GT",
+      "final_relative_map_x_m": -0.0463104248046875,
+      "final_relative_position_m": 0.046317554427137454,
+      "final_relative_position_5frame_max_m": 0.05877415224405386,
+      "actual_mode_updates": 1
+    }
+  },
+  "prototype_disposition": "FREEZE_NEGATIVE_RESULT"
+}
