@@ -1,0 +1,60 @@
+--------------------------------------------------------------------------------
+Node [/m1_rviz]
+Publications:
+ * /rosout [rosgraph_msgs/Log]
+
+Subscriptions:
+ * /r4_live/m1_quality [visualization_msgs/Marker]
+ * /r4_live/m1_quality_array [visualization_msgs/MarkerArray]
+ * /r4_live/map [sensor_msgs/PointCloud2]
+ * /r4_live/removed [sensor_msgs/PointCloud2]
+ * /r4_live/retained [sensor_msgs/PointCloud2]
+ * /r4_live/scan [sensor_msgs/PointCloud2]
+ * /r4_live/trajectory [nav_msgs/Path]
+ * /tf [tf2_msgs/TFMessage]
+ * /tf_static [tf2_msgs/TFMessage]
+
+Services:
+ * /m1_rviz/get_loggers
+ * /m1_rviz/load_config
+ * /m1_rviz/load_config_discarding_changes
+ * /m1_rviz/reload_shaders
+ * /m1_rviz/save_config
+ * /m1_rviz/set_logger_level
+
+
+contacting node http://jian-Lenovo-ThinkBook-14p-Gen-2:37499/ ...
+Pid: 209999
+Connections:
+ * topic: /rosout
+    * to: /rosout
+    * direction: outbound (42281 - 127.0.0.1:34620) [37]
+    * transport: TCPROS
+ * topic: /tf
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:44123/)
+    * direction: inbound (44606 - jian-Lenovo-ThinkBook-14p-Gen-2:40761) [40]
+    * transport: TCPROS
+ * topic: /r4_live/map
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:44123/)
+    * direction: inbound (44566 - jian-Lenovo-ThinkBook-14p-Gen-2:40761) [45]
+    * transport: TCPROS
+ * topic: /r4_live/retained
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:44123/)
+    * direction: inbound (44572 - jian-Lenovo-ThinkBook-14p-Gen-2:40761) [47]
+    * transport: TCPROS
+ * topic: /r4_live/scan
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:44123/)
+    * direction: inbound (44570 - jian-Lenovo-ThinkBook-14p-Gen-2:40761) [46]
+    * transport: TCPROS
+ * topic: /r4_live/removed
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:44123/)
+    * direction: inbound (44582 - jian-Lenovo-ThinkBook-14p-Gen-2:40761) [48]
+    * transport: TCPROS
+ * topic: /r4_live/trajectory
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:44123/)
+    * direction: inbound (44596 - jian-Lenovo-ThinkBook-14p-Gen-2:40761) [39]
+    * transport: TCPROS
+ * topic: /r4_live/m1_quality
+    * to: /r4_live (http://jian-Lenovo-ThinkBook-14p-Gen-2:44123/)
+    * direction: inbound (44608 - jian-Lenovo-ThinkBook-14p-Gen-2:40761) [43]
+    * transport: TCPROS
