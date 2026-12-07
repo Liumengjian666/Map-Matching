@@ -1,0 +1,3 @@
+dataset,protocol,status,input_clouds,logged_poses,position_reference_pairs,rigid_position_rmse_m,rigid_position_p95_m,position_rpe_near_1s_rmse_m,chord_bievr_m,chord_ms60_m,chord_start_s,chord_end_s,wall_s,host_hz_offline,peak_rss_kib,paper_position_rmse_m,paper_relative_error_rmse_percent
+ENWIDE_TunnelD,AUTHOR_ONLINE_GEOMETRY_ODOMETRY,COMPLETE,1189,1186,1183,55.40558217733667,86.70495055495324,2.9488835296385747,23.90158643286123,25.112254883059972,20.003758668899536,33.00703454017639,34.79,34.09025582063811,179264,4.35,10.8
+GEODE_Shield1,AUTHOR_ONLINE_GEOMETRY_ODOMETRY,BLOCKED_DATA,,,,,,,,,,,,,,0.256,2.1
