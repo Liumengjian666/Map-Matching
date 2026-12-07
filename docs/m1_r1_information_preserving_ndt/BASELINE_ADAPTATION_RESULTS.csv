@@ -1,0 +1,7 @@
+area,arm,frames,available,raw_pose_and_statistics_identical_to_frozen,max_updates,comparison
+west,M0,389,389,True,1,common baseline and dataset receipt
+east,M0,169,169,True,1,common baseline and dataset receipt
+turn,M0,119,119,True,1,common baseline and dataset receipt
+turn,OFF,119,119,True,1,M1 binary disabled versus separate M0 build
+ENWIDE,M0,1189,1189,True,1,"exact T12 archived and rerun predictions, NDT, state, times, counts"
+FUSION,M0,24,24,True,1,common baseline and dataset receipt

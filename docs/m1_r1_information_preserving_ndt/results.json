@@ -1,0 +1,116 @@
+{
+  "fixed": {
+    "pass_gate": true,
+    "frames": 10,
+    "retention_passes": 10,
+    "major_rank_flips": 0,
+    "median_delta_m": 0.00043655471063104985,
+    "max_delta_m": 0.024536183319133324,
+    "median_rotation_deg": 0.007572735220974938,
+    "median_generalized": 0.997439054772,
+    "median_weak_raw": 0.5000026576184999,
+    "max_native_score_error": 3.74652442403e-09
+  },
+  "continuous": {
+    "independent_rmse_m_M0": 0.049748932981028164,
+    "independent_rmse_m_M1": 0.04969860192369704,
+    "independent_noninferiority": true,
+    "normal_median_ms_M0": 126.455798,
+    "normal_median_ms_M1": 77.6099269999999,
+    "normal_reduction": 0.3862683386016045,
+    "matched_source_points_M0": 27916798,
+    "matched_source_points_M1": 13957907,
+    "actual_point_reduction": 0.5000176237976863,
+    "ENWIDE_MS60_chord_m": 25.11225492193215,
+    "ENWIDE_NDT_chord_m": 0.43587595916157706,
+    "ENWIDE_M1_chord_m": 0.9665223393733944,
+    "ENWIDE_NDT_chord_error_m": 24.67637896277057,
+    "ENWIDE_M1_chord_error_m": 24.145732582558754,
+    "ENWIDE_M1_cross_error_change_m": 0.008685283342891648,
+    "ENWIDE_new_severe": false
+  },
+  "task": "M1-R1-INFORMATION-PRESERVING-NDT-POINT-REDUCTION",
+  "inherited_commit": "cac574cf6733694aa204c05f05c280127b18be91",
+  "m0_remote_commit": "13322fd4105494a0fd32fe6e2bb40b71722210fb",
+  "m1_source_remote_commit": "38bb2ccc81dc366a22762704b090579150e86a30",
+  "gates": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "PASS",
+    "F": "FAIL",
+    "G": "PASS"
+  },
+  "scope": {
+    "formal_ENWIDE_absolute_accuracy": "BLOCKED",
+    "ten_Hz_ROS1": "FAIL",
+    "M2": "NOT_STARTED"
+  },
+  "paired_timing": [
+    {
+      "method": "M0",
+      "frames": 119,
+      "core_median_ms": 105.012417,
+      "core_p95_ms": 120.96971949999998,
+      "core_mean_ms": 94.48256767226889
+    },
+    {
+      "method": "M1",
+      "frames": 119,
+      "core_median_ms": 59.064072,
+      "core_p95_ms": 69.4268596999999,
+      "core_mean_ms": 55.441171294117616
+    }
+  ],
+  "ros1": [
+    {
+      "method": "M0",
+      "frames": 329,
+      "identical_offline_frames": 329,
+      "input_wall_hz": 9.932535813865892,
+      "output_wall_hz": 3.961424639774469,
+      "mean_processing_ms": 251.6599744072948,
+      "p95_processing_ms": 377.23762459999983,
+      "arrival_to_output_p95_ms": 48003.366495999995,
+      "stamp_lag_p95_ms": 20366.026379999996,
+      "max_backlog": 213,
+      "accepted_rate_10hz": false,
+      "bridge_cpu_s": 99.011444,
+      "child_cpu_s": 81.016829,
+      "cpu_percent_processes_over_loop_wall": 181.387276494884,
+      "bridge_peak_rss_kib": 505868,
+      "child_peak_rss_kib": 77408
+    },
+    {
+      "method": "M1",
+      "frames": 329,
+      "identical_offline_frames": 329,
+      "input_wall_hz": 9.940230501361237,
+      "output_wall_hz": 5.801319541856646,
+      "mean_processing_ms": 170.83528818844982,
+      "p95_processing_ms": 239.59187559999992,
+      "arrival_to_output_p95_ms": 23317.2757822,
+      "stamp_lag_p95_ms": 15105.3914302,
+      "max_backlog": 161,
+      "accepted_rate_10hz": false,
+      "bridge_cpu_s": 107.625038,
+      "child_cpu_s": 54.530208,
+      "cpu_percent_processes_over_loop_wall": 255.86709648197865,
+      "bridge_peak_rss_kib": 420984,
+      "child_peak_rss_kib": 74588,
+      "actual_point_reduction": 0.5000137269923952
+    }
+  ],
+  "later_ENWIDE_chord_error_change_m": {
+    "33-45": 1.379675370552011,
+    "45-60": -0.34056874568510587,
+    "60-90": 1.05100232576455
+  },
+  "sole_correction": {
+    "before": "round(fraction * N)",
+    "after": "floor(fraction * N)",
+    "gate_threshold_changes": false
+  },
+  "disposition": "archive M1 normal-path results; tunnel-wide noninferiority not established; wait for review"
+}
