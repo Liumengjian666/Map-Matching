@@ -1,0 +1,4 @@
+start_frame,end_frame,start_s,end_s,native_prism_chord_m,survey_prism_chord_m,scope
+200,220,20.003758,21.986960,2.491487,2.920082,survey_aided_map_no_cross_run_alignment
+200,249,20.003758,24.988017,2.649465,7.458537,survey_aided_map_no_cross_run_alignment_irregular_scan
+200,329,20.003758,33.007034,0.435876,25.112255,survey_aided_map_no_cross_run_alignment

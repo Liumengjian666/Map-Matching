@@ -1,0 +1,25 @@
+{
+  "heldout_position_m": {
+    "rmse": 0.09473044650409396,
+    "median": 0.04434877960541751,
+    "p95": 0.20930097719975038,
+    "max": 0.2488235252762096
+  },
+  "heldout_longitudinal_m": {
+    "rmse": 0.0426297441364743,
+    "median": 0.017289903582401508,
+    "p95": 0.0957125102174825,
+    "max": 0.11023187829621095
+  },
+  "map_controls": 1199,
+  "withheld_controls": 1177,
+  "approx": "correction is interpolated in time using only mapping-run controls",
+  "source_map_points": 295046,
+  "voxel_count": 295046,
+  "valid_normals": 56925,
+  "mapping_points_valid_before_voxel": 301110354,
+  "mapping_scans": 2380,
+  "georeferenced_scans": 2377,
+  "corrected_axial_span_m": 120.11018558157944,
+  "survey_axial_span_m": 120.19222671993502
+}

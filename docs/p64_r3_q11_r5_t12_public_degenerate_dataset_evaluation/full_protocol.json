@@ -1,0 +1,49 @@
+{
+  "mapping": "ENWIDE TunnelS only",
+  "query": "complete unmodified-schedule ENWIDE TunnelD lidar and IMU",
+  "position_reference": "Leica prism with official CAD IMU lever arm",
+  "map_to_reference": "rigid only, fit on alternating 12 second TunnelS blocks and inspect withheld TunnelS blocks",
+  "cross_run_reference": "as-published identity is a conditional hypothesis until common survey origin is supported",
+  "initialization": "first TunnelS COIN-LIO output pose at shared physical entrance, no reference or resets",
+  "source": "identical raw returns for all methods, official Ouster extrinsics and conservative gyro-only deskew at scan end",
+  "methods": [
+    "A",
+    "ICP",
+    "GICP",
+    "MRNDT"
+  ],
+  "threads": 1,
+  "individual_performance_table": "co-running on different physical cores, shared memory and IO",
+  "reference_max_interpolation_bracket_s": 0.15,
+  "rpe_lag_s": 1,
+  "rpe_scan_max_difference_s": 0.055,
+  "natural_event_threshold": {
+    "longitudinal_m": 0.5,
+    "duration_s": 1,
+    "weak_axis_max_angle_deg": 20
+  },
+  "injection": "none",
+  "minimum_formal_evaluation": "frozen map quality, reference transform and no prior lock failure at initialization, candidate stages require qualified baseline difficulty",
+  "mapping_only_repair": {
+    "trigger": "Original map-run axial span discrepancy exceeds the historical 0.50 m event scale",
+    "method": "piecewise-linear interpolation of measured translation residual in alternating 12 s TunnelS control blocks, original COIN-LIO rotation",
+    "validation": "remaining TunnelS time blocks excluded from correction; repeated surfaces and common survey identity monitored separately",
+    "no_test_reference_in_map": true
+  },
+  "pinned_cpus_raw_map": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "pinned_cpus_survey_aided_map": [
+    8,
+    10,
+    12,
+    14
+  ],
+  "source_timestamp_exceptions": {
+    "fallback": "source header plus nominal 100 ms; no angular correction on anomalous point offsets",
+    "no_full_scan_dropped": true
+  }
+}

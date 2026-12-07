@@ -1,0 +1,41 @@
+{
+  "scope": "engineering_smoke",
+  "exit_status": {
+    "A": 0,
+    "ICP": 0,
+    "GICP": 0,
+    "MRNDT": 0
+  },
+  "preparation": {
+    "source_map_points": 2416887,
+    "voxel_count": 18780,
+    "valid_normals": 16779,
+    "sensor_to_imu_m": [
+      -0.006253,
+      0.011775,
+      -0.007645
+    ],
+    "scan_count": 10,
+    "imu_count_in_bag": 99,
+    "scan_period_ms": 100.017329,
+    "imu_period_ms": 10.126962,
+    "scan_time_offset_max_ms_median": 99.88958,
+    "scan_record_delay_ms_median": 106.046289,
+    "median_imu_acceleration_norm": 9.927572124130027,
+    "first_scan_stamp_ns": 1691509831957016952,
+    "last_scan_stamp_ns": 1691509832857255874,
+    "motion_deskew": false
+  },
+  "ros1": {
+    "A": {
+      "output_frames": 10,
+      "rate": 0.5,
+      "rviz_gui": false
+    },
+    "GICP": {
+      "output_frames": 10,
+      "rate": 1.0,
+      "rviz_gui": false
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<launch>
+  <arg name="runner"/>
+  <arg name="map"/>
+  <arg name="tile"/>
+  <arg name="cache"/>
+  <arg name="anchor"/>
+  <arg name="ouster_metadata"/>
+  <arg name="normalized_input" default="false"/>
+  <arg name="method" default="A" doc="A, GICP, D0, E0, T10"/>
+  <arg name="output"/>
+  <arg name="start_ns" default="0"/>
+  <arg name="finish_after_scans" default="0"/>
+  <arg name="arm" value="$(eval {'A':'T5_A','GICP':'T5_I','D0':'T5_D','E0':'T5_D','T10':'T5_D'}[arg('method')])"/>
+  <arg name="rviz" default="true"/>
+  <arg name="variant" value="$(eval 'D0' if arg('method') in ('A','GICP','D0') else 'E0')"/>
+  <arg name="screen" value="$(eval 'B2' if arg('method') == 'T10' else 'B0')"/>
+  <arg name="risk" value="$(eval 'C2' if arg('method') == 'T10' else 'C0')"/>
+  <arg name="transport" default="memory"/>
+  <arg name="visualize_messages" default="true"/>
+  <arg name="sensor" default="ouster"/>
+  <arg name="imu_topic" default="/ouster/imu"/>
+  <arg name="lidar_topic" default="/ouster/points"/>
+  <arg name="imu_start_ns" default="0"/>
+  <arg name="imu_scale" default="1.0"/>
+  <arg name="imu_quat" default="[0.0, 0.0, 0.0, 1.0]"/>
+  <node pkg="p64_t12_replay" type="live_enwide.py" name="r4_live" output="screen">
+    <env name="T3_FINE_TILE" value="$(arg tile)"/>
+    <env name="T9_VARIANT" value="$(arg variant)"/>
+    <env name="T10_SCREEN" value="$(arg screen)"/>
+    <env name="T10_RISK" value="$(arg risk)"/>
+    <env name="T10_LIGHT_DIAGNOSTICS" value="1"/>
+    <env name="T4_VISUALIZE" value="1"/>
+    <param name="normalized_input" type="bool" value="$(arg normalized_input)"/>
+    <param name="ouster_metadata" value="$(arg ouster_metadata)"/>
+    <param name="runner" value="$(arg runner)"/>
+    <param name="map" value="$(arg map)"/>
+    <param name="anchor" value="$(arg anchor)"/>
+    <param name="cache" value="$(arg cache)"/>
+    <param name="output" value="$(arg output)"/>
+    <param name="arm" value="$(arg arm)"/>
+    <param name="start_ns" value="$(arg start_ns)" type="str"/>
+    <param name="finish_after_scans" value="$(arg finish_after_scans)" type="int"/>
+    <param name="imu_topic" value="$(arg imu_topic)"/>
+    <param name="lidar_topic" value="$(arg lidar_topic)"/>
+    <param name="ouster_xyzi" value="true"/>
+    <rosparam param="imu_quaternion_xyzw" subst_value="true">$(arg imu_quat)</rosparam>
+    <param name="transport" value="$(arg transport)"/>
+    <param name="visualize_messages" value="$(arg visualize_messages)" type="bool"/>
+    <param name="sensor" value="$(arg sensor)"/>
+    <param name="imu_start_ns" value="$(arg imu_start_ns)" type="str"/>
+    <param name="imu_scale" value="$(arg imu_scale)" type="double"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="t12_rviz" args="-d $(find p64_t11_replay)/t11.rviz"/>
+</launch>

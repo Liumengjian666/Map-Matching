@@ -1,0 +1,4 @@
+method,frames,triggers,candidate_bank_rows,admitted,candidate_switch_proposed,candidate_switch_submitted,first_search_frame,first_submitted_switch_frame,full_fine_calls,full_stage_median_ms,risk_S2,terminal_longitudinal_error_m,position_rmse_m_conditional,certified_recovery_rate
+D0,329,261,3406,17,2,0,0,,261,1569.622906,261,-26.059836536208437,8.13866645809042,
+E0,329,261,3573,17,2,0,0,,261,602.32726,261,-26.059836536208437,8.13866645809042,
+T10,329,4,64,0,0,0,181,,0,,4,-24.93032899335981,7.841402493516012,

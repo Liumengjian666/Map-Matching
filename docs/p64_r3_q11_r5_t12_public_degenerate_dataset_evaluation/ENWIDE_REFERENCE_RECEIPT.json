@@ -1,0 +1,63 @@
+{
+  "smooth": {
+    "file": "gt-tunnel_s.csv",
+    "bytes": 9408508,
+    "sha256": "f6c089fd2215b9275c2580f45c47b2baf356cc0d094956eeec3fb7d93a171cb2",
+    "samples": 46843,
+    "start_unix_s": 1691507569.4019141,
+    "end_unix_s": 1691507807.1032696,
+    "duration_s": 237.7013554573059,
+    "median_dt_ms": 4.500150680541992,
+    "max_dt_ms": 133.00848007202148,
+    "path_length_m": 251.57725086697076,
+    "first_xyz_m": [
+      11.275175501715037,
+      0.31019047164085023,
+      2.675916972498061
+    ],
+    "last_xyz_m": [
+      11.131624131082374,
+      0.5512224888477829,
+      2.610384858574972
+    ],
+    "orientation_is_identity_placeholder": true
+  },
+  "dynamic": {
+    "file": "gt-tunnel_d.csv",
+    "bytes": 4678234,
+    "sha256": "25c7a20513b3c41e7a5f517119ff41bcf07329b6d87f3aeb8f5ed7725f5c922e",
+    "samples": 23300,
+    "start_unix_s": 1691509832.4570353,
+    "end_unix_s": 1691509951.0517476,
+    "duration_s": 118.59471225738525,
+    "median_dt_ms": 4.29987907409668,
+    "max_dt_ms": 133.01968574523926,
+    "path_length_m": 179.70705523874804,
+    "first_xyz_m": [
+      11.22671968323103,
+      0.3628569625869072,
+      2.641343090920298
+    ],
+    "last_xyz_m": [
+      11.24327079899947,
+      0.516483036913807,
+      2.664406091356014
+    ],
+    "orientation_is_identity_placeholder": true
+  },
+  "raw_coordinate_start_separation_m": 0.07948005347808516,
+  "smooth_track_principal_axis_xyz": [
+    -0.8943645051275412,
+    0.4472320535619326,
+    0.009778662216542605
+  ],
+  "smooth_axis_interval_m": [
+    -0.004923201720093085,
+    120.18663366251471
+  ],
+  "dynamic_axis_interval_m": [
+    0.05886037932896822,
+    80.18282231638925
+  ],
+  "note": "Raw shared-frame hypothesis only. Axis extent is not frozen-map coverage."
+}

@@ -1,0 +1,11 @@
+{
+  "dataset": "ENWIDE TunnelD",
+  "map": "survey-aided TunnelS fixed map",
+  "scope": "conditional natural-difficulty diagnostic, no isolated independent absolute claim",
+  "selection": "complete causal prefix, from first scan to 33 s. The first native persistent divergence diagnostic begins at 22.087 s and the replay keeps at least 10 s after this onset",
+  "method": ["D0", "E0", "T10"],
+  "injected_pose": false,
+  "initialization": "identical published-mapper entrance anchor as continuous baselines",
+  "reference_contract": "conditional on the two Leica coordinate systems being the same; never input to the estimator",
+  "candidate_labels": "unqualified, even if a conditional positional error is available"
+}

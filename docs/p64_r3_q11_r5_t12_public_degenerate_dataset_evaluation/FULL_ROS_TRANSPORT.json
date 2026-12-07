@@ -1,0 +1,54 @@
+{
+  "full_ros_A": {
+    "input_rates_hz": 10.0,
+    "output_frames": 1189,
+    "incoming_bag_rate": 1.0,
+    "exact_state_matrix_frames": 1189,
+    "output_hz": 2.16215677950739,
+    "rate_context": "headless with visualization topic publishing; co-run with core baselines and diagnostics",
+    "latency_ms": {
+      "median": 224614.29041,
+      "p95": 424677.4358586,
+      "maximum": 435996.288511
+    },
+    "backlog": {
+      "median": 505.0,
+      "p95": 955.5999999999999,
+      "maximum": 1009.0
+    },
+    "peak_backlog": {
+      "median": 1010.0,
+      "p95": 1010.0,
+      "maximum": 1010.0
+    },
+    "stamp_lag_ms": {
+      "median": 50515.935993,
+      "p95": 95586.42919479999,
+      "maximum": 101010.467389
+    },
+    "output_gap_ms": {
+      "median": 0.156411,
+      "p95": 3692.94389994999,
+      "maximum": 10725.000705
+    }
+  },
+  "t10_core_vs_native_prefix_exact_states": 329,
+  "t10_headless": {
+    "frames": 329,
+    "same_states_as_core": 329,
+    "output_hz": 1.7657522052451082,
+    "peak_backlog": 292,
+    "search_frames": 4,
+    "median_arrival_to_publication_ms": 92151.320313,
+    "input_rate": 1.0
+  },
+  "t10_rviz": {
+    "frames": 329,
+    "same_states_as_core": 329,
+    "output_hz": 2.553653388461759,
+    "peak_backlog": 275,
+    "search_frames": 4,
+    "median_arrival_to_publication_ms": 58728.16126,
+    "input_rate": 1.0
+  }
+}
