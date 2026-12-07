@@ -1,0 +1,198 @@
+{
+  "scans": 2377,
+  "in_roi_returns": 120637084,
+  "bounds_min": [
+    -8.0,
+    -27.0,
+    -8.0
+  ],
+  "bounds_max": [
+    46.0,
+    16.0,
+    8.0
+  ],
+  "batches": [
+    {
+      "batch": "0082.pcd",
+      "scanned_points": 10140365,
+      "scans": 80,
+      "end_ros_scan_index": 82
+    },
+    {
+      "batch": "0162.pcd",
+      "scanned_points": 10107701,
+      "scans": 80,
+      "end_ros_scan_index": 162
+    },
+    {
+      "batch": "0242.pcd",
+      "scanned_points": 10132868,
+      "scans": 80,
+      "end_ros_scan_index": 242
+    },
+    {
+      "batch": "0322.pcd",
+      "scanned_points": 10156279,
+      "scans": 80,
+      "end_ros_scan_index": 322
+    },
+    {
+      "batch": "0402.pcd",
+      "scanned_points": 10152092,
+      "scans": 80,
+      "end_ros_scan_index": 402
+    },
+    {
+      "batch": "0482.pcd",
+      "scanned_points": 10143498,
+      "scans": 80,
+      "end_ros_scan_index": 482
+    },
+    {
+      "batch": "0562.pcd",
+      "scanned_points": 10139683,
+      "scans": 80,
+      "end_ros_scan_index": 562
+    },
+    {
+      "batch": "0642.pcd",
+      "scanned_points": 10140853,
+      "scans": 80,
+      "end_ros_scan_index": 642
+    },
+    {
+      "batch": "0722.pcd",
+      "scanned_points": 10156499,
+      "scans": 80,
+      "end_ros_scan_index": 722
+    },
+    {
+      "batch": "0802.pcd",
+      "scanned_points": 10136331,
+      "scans": 80,
+      "end_ros_scan_index": 802
+    },
+    {
+      "batch": "0882.pcd",
+      "scanned_points": 10139889,
+      "scans": 80,
+      "end_ros_scan_index": 882
+    },
+    {
+      "batch": "0962.pcd",
+      "scanned_points": 10150969,
+      "scans": 80,
+      "end_ros_scan_index": 962
+    },
+    {
+      "batch": "1042.pcd",
+      "scanned_points": 10156065,
+      "scans": 80,
+      "end_ros_scan_index": 1042
+    },
+    {
+      "batch": "1122.pcd",
+      "scanned_points": 10152938,
+      "scans": 80,
+      "end_ros_scan_index": 1122
+    },
+    {
+      "batch": "1202.pcd",
+      "scanned_points": 10140560,
+      "scans": 80,
+      "end_ros_scan_index": 1202
+    },
+    {
+      "batch": "1282.pcd",
+      "scanned_points": 10152604,
+      "scans": 80,
+      "end_ros_scan_index": 1282
+    },
+    {
+      "batch": "1362.pcd",
+      "scanned_points": 10151592,
+      "scans": 80,
+      "end_ros_scan_index": 1362
+    },
+    {
+      "batch": "1442.pcd",
+      "scanned_points": 10135509,
+      "scans": 80,
+      "end_ros_scan_index": 1442
+    },
+    {
+      "batch": "1522.pcd",
+      "scanned_points": 10137208,
+      "scans": 80,
+      "end_ros_scan_index": 1522
+    },
+    {
+      "batch": "1602.pcd",
+      "scanned_points": 10127289,
+      "scans": 80,
+      "end_ros_scan_index": 1602
+    },
+    {
+      "batch": "1682.pcd",
+      "scanned_points": 10114070,
+      "scans": 80,
+      "end_ros_scan_index": 1682
+    },
+    {
+      "batch": "1762.pcd",
+      "scanned_points": 10117869,
+      "scans": 80,
+      "end_ros_scan_index": 1762
+    },
+    {
+      "batch": "1842.pcd",
+      "scanned_points": 10126709,
+      "scans": 80,
+      "end_ros_scan_index": 1842
+    },
+    {
+      "batch": "1922.pcd",
+      "scanned_points": 10139548,
+      "scans": 80,
+      "end_ros_scan_index": 1922
+    },
+    {
+      "batch": "2002.pcd",
+      "scanned_points": 10139039,
+      "scans": 80,
+      "end_ros_scan_index": 2002
+    },
+    {
+      "batch": "2082.pcd",
+      "scanned_points": 10138190,
+      "scans": 80,
+      "end_ros_scan_index": 2082
+    },
+    {
+      "batch": "2162.pcd",
+      "scanned_points": 10026964,
+      "scans": 80,
+      "end_ros_scan_index": 2162
+    },
+    {
+      "batch": "2242.pcd",
+      "scanned_points": 10141949,
+      "scans": 80,
+      "end_ros_scan_index": 2242
+    },
+    {
+      "batch": "2322.pcd",
+      "scanned_points": 10086617,
+      "scans": 80,
+      "end_ros_scan_index": 2322
+    },
+    {
+      "batch": "tail.pcd",
+      "scanned_points": 7228607,
+      "scans": 57,
+      "end_ros_scan_index": 2379
+    }
+  ],
+  "point_identity": "per-scan count, preserved PCD order and raw intensity",
+  "merged_map_weighting": "equal, sensor ranges unavailable"
+}

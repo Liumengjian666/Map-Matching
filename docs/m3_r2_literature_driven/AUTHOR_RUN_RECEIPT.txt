@@ -1,0 +1,50 @@
+INFO  Loading config from '/home/jian/m3_r2_ws/run/author_enwide/params.yaml'.
+INFO  Loading config from '/home/jian/m3_r2_ws/run/BIEVR-LIO/config/sensor_configs/enwide.yaml'.
+INFO  ================ BIEVR-LIO config ================
+topics:
+  pointcloud:           /ouster/points
+  imu:                  /ouster/imu
+max_num_threads:        automatic
+lidar:
+  min_range_m:          0.5
+  max_range_m:          100
+map:
+  pixel_size_m:   0.05
+  voxel_size_m:   0.5
+  normal_tolerance_deg: 3
+  max_size:             1500000
+  smooth:               true
+  weighted:             true
+  frame:                odom
+preprocess:
+  downsample_res_m:     0.1
+  informed_sampling:    true
+  point_filter_num:     1
+optimization:
+  huber_delta:          0.1
+  img_residual:         true
+  img_jacobian:         true
+imu:
+  window_s:             10
+  t_init:               0.2
+  normalized:           -1
+  frame:                imu
+debug:
+  publish_all_clouds:        true
+  print_timing:         false
+  print_debug:          false
+  dashboard:            false
+  log_path:             /home/jian/m3_r2_ws/run/author_enwide/trajectory.tum
+calibration (LiDAR -> IMU):
+  T_I_L t:  [-0.00625, 0.011775, -0.007645]
+  T_I_L R:  [1, 0, 0, 0, 1, 0, 0, 0, 1]
+==================================================
+INFO  Logging to /home/jian/m3_r2_ws/run/author_enwide/trajectory.tum
+WARN  Removed pointcloud: 1691509831957016952 < 1691509831977652418
+INFO  BiasInitializer: autodetected IMU as raw (mean |acc| = 9.91733).
+INFO  Bias initialized: -0.00667328 0.000403389    0.110478  -0.021486 -0.0241976 0.00314618
+INFO  Initial Pitch: 3.45666
+INFO  Initial Roll: 0.209204
+WARN  Removed pointcloud: 1691509854461721414 < 1691509854508768198
+INFO  Done with for loop.
+INFO  Bag closed

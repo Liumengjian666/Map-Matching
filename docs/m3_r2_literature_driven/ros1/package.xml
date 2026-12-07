@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>m3_r2_replay</name>
+  <version>0.1.0</version>
+  <description>Author height-image structure diagnostics public data research replay</description>
+  <maintainer email="research@example.org">Map Matching Research</maintainer>
+  <license>BSD</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>tf</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>rviz</exec_depend>
+  <exec_depend>rospkg</exec_depend>
+  <exec_depend>p64_t12_replay</exec_depend>
+</package>

@@ -1,0 +1,72 @@
+{
+  "frames": 12,
+  "ndt_covered_enwide": 4,
+  "ndt_misranks_enwide": 3,
+  "mid_ndt_unique_top1_corrections": 0,
+  "image_top1_on_ndt_misranks": 0,
+  "image_eligible_on_ndt_misranks": 3,
+  "visual_sample_diagnostics": {
+    "ENWIDE244": {
+      "valid_local": 17552,
+      "repeated_group_points": 15176,
+      "repeat_median_m": 0.0446386,
+      "spearman_mid_vs_weak_change": 0.0941379849961899,
+      "mid_positive_count": 17344
+    },
+    "FUSION1350": {
+      "valid_local": 12720,
+      "repeated_group_points": 0,
+      "repeat_median_m": null,
+      "spearman_mid_vs_weak_change": -0.03244524897512252,
+      "mid_positive_count": 12596
+    }
+  },
+  "ros1": {
+    "frames": 329,
+    "reference_frames": 329,
+    "same_timestamp": true,
+    "same_full_input": true,
+    "same_updates": true,
+    "max_abs_matrix_difference": 0.0,
+    "fine_points_median": 4449.0,
+    "base_points_median": 12242.0,
+    "unknown_points_median": 230.0
+  },
+  "author": {
+    "dataset": "ENWIDE_TunnelD",
+    "protocol": "AUTHOR_ONLINE_GEOMETRY_ODOMETRY",
+    "status": "COMPLETE",
+    "input_clouds": 1189,
+    "logged_poses": 1186,
+    "position_reference_pairs": 1183,
+    "rigid_position_rmse_m": 55.40558217733667,
+    "rigid_position_p95_m": 86.70495055495324,
+    "position_rpe_near_1s_rmse_m": 2.9488835296385747,
+    "chord_bievr_m": 23.90158643286123,
+    "chord_ms60_m": 25.112254883059972,
+    "chord_start_s": 20.003758668899536,
+    "chord_end_s": 33.00703454017639,
+    "wall_s": 34.79,
+    "host_hz_offline": 34.09025582063811,
+    "peak_rss_kib": 179264,
+    "paper_position_rmse_m": 4.35,
+    "paper_relative_error_rmse_percent": 10.8
+  },
+  "gates": {
+    "A": "PASS",
+    "B": "FAIL",
+    "C": "PASS",
+    "D": "FAIL",
+    "E": "BLOCKED",
+    "F": "FAIL",
+    "G": "PASS"
+  },
+  "blocked": {
+    "DR-ICP_full_text": "BLOCKED",
+    "GEODE_Shield1": "BLOCKED",
+    "ENWIDE_independent_fixed_frame": "BLOCKED",
+    "FusionPortable_station_repeatability": "BLOCKED"
+  },
+  "autonomous_algorithm": "NOT_RUN_GATE_E",
+  "m4": "NOT_STARTED"
+}
