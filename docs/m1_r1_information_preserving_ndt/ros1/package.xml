@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>m1_r1_replay</name>
+  <version>0.1.0</version>
+  <description>Native and M1 public data research replay</description>
+  <maintainer email="research@example.org">Map Matching Research</maintainer>
+  <license>BSD</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>rviz</exec_depend>
+  <exec_depend>rospkg</exec_depend>
+  <exec_depend>p64_t12_replay</exec_depend>
+</package>

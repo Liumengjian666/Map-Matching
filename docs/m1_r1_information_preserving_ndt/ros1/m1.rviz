@@ -1,0 +1,11 @@
+Panels: []
+Visualization Manager:
+  Global Options:
+    Fixed Frame: map
+  Displays:
+    - {Class: rviz/PointCloud2, Name: Prior map, Topic: /r4_live/map, Enabled: true, Size (Pixels): 2}
+    - {Class: rviz/PointCloud2, Name: Current scan, Topic: /r4_live/scan, Enabled: true, Size (Pixels): 1}
+    - {Class: rviz/PointCloud2, Name: Retained, Topic: /r4_live/retained, Enabled: true, Color Transformer: FlatColor, Color: "0; 220; 70", Size (Pixels): 3}
+    - {Class: rviz/PointCloud2, Name: Removed, Topic: /r4_live/removed, Enabled: true, Color Transformer: FlatColor, Color: "255; 75; 50", Size (Pixels): 2}
+    - {Class: rviz/Path, Name: Localization trajectory, Topic: /r4_live/trajectory, Enabled: true}
+    - {Class: rviz/Marker, Name: Selection quality, Marker Topic: /r4_live/m1_quality, Enabled: true}
