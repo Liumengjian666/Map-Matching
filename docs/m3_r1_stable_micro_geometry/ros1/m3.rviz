@@ -1,0 +1,30 @@
+Panels: []
+Visualization Manager:
+  Global Options:
+    Fixed Frame: map
+  Displays:
+    - {Class: rviz/PointCloud2, Name: Prior map, Topic: /r4_live/map, Enabled: true, Size (Pixels): 2}
+    - {Class: rviz/PointCloud2, Name: Current scan, Topic: /r4_live/scan, Enabled: true, Size (Pixels): 3}
+    - {Class: rviz/Path, Name: Localization trajectory, Topic: /r4_live/trajectory, Enabled: true}
+    - {Class: rviz/MarkerArray, Name: Degeneracy and weak subspaces, Marker Topic: /r4_live/m2_subspace, Enabled: true}
+    - Class: rviz/PointCloud2
+      Name: Stable base geometry
+      Topic: /r4_live/m3_base
+      Enabled: true
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 48; 178; 255
+    - Class: rviz/PointCloud2
+      Name: Stable distinctive geometry
+      Topic: /r4_live/m3_detail
+      Enabled: true
+      Size (Pixels): 6
+      Color Transformer: FlatColor
+      Color: 80; 255; 80
+    - Class: rviz/PointCloud2
+      Name: Undetermined structure
+      Topic: /r4_live/m3_unknown
+      Enabled: true
+      Size (Pixels): 2
+      Color Transformer: FlatColor
+      Color: 184; 100; 135

@@ -1,0 +1,82 @@
+{
+  "fixed_frame_count": 12,
+  "fixed_contexts": 58,
+  "candidate_rows": 4716,
+  "repeatability": [
+    {
+      "a": 1502736,
+      "b": 1348506,
+      "union": 2464407,
+      "supported": 17417,
+      "micro": 0,
+      "mode": "map",
+      "support_fraction": 0.011590192821626686,
+      "median_cross_group_distance_m": 0.02843568307310443,
+      "median_local_rms_a_m": 0.01229603003793249,
+      "median_local_rms_b_m": 0.01087999980056091,
+      "median_background_rms_m": 0.01823525183900349,
+      "median_normal_angle_deg": 9.235583190806944,
+      "p95_joint_offset_m": 0.012066307780913853,
+      "p99_joint_offset_m": 0.015103485370665401
+    },
+    {
+      "a": 1502736,
+      "b": 1348506,
+      "union": 2464407,
+      "supported": 21029,
+      "micro": 0,
+      "mode": "map_ring",
+      "support_fraction": 0.013993808626398782,
+      "median_cross_group_distance_m": 0.028534468384166078,
+      "median_local_rms_a_m": 0.01232767336293538,
+      "median_local_rms_b_m": 0.011078229236064704,
+      "median_background_rms_m": 0.034992007405367904,
+      "median_normal_angle_deg": 10.3747054572651,
+      "p95_joint_offset_m": 0.05225414006273759,
+      "p99_joint_offset_m": 0.07824669290013961
+    }
+  ],
+  "read_only_equivalence": {
+    "frames": 329,
+    "timestamps_equal": true,
+    "input_points_equal": true,
+    "map_updates_equal": true,
+    "max_abs_pose_matrix_difference": 0.0
+  },
+  "candidate_denominators": [
+    {
+      "contract": "CONDITIONAL_TUNNELS_TUNNELD_COMMON_FRAME",
+      "contexts": 6,
+      "covered": 4,
+      "native_misrank": 3
+    },
+    {
+      "contract": "HISTORICAL_DEPTH_REFERENCE",
+      "contexts": 3,
+      "covered": 3,
+      "native_misrank": 3
+    }
+  ],
+  "ENWIDE_conditional": {
+    "native_misranks": 3,
+    "corrected_top1": 0
+  },
+  "historical_depth": {
+    "native_misranks": 3,
+    "corrected_top1": 0
+  },
+  "gates": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "FAIL",
+    "F": "FAIL",
+    "G": "PASS",
+    "stable_micro_certificate": "FAIL",
+    "independent_ENWIDE_truth": "BLOCKED",
+    "FusionPortable_station_repeatability": "BLOCKED",
+    "realtime_10_hz": "FAIL",
+    "M4_ready": "FAIL"
+  }
+}
