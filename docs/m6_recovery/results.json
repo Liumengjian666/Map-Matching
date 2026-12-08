@@ -1,0 +1,171 @@
+{
+  "task": "M6-R1-EVENT-TRIGGERED-MULTI-HYPOTHESIS-RECOVERY",
+  "parent": "1d002534070f0b2809ad63123997f1eed55b8b66",
+  "plan_parent": "4b9cb0a8c0f74391b65a097ff037186510097a65",
+  "status": "FAIL",
+  "gates": {
+    "early": "PASS",
+    "normal_conditional": "PASS",
+    "candidate_coverage_after_loss": "FAIL",
+    "naturally_corrected_modes": "FAIL",
+    "tail": "FAIL",
+    "full_return": "BLOCKED",
+    "ros1_native_speed": "BLOCKED"
+  },
+  "candidate_budget": {
+    "spacing_m": 0.2,
+    "max_offset_m": 2.2,
+    "max_slots": 23,
+    "score_source_max": 1400,
+    "max_causal_scans": 3
+  },
+  "first_axis_audit": {
+    "total_frames": 8,
+    "banks": 0
+  },
+  "corrected_axis_audit": {
+    "total_frames": 8,
+    "banks": 6,
+    "near_raw_fixed_frames": 4,
+    "near_supported_fixed_frames": 3,
+    "near_supported_after_loss": 0
+  },
+  "shield1": [
+    {
+      "window": "early",
+      "arm": "F",
+      "scans": 200,
+      "pairs": 52,
+      "axial_rmse_m": 0.2628962324,
+      "loss_s": 0.0,
+      "attempts": 0,
+      "banks": 0,
+      "committed": 0
+    },
+    {
+      "window": "early",
+      "arm": "H",
+      "scans": 200,
+      "pairs": 52,
+      "axial_rmse_m": 0.2628962324,
+      "loss_s": 0.0,
+      "attempts": 0,
+      "banks": 0,
+      "committed": 0
+    },
+    {
+      "window": "early",
+      "arm": "R",
+      "scans": 200,
+      "pairs": 52,
+      "axial_rmse_m": 0.2628962324,
+      "loss_s": 0.0,
+      "attempts": 0,
+      "banks": 0,
+      "committed": 0
+    },
+    {
+      "window": "late",
+      "arm": "F",
+      "scans": 100,
+      "pairs": 25,
+      "axial_rmse_m": 4.227756064,
+      "loss_s": 6.499577434,
+      "attempts": 0,
+      "banks": 0,
+      "committed": 0
+    },
+    {
+      "window": "late",
+      "arm": "H",
+      "scans": 100,
+      "pairs": 25,
+      "axial_rmse_m": 4.93731386,
+      "loss_s": 5.999960003,
+      "attempts": 0,
+      "banks": 0,
+      "committed": 0
+    },
+    {
+      "window": "late",
+      "arm": "R",
+      "scans": 100,
+      "pairs": 25,
+      "axial_rmse_m": 5.213971327,
+      "loss_s": 5.999960003,
+      "attempts": 7,
+      "banks": 4,
+      "committed": 1
+    }
+  ],
+  "iilabs": [
+    {
+      "area": "east",
+      "arm": "R",
+      "frames": 169,
+      "ate_rmse_m": 0.02904338272,
+      "identical": 169,
+      "status": "PASS"
+    },
+    {
+      "area": "east",
+      "arm": "S",
+      "frames": 169,
+      "ate_rmse_m": 0.02922096761,
+      "identical": 169,
+      "status": "PASS"
+    },
+    {
+      "area": "turn",
+      "arm": "R",
+      "frames": 119,
+      "ate_rmse_m": 0.02636832167,
+      "identical": 119,
+      "status": "PASS"
+    },
+    {
+      "area": "turn",
+      "arm": "S",
+      "frames": 119,
+      "ate_rmse_m": 0.02636832167,
+      "identical": 119,
+      "status": "PASS"
+    },
+    {
+      "area": "west",
+      "arm": "R",
+      "frames": 389,
+      "ate_rmse_m": 0.03393584346,
+      "identical": 389,
+      "status": "PASS"
+    },
+    {
+      "area": "west",
+      "arm": "S",
+      "frames": 389,
+      "ate_rmse_m": 0.03392732655,
+      "identical": 389,
+      "status": "PASS"
+    },
+    {
+      "area": "combined",
+      "arm": "R",
+      "frames": 677,
+      "ate_rmse_m": 0.03153583238,
+      "identical": 677,
+      "status": "PASS"
+    },
+    {
+      "area": "combined",
+      "arm": "S",
+      "frames": 677,
+      "ate_rmse_m": 0.03157149844,
+      "identical": 677,
+      "status": "PASS"
+    }
+  ],
+  "confirmed_wrong_conditional_switches": 1,
+  "confirmed_recoveries": 0,
+  "repairs": 1,
+  "next": "awaiting_research_control_acceptance"
+}

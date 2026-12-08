@@ -63,10 +63,16 @@ void window(const std::filesystem::path& dir,const std::filesystem::path& out,Cl
   const Eigen::Quaternionf q=Eigen::Quaternionf(w,x,y,z).normalized();
   std::ofstream output(out);
   output<<std::setprecision(17)<<"arm,stamp_ns,x,y,z,qx,qy,qz,qw,input,selected,replaced,corrections,core_ms,select_ms,match_ms,m2,h_attempt,h_result,h_reason,h_screen_ms,h_validate_ms,h_innovation,h_nis,h_end_m2,h_seed_hits,h_end_hits,h_m1_selected,k_rank,k_support,k_split,k_e0,k_e1,k_e2,k_e3,k_e4,k_e5,k_update,k_info_ms,k_projection_ms\n";
-  Matcher mh('K',target,map,native,nullptr),mj('K',target,map,native,nullptr);
+  Matcher mh('R',target,map,native,nullptr),mj('R',target,map,native,nullptr);
   mj.h_m1=true;
   Registration::Ptr rh(&mh,[](Registration*){}),rj(&mj,[](Registration*){});
   Tracker h(rh,pos,q,0.),j(rj,pos,q,0.);
+  recovery::History h_history,j_history;
+  std::ofstream events_h(out.string()+".R_events"),events_j(out.string()+".S_events");
+  events_h<<"frame,stamp_ns,trigger,outcome,past,slots,modes,single_ms,past_ms,refine_ms,guard_ms,total_ms\n";
+  events_j<<"frame,stamp_ns,trigger,outcome,past,slots,modes,single_ms,past_ms,refine_ms,guard_ms,total_ms\n";
+  mh.recovery_log=&events_h;
+  mj.recovery_log=&events_j;
   Imu sample;
   auto next=[&]()->bool{
     return bool(imu>>sample.t>>sample.acc.x()>>sample.acc.y()>>sample.acc.z()
@@ -95,11 +101,18 @@ void window(const std::filesystem::path& dir,const std::filesystem::path& out,Cl
     const auto apply=[&](char arm,Tracker& tracker,Matcher& matcher){
       const auto begin=Clock::now();
       for(const auto& item:batch) tracker.predict(rosTime(item.t),item.acc,item.gyro);
+      auto& memory=arm=='R'?h_history:j_history;
+      auto& registration=arm=='R'?rh:rj;
       matcher.high=cloud;
+      matcher.scan_stamp=stamp;
+      matcher.recovery_velocity=tracker.vel();
+      matcher.past=memory.propagate(batch,stamp);
       tracker.decision_hook=[&](const Pose& prediction,Pose& matched){return mapAdmission(tracker,matcher,prediction,matched);};
       matcher.h_pred_cov=tracker.covariance();
       const auto before=tracker.map_updates;
       tracker.correct(rosTime(stamp),base);
+      if(matcher.stats.h_attempt!="F")memory.anchors.clear();
+      else if(tracker.map_updates>before)memory.keep(std::move(matcher.recovery_points),tracker,registration,stamp);
       const auto p=tracker.pos();
       const auto q=tracker.quat();
       const auto& s=matcher.stats;
@@ -111,8 +124,8 @@ void window(const std::filesystem::path& dir,const std::filesystem::path& out,Cl
       for(int i=0;i<6;++i) output<<','<<s.k_space.eigen(i);
       output<<','<<s.k_update<<','<<s.k_info_ms<<','<<s.k_project_ms<<'\n';
     };
-    apply('K',h,mh);
-    apply('L',j,mj);
+    apply('R',h,mh);
+    apply('S',j,mj);
   }
 }
 }

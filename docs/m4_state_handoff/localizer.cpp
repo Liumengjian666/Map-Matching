@@ -54,6 +54,7 @@ ros::Time rosTime(Stamp stamp) { ros::Time t; t.fromNSec(stamp); return t; }
 #include "m1_cached.hpp"
 #include "admission.hpp"
 #include "subspace.hpp"
+#include "recovery.hpp"
 
 template<typename T> void read(std::istream& s,T* out,size_t n=1) {
   if (!s.read(reinterpret_cast<char*>(out),sizeof(T)*n)) throw std::runtime_error("Truncated sensor/map input");
@@ -388,13 +389,21 @@ class Matcher : public Registration {
   bool h_m1=false;
   Eigen::MatrixXf h_pred_cov;
   Pose k_candidate=Pose::Identity();
+  recovery::Risk risk;
+  pcl::search::KdTree<Point> recovery_index;
+  Stamp scan_stamp=0;
+  V3 recovery_velocity=V3::Zero();
+  std::vector<recovery::Evidence> past;
+  bievr::Pointcloud recovery_points;
+  std::ostream* candidate_log=nullptr;
+  std::ostream* recovery_log=nullptr;
 
  protected:
   void computeTransformation(Cloud& aligned,const Matrix4& filter_guess) override {
     const Pose guess=map_from_filter*filter_guess;
     stats={};
     stats.input=high.size();
-    if(arm=='H'||arm=='K'){
+    if(arm=='H'||arm=='K'||arm=='R'){
       runFrontend(aligned,filter_guess,guess);
       return;
     }
@@ -570,6 +579,129 @@ class Matcher : public Registration {
     return motion::describe(info);
   }
 
+  void tryRecovery(const Pose& filter_guess, const LocalPose& seed, const bievr::Pointcloud& chosen, Pose& fitted) {
+    using namespace recovery;
+    const auto start=Clock::now();
+    const LocalPose baseline(fitted.cast<double>());
+    const double shift=(baseline.translation()-seed.translation()).norm();
+    std::string reason=risk.observe(double(stats.effective)/std::max<size_t>(1,chosen.size()),
+                                    stats.h_nis,shift,stats.converged);
+    const bool diagnostic_mode=std::getenv("M6_FIXED_DIAGNOSTIC")!=nullptr;
+    static const std::set<size_t> diagnostic_frames{2524,2531,2540,2548,2557,2568,2593,2611};
+    const bool diagnostic=diagnostic_mode && diagnostic_frames.count(frame_number);
+    if(diagnostic_mode&&!diagnostic)return;
+    if(!diagnostic && (reason=="F_STABLE"||!risk.allow(scan_stamp)))return;
+    if(diagnostic)reason="FIXED_SHADOW";
+    risk.last_bank=scan_stamp;
+    double single_ms=0.,past_ms=0.,refine_ms=0.,guard_ms=0.;
+    size_t slots=0,modes=0;
+    std::string outcome="NO_RELIABLE_AXIS";
+    const auto record=[&] {
+      if(recovery_log) *recovery_log<<std::setprecision(17)<<frame_number<<','<<scan_stamp<<','<<reason<<','<<outcome<<','
+        <<past.size()<<','<<slots<<','<<modes<<','<<single_ms<<','<<past_ms<<','<<refine_ms<<','<<guard_ms<<','<<elapsedMs(start)<<'\n';
+    };
+    const auto axis=searchAxis(recovery_index,getInputTarget(),seed,stats.weak,recovery_velocity);
+    if(!axis){record();return;}
+    if(recovery_points.size()<minimum || !baseline.matrix().allFinite()){outcome="NO_SOURCE_OR_BASELINE";record();return;}
+    const auto log=[&](const char* stage,const Candidate& c) {
+      if(!candidate_log)return;
+      const auto& t=c.pose.translation();
+      *candidate_log<<std::setprecision(17)<<frame_number<<','<<scan_stamp<<','<<stage<<','<<c.slot<<','
+        <<t.x()<<','<<t.y()<<','<<t.z()<<','<<axis->x()<<','<<axis->y()<<','<<axis->z()<<','
+        <<c.now.support<<','<<c.now.loss<<','<<c.viable<<','<<c.temporal<<','<<c.temporal_viable<<','
+        <<c.historical[0].support<<','<<c.historical[0].loss<<','<<c.historical[1].support<<','<<c.historical[1].loss<<'\n';
+    };
+    std::vector<Candidate> bank;
+    for(int k=-half_slots;k<=half_slots;++k){
+      bank.push_back(slotAt(baseline,seed,*axis,k));
+      score(bank.back(),*map,recovery_points,past,single_ms,past_ms);
+      log("SLOT",bank.back());
+    }
+    slots=bank.size();
+    Candidate base;
+    base.pose=baseline;
+    score(base,*map,recovery_points,past,single_ms,past_ms);
+    log("BASE",base);
+    std::set<size_t> selected;
+    for(bool temporal:{false,true})for(size_t i:peaks(bank,temporal))selected.insert(i);
+    std::vector<Candidate> fitted_modes{base};
+    for(size_t i:selected){
+      auto mode=bank[i];
+      const auto fit_start=Clock::now();
+      bievr::LsqRegistration optimize(*map,recovery_points);
+      mode.pose=optimize.computeTransformation(mode.pose);
+      refine_ms+=elapsedMs(fit_start);
+      score(mode,*map,recovery_points,past,single_ms,past_ms);
+      const bool legal=bounded(mode.pose,seed,*axis) && optimize.numEffectivePoints()>0;
+      mode.viable &= legal;
+      mode.temporal_viable &= legal;
+      log("REFINED",mode);
+      if(!legal || !mode.viable)continue;
+      const auto equivalent=std::find_if(fitted_modes.begin(),fitted_modes.end(),
+        [&](const auto& known){return !distinct(mode,known);});
+      if(equivalent==fitted_modes.end())fitted_modes.push_back(mode);
+      else if((equivalent->pose.translation()-base.pose.translation()).norm()>=spacing &&
+              mode.temporal<equivalent->temporal) *equivalent=mode;
+    }
+    modes=fitted_modes.size();
+    const auto best=[&](bool temporal)->const Candidate*{
+      const Candidate* winner=nullptr;
+      for(const auto& c:fitted_modes) {
+        if(temporal?!c.temporal_viable:!c.viable)continue;
+        if(!winner || (temporal?c.temporal<winner->temporal:c.now.loss<winner->now.loss))winner=&c;
+      }
+      return winner;
+    };
+    const Candidate* one=best(false);
+    const Candidate* winner=best(true);
+    if(one)log("TOP_SINGLE",*one);
+    if(winner)log("TOP_TEMPORAL",*winner);
+    const auto guard_start=Clock::now();
+    outcome="NO_TEMPORAL_ALTERNATIVE";
+    if(winner && distinct(*winner,base)){
+      const bool beats_base=winner->now.loss < base.now.loss &&
+                            winner->historical[0].loss < base.historical[0].loss &&
+                            winner->historical[1].loss < base.historical[1].loss;
+      const bool unique=std::none_of(fitted_modes.begin(),fitted_modes.end(),[&](const auto& q){
+        return &q!=winner && q.temporal_viable && q.temporal<=winner->temporal+1e-9;
+      });
+      outcome="TEMPORAL_AMBIGUOUS";
+      if(beats_base && unique){
+        bievr::LsqRegistration verify(*map,chosen);
+        const LocalPose final_pose=verify.computeTransformation(winner->pose);
+        Candidate final_candidate;
+        final_candidate.slot=winner->slot;
+        final_candidate.pose=final_pose;
+        score(final_candidate,*map,recovery_points,past,single_ms,past_ms);
+        const Score final=heightScore(*map,chosen,final_pose);
+        const Score original=heightScore(*map,chosen,baseline);
+        const Pose attempt=final_pose.matrix().cast<float>();
+        const double nis=frontend::innovation(filter_guess,(map_from_filter.transpose()*attempt).eval(),h_pred_cov);
+        log("FINAL_RECHECK",final_candidate);
+        if(nis>frontend::chi2_6_99)outcome="OUTSIDE_NATIVE_ADMISSION";
+        else if(verify.numEffectivePoints()<=0 || !bounded(final_pose,seed,*axis) ||
+                !final_candidate.temporal_viable || final.support<std::max<size_t>(minimum,original.support) ||
+                final.loss>=original.loss || final_candidate.now.loss>=base.now.loss ||
+                final_candidate.historical[0].loss>=base.historical[0].loss ||
+                final_candidate.historical[1].loss>=base.historical[1].loss ||
+                (final_pose.translation()-winner->pose.translation()).norm()>=spacing)
+          outcome="FINAL_RECHECK_FAILED";
+        else if(diagnostic)outcome="SHADOW_ELIGIBLE";
+        else{
+          outcome="RECOVERY_ADMITTED";
+          fitted=attempt;
+          stats.converged=true;
+          stats.effective=final.support;
+          stats.h_nis=nis;
+          stats.h_reason=outcome;
+          risk.pending=false;
+        }
+      }
+    }
+    guard_ms=elapsedMs(guard_start);
+    record();
+  }
+
   void runFrontend(Cloud& aligned,const Pose& filter_guess,const Pose& guess) {
     const LocalPose seed(guess.cast<double>());
     const auto full=cloudOf(high);
@@ -587,7 +719,9 @@ class Matcher : public Registration {
     coarse_points=bievr::Pointcloud();
     fine_points=bievr::Pointcloud();
     Pose fitted=guess;
+    recovery_points.clear();
     if(initial.pose_safe_for_reduction_hint) {
+      if(arm=='R')risk.normal();
       stats.h_attempt="NDT";
       Cloud::ConstPtr chosen=full;
       const auto select=Clock::now();
@@ -657,6 +791,10 @@ class Matcher : public Registration {
         const auto observability_start=Clock::now();
         stats.k_space=motion::describe(fineInformation(chosen,candidate,seed));
         stats.k_info_ms=elapsedMs(observability_start);
+      }
+      if(arm=='R'){
+        recovery_points=recovery::pool(chosen);
+        tryRecovery(filter_guess,seed,chosen,fitted);
       }
       stats.h_validate_ms=elapsedMs(verify);
     }
@@ -740,6 +878,7 @@ struct Branch {
   std::deque<Motion> history;
   std::ofstream stream;
   Stamp predicted=0;
+  recovery::History recovery_history;
 
   Branch(Registration::Ptr r,Matcher& m,std::unique_ptr<Tracker> t,
          std::deque<Motion> h,Stamp stamp,const std::string& file)
@@ -851,7 +990,7 @@ struct View {
     decision.color.a=1;
     decision.color.r=corrections?0.f:1.f;
     decision.color.g=corrections?1.f:0.f;
-    decision.text=m.arm=='K'?m.stats.k_update:m.arm=='H'?m.stats.h_result:(corrections?"Map observation submitted":"No map observation");
+    decision.text=m.arm=='K'?m.stats.k_update:(m.arm=='H'||m.arm=='R')?m.stats.h_result:(corrections?"Map observation submitted":"No map observation");
     valid.publish(decision);
     p.pose=poseMessage(post);
     poses.poses.push_back(p);
@@ -1004,7 +1143,7 @@ class Engine {
   std::deque<Scan> waiting;
   std::optional<Imu> previous;
   std::unique_ptr<View> view;
-  std::ofstream query_trace,fixed,profiles,trials;
+  std::ofstream query_trace,fixed,profiles,trials,recovery_events,recovery_candidates;
   size_t late_fork=0;
   bool diagnostic=false;
   std::unique_ptr<fast_gicp::FastVGICP<Point,Point>> vgicp;
@@ -1013,6 +1152,14 @@ class Engine {
     auto* matcher=new Matcher(arm,target,map,native,coarse.get(),map_from_filter,vgicp.get());
     Registration::Ptr ptr(matcher);
     matcher->h_m1=std::getenv("H_M1") && std::string(std::getenv("H_M1"))=="1";
+    if(arm=='R'){
+      recovery_events.open(out+"/recovery_events.csv");
+      recovery_candidates.open(out+"/recovery_candidates.csv");
+      recovery_events<<"frame,stamp_ns,trigger,outcome,past,slots,modes,single_ms,past_ms,refine_ms,guard_ms,total_ms\n";
+      recovery_candidates<<"frame,stamp_ns,stage,slot,x,y,z,axis_x,axis_y,axis_z,support,single_loss,single_legal,temporal_loss,temporal_legal,past0_support,past0_loss,past1_support,past1_loss\n";
+      matcher->candidate_log=&recovery_candidates;
+      matcher->recovery_log=&recovery_events;
+    }
     auto estimator=from.tracker->r2_fork(ptr);
     if((estimator->logged_mean()-from.tracker->logged_mean()).norm()!=0 ||
        (estimator->covariance()-from.tracker->covariance()).norm()!=0)
@@ -1160,7 +1307,7 @@ class Engine {
     const double deskew_ms=elapsedMs(deskew_start);
     if(!matcher.high.size()) throw std::runtime_error("Empty scan");
     matcher.peer_budget=budget;
-    matcher.inspect_now=testing&&(frame%25==0)&&matcher.arm!='H'&&matcher.arm!='K';
+    matcher.inspect_now=testing&&(frame%25==0)&&matcher.arm!='H'&&matcher.arm!='K'&&matcher.arm!='R';
     matcher.frame_number=frame;
     matcher.query_trace=query_trace.is_open()?&query_trace:nullptr;
     const auto corr_start=Clock::now();
@@ -1169,7 +1316,12 @@ class Engine {
     branch.tracker->decision_hook=[&](const Pose& prediction,Pose& matched){
       return mapAdmission(*branch.tracker,matcher,prediction,matched);
     };
-    if(matcher.arm=='H'||matcher.arm=='K') matcher.h_pred_cov=branch.tracker->covariance();
+    if(matcher.arm=='H'||matcher.arm=='K'||matcher.arm=='R') matcher.h_pred_cov=branch.tracker->covariance();
+    if(matcher.arm=='R'){
+      matcher.scan_stamp=scan.last;
+      matcher.recovery_velocity=pred_vel;
+      matcher.past=branch.recovery_history.propagate(observations,scan.last);
+    }
     branch.tracker->correct(rosTime(scan.last),cloudOf(matcher.high));
     if(!branch.history.empty()){
       branch.history.back().p=branch.tracker->pos();
@@ -1177,6 +1329,10 @@ class Engine {
     }
     const size_t count=branch.tracker->map_updates-before;
     if(count>1) throw std::runtime_error("Repeated map observation");
+    if(matcher.arm=='R'){
+      if(matcher.stats.h_attempt!="F")branch.recovery_history.anchors.clear();
+      else if(count)branch.recovery_history.keep(std::move(matcher.recovery_points),*branch.tracker,branch.registration,scan.last);
+    }
     const double core=elapsedMs(begin);
     const double corr=elapsedMs(corr_start)-matcher.stats.select_ms-matcher.stats.match_ms-matcher.stats.probe_ms;
     const auto s=matcher.stats;

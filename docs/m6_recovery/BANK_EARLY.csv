@@ -1,0 +1,1 @@
+frame,stage,slot,x,y,z,axis_x,axis_y,axis_z,support,single_loss,single_legal,temporal_loss,temporal_legal,past0_support,past0_loss,past1_support,past1_loss,stamp_ns,ref_ts,ref_x,ref_y,ref_z,ref_axial_abs_m,ref_position_m,near_conditional_axial
