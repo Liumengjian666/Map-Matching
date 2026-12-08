@@ -1,0 +1,31 @@
+{
+  "candidate": "IILABS Livox Slippage dated 2025-02-05",
+  "map_source": "separate Nav A DIFF build, frozen c72c5d6f19b622759f421f05c01c3ee09433ed9967a4b2df0f313129c744f158",
+  "selection": "One public sequence. Complete recording after the causal initialization prefix; no data-dependent trimming. Ramp/Elevator excluded because coverage contract was not established.",
+  "bootstrap": {
+    "prefix_s": 1.0,
+    "xy_seed_spacing_m": 3.0,
+    "yaw_seed_spacing_deg": 45,
+    "height_seed_m": 0.0,
+    "max_refinements": 24,
+    "score": "fixed DIRECT7 native score with common source IDs",
+    "merge_translation_m": 0.75,
+    "merge_rotation_deg": 30,
+    "min_support_fraction": 0.35,
+    "stationarity": "max gyro norm <=0.15 rad/s and early two-scan aligned difference <=0.15 m, <=5 deg",
+    "reference": "never loaded by bootstrap or replay"
+  },
+  "voxel_m": 0.18,
+  "random_seeds": [7,19,31],
+  "model": "frozen M1-R1 original selection.hpp; ceil is excluded, retain floor(0.5*n) unless frozen fallback",
+  "rms": {"upstream": "d9a01440ff27f16dbd246819014b70e9ebfd2538", "K":10, "in_out_voxel_m":0.15,
+          "calibration": "median author entropy ratio at half-source on first 10 historical IILABS west development frames; one calibration, no test optimization"},
+  "threads": 8,
+  "accepted_mocap_bracket_ns": 20000000,
+  "rpe_step_s": 1.0,
+  "rpe_max_time_error_s": 0.06,
+  "loss": {"translational_error_m":0.5,"min_continuous_s":1.0,"max_reference_sample_gap_s":0.2},
+  "paired_probe": "12 equally spaced indices across the available trajectory, common A predicted pose; excluded from runtime",
+  "gates": {"reduction_min":0.50,"core_reduction_min":0.30,"noninferiority_max_increase":0.05,
+            "same_budget_superiority_min":0.20,"approx_budget_relative_difference":0.10}
+}
