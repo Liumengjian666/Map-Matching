@@ -1,0 +1,12 @@
+<launch>
+  <arg name="previous" default="/home/jian/shield1_mechanism_ws/run"/>
+  <arg name="current" default="/home/jian/m4_shield1_ws/run"/>
+  <arg name="out" default="$(arg current)/ros_live"/>
+  <arg name="arm" default="F"/>
+  <arg name="threads" default="4"/>
+  <arg name="rviz" default="true"/>
+  <param name="/use_sim_time" value="true"/>
+  <node pkg="m4_shield1" type="run_node.sh" name="m4_shield1" output="screen"
+        args="$(arg previous)/fixed/prior_ndt_15cm.pcd $(arg previous)/fixed/prior_bievr_observed.bin $(arg current)/centroids.bin $(arg current)/anchor.txt $(arg out) $(arg arm) 0 $(arg threads)"/>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="shield1_rviz" args="-d $(find m4_shield1)/shield1.rviz"/>
+</launch>

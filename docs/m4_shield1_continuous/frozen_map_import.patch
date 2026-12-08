@@ -1,0 +1,15 @@
+diff --git a/BIEVR/include/bievr_lio/bievr_map.h b/BIEVR/include/bievr_lio/bievr_map.h
+index 2da0af6..16168ef 100644
+--- a/BIEVR/include/bievr_lio/bievr_map.h
++++ b/BIEVR/include/bievr_lio/bievr_map.h
+@@ -7,0 +8 @@
++#include <stdexcept>
+@@ -42,0 +44,8 @@ class BIEVRMap {
++  // Read-only snapshot reconstruction. The caller supplies measured centroid statistics.
++  void importObservedVoxel(size_t key, Voxel voxel) {
++    if (!voxel.observed_ || voxel.num_points_ == 0 || map_.find(key) != map_.end())
++      throw std::runtime_error("Invalid frozen snapshot voxel");
++    voxels_cache_.push_front(key);
++    map_.emplace(key, VoxelEntry{std::move(voxel), voxels_cache_.begin()});
++  }
++

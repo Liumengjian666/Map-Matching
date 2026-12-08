@@ -1,0 +1,65 @@
+Panels:
+  - Class: rviz/Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/PointCloud2
+      Name: Frozen map
+      Enabled: true
+      Topic: /m4/map
+      Size (Pixels): 1
+      Color Transformer: FlatColor
+      Color: 110; 120; 140
+      Style: Points
+    - Class: rviz/PointCloud2
+      Name: Current scan
+      Enabled: true
+      Topic: /m4/scan
+      Size (Pixels): 2
+      Color Transformer: FlatColor
+      Color: 225; 225; 225
+      Style: Points
+    - Class: rviz/PointCloud2
+      Name: Coarse samples
+      Enabled: true
+      Topic: /m4/coarse
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 80; 170; 250
+      Style: Points
+    - Class: rviz/PointCloud2
+      Name: Fine samples
+      Enabled: true
+      Topic: /m4/fine
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 250; 165; 70
+      Style: Points
+    - Class: rviz/Pose
+      Name: Match
+      Enabled: true
+      Topic: /m4/match
+    - Class: rviz/Path
+      Name: UKF trajectory
+      Enabled: true
+      Topic: /m4/path
+      Color: 80; 255; 145
+    - Class: rviz/Marker
+      Name: M2 weak direction
+      Enabled: true
+      Marker Topic: /m4/weak_axis
+  Enabled: true
+  Global Options:
+    Fixed Frame: map
+    Background Color: 30; 32; 38
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 40
+      Focal Point: {X: 315, Y: 70, Z: -6}
+      Name: Current View
+      Pitch: 0.7
+      Yaw: 0.6
+Window Geometry:
+  Width: 1280
+  Height: 800

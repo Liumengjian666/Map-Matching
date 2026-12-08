@@ -1,0 +1,730 @@
+#include <algorithm>
+#include <chrono>
+#include <cstdint>
+#include <deque>
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <limits>
+#include <map>
+#include <memory>
+#include <optional>
+#include <vector>
+#include <set>
+#include <sstream>
+#include <unordered_map>
+
+#include <bievr_lio/ls_optimizer.h>
+#include <bievr_lio/preprocess.h>
+#include <bievr_lio/utils.h>
+#include <bievr_ros_common/conversions.h>
+#include <hdl_localization/pose_estimator.hpp>
+#include <livox_ros_driver/CustomMsg.h>
+#include <nav_msgs/Path.h>
+#include <pcl/common/transforms.h>
+#include <pclomp/ndt_omp.h>
+#include <rosbag/bag.h>
+#include <rosbag/view.h>
+#include <sensor_msgs/PointCloud2.h>
+#include <sensor_msgs/point_cloud2_iterator.h>
+#include <std_msgs/UInt64MultiArray.h>
+#include <visualization_msgs/Marker.h>
+#include <tbb/global_control.h>
+#include "m2.hpp"
+
+using Clock=std::chrono::steady_clock;
+using Stamp=uint64_t;
+using Point=pcl::PointXYZI;
+using Cloud=pcl::PointCloud<Point>;
+using Pose=Eigen::Matrix4f;
+using V3=Eigen::Vector3f;
+using Registration=pcl::Registration<Point,Point>;
+using Tracker=hdl_localization::PoseEstimator;
+using LocalPose=bievr::Transform;
+constexpr Stamp START=1706671544699506000ULL;
+constexpr Stamp OUTBOUND=1706671529700000000ULL;
+
+double elapsedMs(Clock::time_point start) {
+  return std::chrono::duration<double,std::milli>(Clock::now()-start).count();
+}
+ros::Time rosTime(Stamp stamp) { ros::Time t; t.fromNSec(stamp); return t; }
+
+template<typename T> void read(std::istream& s,T* out,size_t n=1) {
+  if (!s.read(reinterpret_cast<char*>(out),sizeof(T)*n)) throw std::runtime_error("Truncated sensor/map input");
+}
+template<typename T> void write(std::ostream& s,const T* in,size_t n=1) {
+  s.write(reinterpret_cast<const char*>(in),sizeof(T)*n);
+}
+
+struct Sum { uint64_t count=0; Eigen::Vector3d xyz=Eigen::Vector3d::Zero(); };
+
+void centroids(const char* prefix,const char* out) {
+  std::ifstream input(prefix,std::ios::binary);
+  std::ofstream output(out,std::ios::binary);
+  bievr::BIEVRMap map(bievr::BIEVRMap::Config{});
+  std::map<size_t,Sum> sums;
+  Stamp prior=0;
+  size_t frames=0;
+  if (!input||!output) throw std::runtime_error("Cannot open centroid inputs");
+  while(input.peek()!=EOF){
+    Stamp stamp;
+    uint32_t stage,n;
+    Eigen::Matrix4d p;
+    read(input,&stamp);
+    read(input,&stage);
+    read(input,&n);
+    read(input,p.data(),16);
+    if (stamp<=prior||stamp>=OUTBOUND||stage||n>300000) throw std::runtime_error("Prefix is not frozen outbound");
+    prior=stamp;
+    ++frames;
+    std::vector<std::array<double,4>> records(n);
+    read(input,records.data(),n);
+    for (const auto& rec:records) {
+      Eigen::Vector3d point=p.topLeftCorner<3,3>()*Eigen::Map<const Eigen::Vector3d>(rec.data())+p.topRightCorner<3,1>();
+      auto& bin=sums[map.hashIndex(point)];
+      bin.xyz+=point;
+      bin.count++;
+    }
+  }
+  if(frames!=2400) throw std::runtime_error("Wrong outbound frame count");
+  uint64_t n=sums.size();
+  write(output,&n);
+  for(const auto& [key,bin]:sums){
+    write(output,&key);
+    write(output,&bin.count);
+    write(output,bin.xyz.data(),3);
+  }
+  if(!output) throw std::runtime_error("Centroid output failed");
+}
+
+std::shared_ptr<const bievr::BIEVRMap> loadBump(const std::string& raster,const std::string& centroid) {
+  auto map=std::make_shared<bievr::BIEVRMap>(bievr::BIEVRMap::Config{});
+  std::ifstream bins(centroid,std::ios::binary), input(raster,std::ios::binary);
+  if (!bins||!input) throw std::runtime_error("Missing frozen height map or centroids");
+  std::unordered_map<size_t,Sum> sums;
+  uint64_t n;
+  read(bins,&n);
+  for(uint64_t i=0;i<n;++i){
+    size_t key;
+    Sum bin;
+    read(bins,&key);
+    read(bins,&bin.count);
+    read(bins,bin.xyz.data(),3);
+    sums.emplace(key,bin);
+  }
+  while(input.peek()!=EOF){
+    size_t key;
+    int dims[2];
+    Eigen::Matrix4d p;
+    bievr::Voxel voxel;
+    read(input,&key);
+    read(input,p.data(),16);
+    read(input,dims,2);
+    read(input,&voxel.mean_img_dist_);
+    if(dims[0]<=0||dims[1]<=0||dims[0]>2048||dims[1]>2048) throw std::runtime_error("Bad frozen raster shape");
+    voxel.T_C_W_=LocalPose(p);
+    voxel.observed_=true;
+    const auto& sum=sums.at(key);
+    voxel.num_points_=sum.count;
+    voxel.sum_=sum.xyz;
+    for(auto* m:{&voxel.bump_img_,&voxel.bump_smoothed_,&voxel.bump_weights_}){
+      m->resize(dims[0],dims[1]);
+      read(input,m->data(),m->size());
+    }
+    map->importObservedVoxel(key,std::move(voxel));
+  }
+  if(map->size()!=42778) throw std::runtime_error("Unexpected frozen raster count");
+  return map;
+}
+
+Cloud::Ptr loadTarget(const std::string& path) {
+  std::ifstream file(path,std::ios::binary);
+  std::string line;
+  while(std::getline(file,line)&&line!="DATA binary") {}
+  if(line!="DATA binary") throw std::runtime_error("Unsupported PCD");
+  auto cloud=Cloud::Ptr(new Cloud);
+  float xyz[3];
+  while(file.read(reinterpret_cast<char*>(xyz),sizeof xyz)){
+    Point p;
+    p.x=xyz[0];p.y=xyz[1];p.z=xyz[2];p.intensity=0;
+    cloud->push_back(p);
+  }
+  if(cloud->size()!=601555||file.gcount()!=0) throw std::runtime_error("Bad frozen NDT map");
+  return cloud;
+}
+
+Cloud::Ptr cloudOf(const bievr::Pointcloud& source) {
+  auto cloud=Cloud::Ptr(new Cloud);
+  cloud->reserve(source.size());
+  for (size_t i=0;i<source.size();++i) {
+    Point p;
+    p.x=source[i].x();p.y=source[i].y();p.z=source[i].z();p.intensity=0;
+    cloud->push_back(p);
+  }
+  return cloud;
+}
+
+struct Stats {
+  size_t input=0,selected=0,effective=0,coarse=0,fine=0;
+  int iterations=0, coarse_iterations=0;
+  double select_ms=0,match_ms=0,probe_ms=0, probability=0,step=0;
+  int leaves_initial=-1, leaves_final=-1, changes=-1, hits=-1;
+  double gradient0=-1,gradient1=-1;
+  std::string m2="NOT_RUN";
+  int weak_dim=0;
+  V3 weak=V3::Zero();
+  bool converged=false;
+};
+
+class Native : public pclomp::NormalDistributionsTransform<Point,Point> {
+ public:
+  void configure(const Cloud::ConstPtr& target,float resolution,int threads) {
+    setResolution(resolution);
+    setStepSize(.1);
+    setTransformationEpsilon(.01);
+    setMaximumIterations(35);
+    setNeighborhoodSearchMethod(pclomp::DIRECT7);
+    setNumThreads(threads);
+    setInputTarget(target);
+  }
+  void profileQueries(const Cloud& source,const Pose& pose,std::ostream& out) {
+    std::vector<TargetGridLeafConstPtr> neighbors;
+    double query_ms=0;
+    size_t queries=0,pairs=0;
+    for (const auto& p:source) {
+      Point w=p;
+      w.getVector3fMap()=pose.topLeftCorner<3,3>()*p.getVector3fMap()+pose.topRightCorner<3,1>();
+      const auto start=Clock::now();
+      target_cells_.getNeighborhoodAtPoint7(w,neighbors);
+      query_ms+=elapsedMs(start);
+      ++queries;
+      pairs+=neighbors.size();
+    }
+    out<<queries<<','<<pairs<<','<<query_ms;
+  }
+
+  void inspect(Cloud::ConstPtr source,const Pose& a,const Pose& b,Stats& out) {
+    const auto begin=Clock::now();
+    auto shape=endpoint(*source,a,true);
+    auto end=endpoint(*source,b,false);
+    out.leaves_initial=shape.leaves;
+    out.leaves_final=end.leaves;
+    out.hits=end.hits;
+    out.changes=0;
+    for(size_t i=0;i<shape.associations.size();++i)
+      out.changes+=shape.associations[i]!=end.associations[i];
+    out.gradient0=shape.gradient.norm();
+    out.gradient1=end.gradient.norm();
+    const auto m=m2::evaluate(shape.information);
+    out.m2=m2::name(m.state);
+    out.weak_dim=m.translation.dim;
+    if(m.translation.valid&&m.translation.dim&&!m.translation.ambiguous)
+      out.weak=a.topLeftCorner<3,3>()*m.translation.vectors.col(0).cast<float>();
+    out.probe_ms=elapsedMs(begin);
+  }
+ private:
+  struct Endpoint {
+    std::vector<std::vector<const void*>> associations;
+    m2::Information information;
+    Eigen::Matrix<double,6,1> gradient=Eigen::Matrix<double,6,1>::Zero();
+    size_t leaves=0,hits=0;
+  };
+
+  Endpoint endpoint(const Cloud& source,const Pose& pose,bool information) {
+    Endpoint result;
+    std::set<const void*> unique;
+    std::vector<TargetGridLeafConstPtr> neighbors;
+    const auto R=pose.topLeftCorner<3,3>().cast<double>().eval();
+    for(size_t i=0;i<source.size();++i){
+      const Point& p=source[i];
+      Point w=p;
+      w.getVector3fMap()=pose.topLeftCorner<3,3>()*p.getVector3fMap()+pose.topRightCorner<3,1>();
+      target_cells_.getNeighborhoodAtPoint7(w,neighbors);
+      Eigen::Matrix3d curvature=Eigen::Matrix3d::Zero();
+      Eigen::Vector3d g=Eigen::Vector3d::Zero();
+      double reward=0;
+      auto& ids=result.associations.emplace_back();
+      for(const auto* leaf:neighbors){
+        const Eigen::Vector3f offset=(w.getVector3fMap().cast<double>()-leaf->getMean()).cast<float>();
+        const Eigen::Matrix3f precision=leaf->getInverseCov().cast<float>();
+        const Eigen::Vector3f projected=precision*offset;
+        const float b=gauss_d2_;
+        const float exponent=std::exp(-.5f*b*offset.dot(projected));
+        const float gate=b*exponent;
+        if(!(gate>=0.f&&gate<=1.f)) continue;
+        ids.push_back(leaf);
+        unique.insert(leaf);
+        reward+=-gauss_d1_*exponent;
+        const double s=-gauss_d1_*gate;
+        curvature.noalias()+=s*precision.cast<double>();
+        g.noalias()+=s*projected.cast<double>();
+      }
+      std::sort(ids.begin(),ids.end(),std::less<const void*>());
+      result.hits+=!ids.empty();
+      Eigen::Matrix<double,3,6> j;
+      j<<R,-R*bievr::skew(p.getVector3fMap().cast<double>())/5.;
+      if(information) result.information.add(i,j.transpose()*curvature*j,reward);
+      result.gradient.noalias()+=j.transpose()*g;
+    }
+    result.leaves=unique.size();
+    return result;
+  }
+};
+
+bievr::Pointcloud voxelBudget(const bievr::Pointcloud& high,size_t budget) {
+  bievr::Pointcloud chosen=high;
+  double lo=.1,hi=2.;
+  for(int k=0;k<14;++k){
+    const double leaf=(lo+hi)*.5;
+    bievr::Pointcloud trial;
+    bievr::voxelDownsample(high,trial,leaf);
+    if(trial.size()>=budget){chosen=std::move(trial);lo=leaf;}
+    else hi=leaf;
+  }
+  bievr::Pointcloud points;
+  for(size_t k=0;k<budget;++k) points.push_back(chosen[k*chosen.size()/budget]);
+  return points;
+}
+
+class Matcher : public Registration {
+ public:
+  Matcher(char method,const Cloud::ConstPtr& target,std::shared_ptr<const bievr::BIEVRMap> bump,
+          Native& ndt,Native* coarse)
+      : arm(method),map(std::move(bump)),native(ndt),coarse_ndt(coarse) {
+    setInputTarget(target);
+  }
+
+  char arm;
+  Stats stats;
+  bievr::Pointcloud high,coarse_points,fine_points;
+  size_t peer_budget=0;
+  bool inspect_now=false;
+  bool observations=true;
+  std::ofstream* query_trace=nullptr;
+  size_t frame_number=0;
+
+ protected:
+  void computeTransformation(Cloud& aligned,const Matrix4& guess) override {
+    stats={};
+    stats.input=high.size();
+    const auto sample=Clock::now();
+    const LocalPose seed(guess.cast<double>());
+    bievr::Pointcloud chosen;
+    coarse_points=bievr::Pointcloud();
+    fine_points=bievr::Pointcloud();
+    if(arm=='D'||arm=='F'){
+      bievr::sampleInformed(*map,seed,high,coarse_points,fine_points,.1,300);
+      chosen=fine_points+coarse_points;
+    }else if(arm=='C'){
+      if(!peer_budget)throw std::runtime_error("C requires contemporaneous D point budget");
+      chosen=voxelBudget(high,peer_budget);
+      coarse_points=chosen;
+    }else{
+      chosen=high;
+      if(arm=='E') fine_points=chosen;
+      else coarse_points=chosen;
+    }
+    stats.selected=chosen.size();
+    stats.coarse=coarse_points.size();
+    stats.fine=fine_points.size();
+    const auto source=cloudOf(chosen);
+    stats.select_ms=elapsedMs(sample);
+    const auto match=Clock::now();
+    final_transformation_=guess;
+    if(arm=='E'||arm=='F'){
+      stats.iterations=-1;
+      bievr::LsqRegistration solve(*map,chosen);
+      const auto fit=solve.computeTransformation(seed);
+      final_transformation_=fit.matrix().cast<float>();
+      stats.effective=solve.numEffectivePoints();
+      stats.converged=stats.effective>0&&final_transformation_.allFinite();
+    }else{
+      Pose initial=guess;
+      bool coarse_converged=true;
+      native.setMaximumIterations(arm=='B'?25:35);
+      if(arm=='B') {
+        Cloud discard;
+        coarse_ndt->setMaximumIterations(25);
+        coarse_ndt->setInputSource(source);
+        coarse_ndt->align(discard,guess);
+        stats.coarse_iterations=coarse_ndt->getFinalNumIteration();
+        coarse_converged=coarse_ndt->hasConverged();
+        if(coarse_ndt->getFinalTransformation().allFinite()) initial=coarse_ndt->getFinalTransformation();
+      }
+      native.setInputSource(source);
+      native.align(aligned,initial);
+      final_transformation_=native.getFinalTransformation();
+      stats.iterations=native.getFinalNumIteration();
+      stats.converged=coarse_converged&&native.hasConverged();
+      stats.probability=native.getTransformationProbability();
+      stats.step=native.getLastIncrementalTransformation().topRightCorner<3,1>().norm();
+    }
+    stats.match_ms=elapsedMs(match);
+    if(query_trace && inspect_now) {
+      auto& trace=*query_trace;
+      trace<<arm<<','<<frame_number<<',';
+      if(arm=='E'||arm=='F') {
+        size_t hits=0;
+        double time=0;
+        for(size_t i=0;i<chosen.size();++i) {
+          const bievr::Point w=seed*chosen[i];
+          const auto start=Clock::now();
+          size_t key=map->hashIndex(w);
+          const auto* voxel=map->getVoxel(key);
+          if(!voxel&&map->nearestVoxel(w,key)) voxel=map->getVoxel(key);
+          time+=elapsedMs(start);
+          hits+=voxel!=nullptr;
+        }
+        trace<<chosen.size()<<','<<hits<<','<<time<<",bump";
+      } else {
+        native.profileQueries(*source,guess,trace);
+        trace<<",direct7";
+      }
+      trace<<'\n';
+    }
+    if(inspect_now) native.inspect(source,guess,final_transformation_.allFinite()?final_transformation_:guess,stats);
+    converged_=stats.converged;
+    observations=final_transformation_.allFinite() && ((arm=='A'||arm=='C'||arm=='D')||stats.converged);
+    if(!final_transformation_.allFinite()) final_transformation_=guess;
+    pcl::transformPointCloud(*input_,aligned,final_transformation_);
+  }
+ private:
+  std::shared_ptr<const bievr::BIEVRMap> map;
+  Native& native;
+  Native* coarse_ndt;
+};
+
+struct Imu {Stamp t; V3 acc,gyro;};
+struct Motion {Stamp t; V3 p; Eigen::Quaternionf q;};
+struct Scan {
+  Stamp first,last;
+  double convert_ms;
+  struct Return {V3 point;Stamp time;};
+  std::vector<Return> returns;
+};
+
+Scan convert(const livox_ros_driver::CustomMsg& msg) {
+  const auto started=Clock::now();
+  bievr::StampedIntensityPointcloud raw;
+  if(!bievr::msgToPointcloud(msg,1,raw)) return {};
+  Scan scan{raw.stamp,raw.end_stamp,0,{}};
+  scan.returns.reserve(raw.size());
+  const auto times=raw.times();
+  const V3 ext(.04165,.02326,-.0284);
+  for(size_t i=0;i<raw.size();++i){
+    const Eigen::Vector3d lidar=raw[i].head<3>();
+    const double range2=lidar.squaredNorm();
+    if(range2<.25 || range2>40000 || !lidar.allFinite()) continue;
+    scan.returns.push_back({lidar.cast<float>()+ext,raw.stamp+bievr::sToNs(times(0,i))});
+  }
+  scan.convert_ms=elapsedMs(started);
+  return scan;
+}
+
+struct Branch {
+  Registration::Ptr registration;
+  Matcher& matcher;
+  std::unique_ptr<Tracker> tracker;
+  std::deque<Motion> history;
+  std::ofstream stream;
+  Stamp predicted=0;
+
+  Branch(Registration::Ptr r,Matcher& m,std::unique_ptr<Tracker> t,
+         std::deque<Motion> h,Stamp stamp,const std::string& file)
+      : registration(std::move(r)),matcher(m),tracker(std::move(t)),history(std::move(h)),
+        stream(file),predicted(stamp) {
+    if(!stream) throw std::runtime_error("Cannot write result");
+    stream<<std::setprecision(12)<<"frame,stamp_ns,x,y,z,qx,qy,qz,qw,match_x,match_y,match_z,corrections,"
+      "input,selected,effective,selected_coarse,selected_fine,iter,coarse_iter,last_step_m,converged,probability,convert_ms,"
+      "predict_ms,deskew_ms,select_ms,match_ms,ndt_probe_ms,ukf_wrapper_ms,core_ms,callback_wall_ms,lag_ms,"
+      "leaves_initial,leaves_final,association_changes,supported_endpoint,gradient0,gradient1,m2,m2_dim,axis_x,axis_y,axis_z\n";
+  }
+
+  void remember(Stamp time) {
+    history.push_back({time,tracker->pos(),tracker->quat().normalized()});
+    while(history.size()>2&&history[1].t+300000000ULL<time)history.pop_front();
+    predicted=time;
+  }
+  void predict(const Imu& imu) {
+    if(imu.t<=predicted) return;
+    tracker->predict(rosTime(imu.t),imu.acc,imu.gyro);
+    remember(imu.t);
+  }
+
+  bievr::Pointcloud deskew(const Scan& scan) const {
+    bievr::Pointcloud points;
+    points.resize(scan.returns.size());
+    auto cursor=history.begin();
+    const auto& finish=history.back();
+    const Eigen::Matrix3f end_inverse=finish.q.toRotationMatrix().transpose();
+    for(size_t i=0;i<scan.returns.size();++i){
+      const auto& beam=scan.returns[i];
+      while(cursor!=history.begin()&&beam.time<cursor->t)--cursor;
+      while(std::next(cursor)!=history.end()&&std::next(cursor)->t<beam.time)++cursor;
+      const auto next=std::next(cursor);
+      const float w=next==history.end()?0.f:
+         std::clamp(float(double(beam.time)-double(cursor->t))/float(next->t-cursor->t),0.f,1.f);
+      V3 world=cursor->q*beam.point+cursor->p;
+      if(next!=history.end()) world=cursor->q.slerp(w,next->q)*beam.point+(1.f-w)*cursor->p+w*next->p;
+      points[i]=(end_inverse*(world-finish.p)).cast<double>();
+    }
+    return points;
+  }
+};
+
+geometry_msgs::Pose poseMessage(const Pose& matrix) {
+  Eigen::Quaternionf q(matrix.topLeftCorner<3,3>());
+  geometry_msgs::Pose p;
+  p.position.x=matrix(0,3);p.position.y=matrix(1,3);p.position.z=matrix(2,3);
+  p.orientation.x=q.x();p.orientation.y=q.y();p.orientation.z=q.z();p.orientation.w=q.w();
+  return p;
+}
+
+sensor_msgs::PointCloud2 message(const Cloud& cloud,Stamp stamp,const Pose& transform) {
+  sensor_msgs::PointCloud2 msg;
+  msg.header.stamp=rosTime(stamp);msg.header.frame_id="map";
+  sensor_msgs::PointCloud2Modifier modifier(msg);
+  modifier.setPointCloud2FieldsByString(1,"xyz");
+  modifier.resize(cloud.size());
+  sensor_msgs::PointCloud2Iterator<float> x(msg,"x"),y(msg,"y"),z(msg,"z");
+  for(const auto& point:cloud){
+    const V3 p=transform.topLeftCorner<3,3>()*point.getVector3fMap()+transform.topRightCorner<3,1>();
+    *x=p.x();*y=p.y();*z=p.z();++x;++y;++z;
+  }
+  return msg;
+}
+
+struct View {
+  ros::Publisher map,scan,coarse,fine,match,path,weak,status;
+  nav_msgs::Path poses;
+  size_t count=0;
+  View(ros::NodeHandle& node,const Cloud& target) {
+    map=node.advertise<sensor_msgs::PointCloud2>("m4/map",1,true);
+    scan=node.advertise<sensor_msgs::PointCloud2>("m4/scan",1);
+    coarse=node.advertise<sensor_msgs::PointCloud2>("m4/coarse",1);
+    fine=node.advertise<sensor_msgs::PointCloud2>("m4/fine",1);
+    match=node.advertise<geometry_msgs::PoseStamped>("m4/match",2);
+    path=node.advertise<nav_msgs::Path>("m4/path",2,true);
+    weak=node.advertise<visualization_msgs::Marker>("m4/weak_axis",2);
+    status=node.advertise<std_msgs::UInt64MultiArray>("m4/io",10);
+    map.publish(message(target,0,Pose::Identity()));
+    poses.header.frame_id="map";
+  }
+  void publish(const Branch& b,Stamp stamp,size_t backlog,size_t input) {
+    auto& m=b.matcher;
+    const auto post=b.tracker->matrix();
+    if(scan.getNumSubscribers()) scan.publish(message(*cloudOf(m.high),stamp,post));
+    if(coarse.getNumSubscribers()) coarse.publish(message(*cloudOf(m.coarse_points),stamp,post));
+    if(fine.getNumSubscribers()) fine.publish(message(*cloudOf(m.fine_points),stamp,post));
+    geometry_msgs::PoseStamped p;
+    p.header.frame_id="map";p.header.stamp=rosTime(stamp);
+    p.pose=poseMessage(m.getFinalTransformation());match.publish(p);
+    p.pose=poseMessage(post);
+    poses.poses.push_back(p);
+    if(poses.poses.size()%10==1){poses.header.stamp=p.header.stamp;path.publish(poses);}
+    if(m.inspect_now){
+      visualization_msgs::Marker marker;
+      marker.header=p.header;marker.ns="m2";marker.type=visualization_msgs::Marker::ARROW;
+      marker.action=m.stats.weak.norm()>0?visualization_msgs::Marker::ADD:visualization_msgs::Marker::DELETE;
+      marker.pose.orientation.w=1;marker.scale.x=.05;marker.scale.y=.15;marker.scale.z=.2;
+      marker.color.r=1;marker.color.g=.3;marker.color.a=1;
+      auto a=p.pose.position, e=a;
+      e.x+=3*m.stats.weak.x();e.y+=3*m.stats.weak.y();e.z+=3*m.stats.weak.z();
+      marker.points={a,e};weak.publish(marker);
+    }
+    std_msgs::UInt64MultiArray io;
+    io.data={stamp,++count,input,backlog,ros::WallTime::now().toNSec()};
+    status.publish(io);
+  }
+};
+
+class Engine {
+ public:
+  Engine(const std::string& pcd,const std::string& raster,const std::string& centroid,
+         const std::string& anchor,const std::string& folder,std::string selection,
+         size_t frames,int threads,ros::NodeHandle* node)
+      : out(folder),arms(std::move(selection)),limit(frames),target(loadTarget(pcd)),map(loadBump(raster,centroid)) {
+    std::filesystem::create_directories(out);
+    if(std::getenv("M4_QUERY_TRACE")){
+      query_trace.open(out+"/query_profile.csv");
+      query_trace<<"arm,frame,measured_queries,hit_or_leaf_terms,map_query_ms,backend\n";
+    }
+    if(arms.find('C')!=std::string::npos&&arms.find('D')==std::string::npos) arms="D"+arms;
+    if(arms.find('D')!=std::string::npos){
+      arms.erase(arms.find('D'),1);
+      arms="D"+arms;
+    }
+    native.configure(target,1.,threads);
+    if(arms.find('B')!=std::string::npos){
+      coarse=std::make_unique<Native>();
+      coarse->configure(target,2.,threads);
+    }
+    std::ifstream init(anchor);
+    double t;
+    V3 pos;
+    float x,y,z,w;
+    if(!(init>>t>>pos.x()>>pos.y()>>pos.z()>>x>>y>>z>>w)) throw std::runtime_error("Missing causal anchor");
+    anchor_time=std::llround(t*1e9);
+    auto* reg=new Matcher('F',target,map,native,nullptr);
+    Registration::Ptr holder(reg);
+    auto tracker=std::make_unique<Tracker>(holder,pos,Eigen::Quaternionf(w,x,y,z).normalized(),0.);
+    std::deque<Motion> history{{anchor_time,pos,tracker->quat().normalized()}};
+    warm=std::make_unique<Branch>(holder,*reg,std::move(tracker),history,anchor_time,out+"/warm.csv");
+    if(node) view=std::make_unique<View>(*node,*target);
+  }
+  void add(const sensor_msgs::Imu& msg){
+    if(msg.header.stamp.toNSec()<=anchor_time) return;
+    const Imu sample{msg.header.stamp.toNSec(),
+      V3(msg.linear_acceleration.x,msg.linear_acceleration.y,msg.linear_acceleration.z),
+      V3(msg.angular_velocity.x,msg.angular_velocity.y,msg.angular_velocity.z)};
+    if(!imu.empty()&&sample.t<=imu.back().t) throw std::runtime_error("IMU order");
+    imu.push_back(sample);
+    drain();
+  }
+  void add(const livox_ros_driver::CustomMsg& msg) {
+    if(msg.header.stamp.toNSec()+200000000ULL<anchor_time||done()) return;
+    Scan scan=convert(msg);
+    if(scan.first<=anchor_time || scan.returns.empty()) return;
+    if(scan.last<=last_enqueued) throw std::runtime_error("LiDAR order");
+    last_enqueued=scan.last;
+    waiting.push_back(std::move(scan));
+    ++input_count;
+    drain();
+  }
+  bool done()const {return limit&&frame>=limit;}
+  void finish(){
+    std::ofstream s(out+"/receipt.csv");
+    s<<"test_outputs,lidar_received_after_anchor,pending,peak_pending,last_scan_ns\n"
+      <<frame<<','<<input_count<<','<<waiting.size()<<','<<peak_pending<<','<<last_enqueued<<'\n';
+  }
+ private:
+  std::string out,arms;
+  size_t limit,frame=0,input_count=0,peak_pending=0;
+  Stamp anchor_time,last_enqueued=0;
+  Cloud::Ptr target;
+  std::shared_ptr<const bievr::BIEVRMap> map;
+  Native native;
+  std::unique_ptr<Native> coarse;
+  std::unique_ptr<Branch> warm;
+  std::vector<std::unique_ptr<Branch>> branches;
+  std::deque<Imu> imu;
+  std::deque<Scan> waiting;
+  std::optional<Imu> previous;
+  std::unique_ptr<View> view;
+  std::ofstream query_trace;
+
+  void fork() {
+    std::ofstream s(out+"/common_state.txt");
+    s<<std::setprecision(12)<<"last_imu_stamp_ns_or_held_scan_tail "<<warm->predicted
+      <<"\nlast_warm_correction_ns "<<warm->tracker->last_correction_time().toNSec()
+      <<"\nmean_p_v_qwxyz_accbias_gyrobias "<<warm->tracker->logged_mean().transpose()
+      <<"\ncovariance\n"<<warm->tracker->covariance()<<"\ngravity_world 0 0 -9.80665\n";
+    for(char a:arms){
+      auto* matcher=new Matcher(a,target,map,native,coarse.get());
+      Registration::Ptr ptr(matcher);
+      auto estimator=warm->tracker->r2_fork(ptr);
+      if((estimator->logged_mean()-warm->tracker->logged_mean()).norm()!=0 ||
+         (estimator->covariance()-warm->tracker->covariance()).norm()!=0)
+        throw std::runtime_error("Fork changes common UKF state");
+      branches.push_back(std::make_unique<Branch>(ptr,*matcher,std::move(estimator),warm->history,warm->predicted,out+"/"+a+".csv"));
+    }
+  }
+
+  void drain() {
+    peak_pending=std::max(peak_pending,waiting.size());
+    while(!waiting.empty()&&!imu.empty()&&imu.back().t>=waiting.front().last&&!done()){
+      Scan scan=std::move(waiting.front());waiting.pop_front();
+      std::vector<Imu> observations;
+      while(!imu.empty()&&imu.front().t<=scan.last) {
+        observations.push_back(imu.front());
+        previous=imu.front();
+        imu.pop_front();
+      }
+      if(!previous) continue;
+      if(previous->t<scan.last){auto exact=*previous;exact.t=scan.last;observations.push_back(exact);}
+      if(scan.last<START){
+        update(*warm,scan,observations,0,false);
+        continue;
+      }
+      if(branches.empty()) fork();
+      size_t d_budget=0;
+      for(auto& branch:branches){
+        update(*branch,scan,observations,d_budget,true);
+        if(branch->matcher.arm=='D')d_budget=branch->matcher.stats.selected;
+      }
+      ++frame;
+    }
+  }
+
+  void update(Branch& branch,const Scan& scan,const std::vector<Imu>& observations,size_t budget,bool testing) {
+    const auto begin=Clock::now();
+    for(const auto& sample:observations)branch.predict(sample);
+    const double predict_ms=elapsedMs(begin);
+    auto& matcher=branch.matcher;
+    const auto deskew_start=Clock::now();
+    bievr::voxelDownsample(branch.deskew(scan),matcher.high,.1);
+    const double deskew_ms=elapsedMs(deskew_start);
+    if(!matcher.high.size()) throw std::runtime_error("Empty scan");
+    matcher.peer_budget=budget;
+    matcher.inspect_now=testing&&(frame%25==0);
+    matcher.frame_number=frame;
+    matcher.query_trace=query_trace.is_open()?&query_trace:nullptr;
+    const auto corr_start=Clock::now();
+    const auto before=branch.tracker->map_updates;
+    branch.tracker->decision_hook=[&](const Pose&,Pose&){return matcher.observations;};
+    branch.tracker->correct(rosTime(scan.last),cloudOf(matcher.high));
+    if(!branch.history.empty()){
+      branch.history.back().p=branch.tracker->pos();
+      branch.history.back().q=branch.tracker->quat().normalized();
+    }
+    const size_t count=branch.tracker->map_updates-before;
+    if(count>1) throw std::runtime_error("Repeated map observation");
+    const double core=elapsedMs(begin);
+    const double corr=elapsedMs(corr_start)-matcher.stats.select_ms-matcher.stats.match_ms-matcher.stats.probe_ms;
+    const auto s=matcher.stats;
+    const auto post=branch.tracker->pos();
+    const auto q=branch.tracker->quat().normalized();
+    const auto registered=matcher.getFinalTransformation();
+    const double lag=view? (ros::Time::now()-rosTime(scan.last)).toSec()*1000. : 0.;
+    if(view&&testing&&branch.matcher.arm==arms.back())view->publish(branch,scan.last,waiting.size(),input_count);
+    branch.stream<<frame<<','<<scan.last<<','<<post.x()<<','<<post.y()<<','<<post.z()<<','
+      <<q.x()<<','<<q.y()<<','<<q.z()<<','<<q.w()<<','<<registered(0,3)<<','<<registered(1,3)<<','<<registered(2,3)<<','<<count<<','
+      <<s.input<<','<<s.selected<<','<<s.effective<<','<<s.coarse<<','<<s.fine<<','<<s.iterations<<','<<s.coarse_iterations<<','
+      <<s.step<<','<<s.converged<<','<<s.probability<<','<<scan.convert_ms<<','<<predict_ms<<','<<deskew_ms<<','<<s.select_ms<<','
+      <<s.match_ms<<','<<s.probe_ms<<','<<corr<<','<<core<<','<<elapsedMs(begin)+scan.convert_ms<<','<<lag<<','
+      <<s.leaves_initial<<','<<s.leaves_final<<','<<s.changes<<','<<s.hits<<','<<s.gradient0<<','<<s.gradient1<<','
+      <<s.m2<<','<<s.weak_dim<<','<<s.weak.x()<<','<<s.weak.y()<<','<<s.weak.z()<<'\n';
+    if(view)branch.stream.flush();
+  }
+};
+
+int main(int argc,char** argv) {
+  try {
+    if(argc==4&&std::string(argv[1])=="centroids"){centroids(argv[2],argv[3]);return 0;}
+    const bool live=argc>1&&std::string(argv[1])=="live";
+    ros::Time::init();
+    std::unique_ptr<ros::NodeHandle> node;
+    if(live){ros::init(argc,argv,"m4_shield1");node=std::make_unique<ros::NodeHandle>();}
+    if(argc!=10) throw std::runtime_error("BAG|live NDT BUMP CENTROIDS ANCHOR OUTPUT ARMS LIMIT THREADS");
+    const int threads=std::stoi(argv[9]);
+    tbb::global_control cap(tbb::global_control::max_allowed_parallelism,threads);
+    Engine engine(argv[2],argv[3],argv[4],argv[5],argv[6],argv[7],std::stoul(argv[8]),threads,node.get());
+    ros::Subscriber laser,imu;
+    if(live){
+      laser=node->subscribe<livox_ros_driver::CustomMsg>("/livox/lidar",512,[&](const livox_ros_driver::CustomMsg::ConstPtr& p){engine.add(*p);});
+      imu=node->subscribe<sensor_msgs::Imu>("/livox/imu",8192,[&](const sensor_msgs::Imu::ConstPtr& p){engine.add(*p);});
+      ros::spin();
+    }else{
+      rosbag::Bag bag;
+      bag.open(argv[1],rosbag::bagmode::Read);
+      rosbag::View view(bag,rosbag::TopicQuery(std::vector<std::string>{"/livox/lidar","/livox/imu"}),rosTime(1706671529000000000ULL));
+      for(const auto& msg:view){
+        if(engine.done())break;
+        if(auto p=msg.instantiate<sensor_msgs::Imu>())engine.add(*p);
+        else if(auto p=msg.instantiate<livox_ros_driver::CustomMsg>())engine.add(*p);
+      }
+    }
+    engine.finish();
+  }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
+  return 0;
+}

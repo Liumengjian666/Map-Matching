@@ -1,0 +1,5 @@
+<package format="2">
+  <name>m4_shield1</name><version>0.1.0</version><description>Shield1 fixed-map localization experiments</description>
+  <maintainer email="local@example.invalid">Research workspace</maintainer><license>BSD-3-Clause</license>
+  <exec_depend>roslaunch</exec_depend><exec_depend>rosbag</exec_depend><exec_depend>rviz</exec_depend>
+</package>

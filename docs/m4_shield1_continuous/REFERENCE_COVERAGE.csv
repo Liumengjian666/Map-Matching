@@ -1,0 +1,2 @@
+raw_return_scans_expected,reference_return_rows,frozen_pairs,first_scan_ns,last_scan_ns,first_pair_ns,last_pair_ns,uncovered_tail_s,nearest_neighbor_limit_s
+2874,676,676,1706671544699671788,1706671831999706132,1706671544699671788,1706671810000223639,21.999482493000002,0.06

@@ -1,0 +1,4 @@
+split,fit_rows,hold_rows,axial_holdout_rmse_m,full_holdout_rmse_m,axis_projection_difference_max_m,axis_rotation_angle_deg,small_sv_over_large
+interleaved,448,225,0.21401376,0.276955478,0.000251086227,0.000256305636,7.97477952e-07
+first_half,336,337,0.248857657,0.810111364,0.0794522944,0.207761758,1.91590734e-06
+second_half,337,336,0.255864242,0.658101041,0.0807028861,0.161344047,4.63392589e-06
