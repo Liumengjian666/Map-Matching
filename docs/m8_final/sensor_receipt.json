@@ -1,0 +1,14 @@
+{
+  "first_raw_scan": 1738772737155547857,
+  "bootstrap_scan": 1738772738055516243,
+  "first_test_scan": 1738772738156498432,
+  "last_test_scan": 1738772829055498600,
+  "scans": 910,
+  "initial_imu_samples": 177,
+  "replay_imu_samples": 18201,
+  "initial_stamp_set_from_ns": 1738772738053717852,
+  "imu_units": "m/s^2,rad/s",
+  "online_ground_truth": false,
+  "pointtime": "frozen IILABS header-stamped replay, no per-return deskew",
+  "scan_manifest_sha256": "6a574adcb98203394b4fc451e4a0633eb0ec6da614ce360cf9d9808c10ad7431"
+}

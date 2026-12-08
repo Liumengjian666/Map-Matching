@@ -1,0 +1,108 @@
+[
+  {
+    "stream": "scan",
+    "url": "https://open-datasets.inesctec.pt/Aja94l1j/benchmark/livox_mid-360/livox_slippage_2025-02-05-16-25-36.bag",
+    "size": 526490846,
+    "sha256": "63cd2a8b51127b8218b6d00a23b3ceba57aff9a5f71d33bb533abb0292295de4",
+    "ranges": [
+      [
+        0,
+        31999999,
+        "365da15375310a287bfd08fb3aa75029fed57f2adbed9cbaf6559515a9e12b55"
+      ],
+      [
+        32000000,
+        63999999,
+        "147a664389574a707c7df82cb616a48c4006f5b9685a43b0bf9acb5310267de7"
+      ],
+      [
+        64000000,
+        95999999,
+        "91ae5fd69fac5829136e98a89e8555aba12be71445f40c0185811f657e551a9c"
+      ],
+      [
+        96000000,
+        127999999,
+        "31c219cf02a15fd186961a25c28532314af189a7ca7da298df18953e551f21ca"
+      ],
+      [
+        128000000,
+        159999999,
+        "b8cb5a017e75d88fe5a2286d34e2494400efa8a503929b14911cebb77b1a5ba2"
+      ],
+      [
+        160000000,
+        191999999,
+        "1b4faa21b1a8d6a2b4f99b92575d71f401a940c5a714686cb553f5ed1f18d1d2"
+      ],
+      [
+        192000000,
+        223999999,
+        "29ac0b3c500d40e138b412e36946f4a0c0804292bce3ede5671af2dbe3978086"
+      ],
+      [
+        224000000,
+        255999999,
+        "7afa98f2b425048ddda9be5e53bc2774510d0ba5e8107600862740f3cc55f570"
+      ],
+      [
+        256000000,
+        287999999,
+        "0743091fcabf95a1e839181018dc93cff24333dd17ba411a6f168d2dc8319a74"
+      ],
+      [
+        288000000,
+        319999999,
+        "2f1ea1269d303357613555f4963bce94b890fa7f81556ca11fa6fd1c00524b86"
+      ],
+      [
+        320000000,
+        351999999,
+        "e5575e3b812cf5bfdd18dd4222518117102becc7eb05dda4205a3f1247fb40f8"
+      ],
+      [
+        352000000,
+        383999999,
+        "6a4d7fb97bed65fb56f5e24911280e741440073586d74ea8924ae2ffd39bfee0"
+      ],
+      [
+        384000000,
+        415999999,
+        "6326c91edb7853d22b43f352bb4112dfb15b8a4de96753cce4d08a935c34e236"
+      ],
+      [
+        416000000,
+        447999999,
+        "c3a1b7529f8aad5f00d015e44f0724dc349df815e32cf4edff95c5e1eec7520c"
+      ],
+      [
+        448000000,
+        479999999,
+        "b52d37a3d9a015d452685f5bd729e780310dd20afd5280cce047ace2c9c6ddf1"
+      ],
+      [
+        480000000,
+        511999999,
+        "79bcb9c57e69aed9ccd9ec2d8c0b0d247ce03fb9653b10ac497b73b825340505"
+      ],
+      [
+        512000000,
+        526490845,
+        "c0819b8e9d703ed27f05fbc7ceea3a8d1014637c80ad93810cd01a1d364e6c61"
+      ]
+    ]
+  },
+  {
+    "stream": "ref",
+    "url": "https://open-datasets.inesctec.pt/Aja94l1j/ground-truth/benchmark/livox_mid-360/slippage/raw_data.bag",
+    "size": 6346747,
+    "sha256": "c36396b12b45815232a116b9fcace4a22420fdd410fe3e93c58f8033f2b5e52d",
+    "ranges": [
+      [
+        0,
+        6346746,
+        "c36396b12b45815232a116b9fcace4a22420fdd410fe3e93c58f8033f2b5e52d"
+      ]
+    ]
+  }
+]

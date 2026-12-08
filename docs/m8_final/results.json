@@ -1,0 +1,42 @@
+{
+  "independent_acquisition": "PASS",
+  "causal_initialization_procedure": "PASS",
+  "initialization_qualification": "FAIL_WRONG_INITIAL_MODE",
+  "formal_independent_accuracy": "BLOCKED_WRONG_INITIAL_MODE",
+  "reference_pairs": 910,
+  "initialization_offline_check": {
+    "bootstrap_reference_covered": true,
+    "position_m": 7.692857838192775,
+    "rotation_deg": 2.887486176899981
+  },
+  "M1_reduction_pass": true,
+  "M1_full_core_reduction_pass": true,
+  "M1_numeric_comparison_only_under_wrong_start": true,
+  "same_budget_gate_by_baseline": [
+    {
+      "arm": "C7",
+      "precision_route": false,
+      "efficiency_route": false
+    },
+    {
+      "arm": "C19",
+      "precision_route": false,
+      "efficiency_route": false
+    },
+    {
+      "arm": "C31",
+      "precision_route": false,
+      "efficiency_route": false
+    },
+    {
+      "arm": "E",
+      "precision_route": true,
+      "efficiency_route": false
+    }
+  ],
+  "matched_budget_method_advantage": false,
+  "normal_unseen_validation": "BLOCKED_SLIPPAGE_IS_STRESS_ACQUISITION",
+  "system_paper": "NO-GO",
+  "sampling_paper": "BLOCKED",
+  "sampling_paper_qualified_evidence": false
+}
