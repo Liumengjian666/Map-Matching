@@ -1,0 +1,61 @@
+Type: sensor_msgs/PointCloud2
+
+Publishers:
+ * /m4_shield1_handoff
+
+Subscribers:
+ * /shield1_rviz
+
+
+Type: geometry_msgs/PoseStamped
+
+Publishers:
+ * /m4_shield1_handoff
+
+Subscribers:
+ * /shield1_rviz
+
+
+Type: geometry_msgs/PoseStamped
+
+Publishers:
+ * /m4_shield1_handoff
+
+Subscribers:
+ * /shield1_rviz
+
+
+Type: geometry_msgs/PoseStamped
+
+Publishers:
+ * /m4_shield1_handoff
+
+Subscribers:
+ * /shield1_rviz
+
+
+Type: nav_msgs/Path
+
+Publishers:
+ * /m4_shield1_handoff
+
+Subscribers:
+ * /shield1_rviz
+
+
+Type: visualization_msgs/Marker
+
+Publishers:
+ * /m4_shield1_handoff
+
+Subscribers:
+ * /shield1_rviz
+
+
+Type: visualization_msgs/Marker
+
+Publishers:
+ * /m4_shield1_handoff
+
+Subscribers:
+ * /shield1_rviz

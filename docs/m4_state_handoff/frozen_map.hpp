@@ -47,4 +47,3 @@ inline std::shared_ptr<bievr::BIEVRMap> loadBump(const std::string& raster,const
   if(map->size()!=42778) throw std::runtime_error("Unexpected frozen raster count");
   return map;
 }
-

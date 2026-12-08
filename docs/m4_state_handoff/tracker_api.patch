@@ -1,10 +1,4 @@
---- /home/jian/m3_r2_ws/run/adapter/hdl_localization/pose_estimator.hpp	2026-12-07 17:11:01.279015527 +0800
-+++ run/tracker/hdl_localization/pose_estimator.hpp	2026-12-08 18:23:07.505436295 +0800
-@@ -69,6 +69,7 @@
-   Eigen::Vector3f direction_axis=Eigen::Vector3f::Zero();
-   char direction_action='N';
-   Eigen::Vector3f research_guess_shift=Eigen::Vector3f::Zero();
+--- old/pose_estimator.hpp
++++ new/pose_estimator.hpp
+@@ -71,0 +72 @@
 +  void importAuthorState(const Eigen::VectorXf& mean, const ros::Time& state_time, const ros::Time& observation_time);
-   void research_translate_mean(const Eigen::Vector3f& offset);
- 
-   std::unique_ptr<PoseEstimator> r2_fork(pcl::Registration<PointT,PointT>::Ptr& matcher) const;

@@ -2,27 +2,15 @@ diff --git a/BIEVR/src/pipeline.cpp b/BIEVR/src/pipeline.cpp
 index 1ec1f52..3d9ca49 100644
 --- a/BIEVR/src/pipeline.cpp
 +++ b/BIEVR/src/pipeline.cpp
-@@ -1,3 +1,5 @@
+@@ -0,0 +1,2 @@
 +#include "author_replay.hpp"
 +#include <chrono>
- #include "bievr_lio/pipeline.h"
- 
- #include <fstream>
-@@ -45,6 +47,10 @@ Pipeline::Pipeline(const Config& config) : config_(config) {
- 
- void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
-                             const StampedIntensityPointcloud& points_L) {
+@@ -47,0 +50,4 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
 +  const auto started = std::chrono::steady_clock::now();
 +  auto& replay = *handoff::replay;
 +  const uint64_t scan_stamp = points_L.end_stamp;
 +  if (scan_stamp >= handoff::stop) return;
-   timing::Timer step_timer("step");
- 
-   if (imu_data.empty()) {
-@@ -111,6 +117,28 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
-     return;
-   }
- 
+@@ -113,0 +120,22 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
 +  if (scan_stamp < handoff::freeze) {
 +    if (scan_stamp < replay.outbound.begin()->first) return;
 +    const auto found = replay.outbound.find(scan_stamp);
@@ -45,22 +33,10 @@ index 1ec1f52..3d9ca49 100644
 +    }
 +  }
 +
-   // Undistort pointcloud based on IMU integration
-   timing::Timer undistortion_timer("03_undistortion");
-   Pointcloud points_undistorted_I;
-@@ -143,7 +171,7 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
-   // Transform the full cloud using the estimated pose and add it to the map
-   timing::Timer map_timer("06_map");
-   const Pointcloud points_registered = T_W_I * points_undistorted_I;
+@@ -146 +174 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
 -  map_->integratePoints(points_registered, &ranges);
 +  // The imported prior is read-only throughout return tracking.
-   map_timer.Stop();
- 
-   // Bookkeeping and optimization of the intertial part of the state
-@@ -156,26 +184,29 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
-   optimizeInertialWindow();
-   imu_opt.Stop();
- 
+@@ -159,20 +187,23 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
 -  // Publish results
 -  timing::Timer pub_time("08_publish");
 -  publishFrame(header, T_W_I, points_registered, source_filtered, source_coarse, source_fine,
@@ -104,15 +80,6 @@ index 1ec1f52..3d9ca49 100644
 +                   <<posterior.v.transpose()<<' '<<acc_bias_.transpose()<<' '<<gyro_bias_.transpose()<<' '
 +                   <<compensation.transpose()<<' '<<imu_acc_scale_<<' '<<last.stamp<<' '
 +                   <<last.acc.transpose()<<' '<<last.gyro.transpose()<<' '<<n_effective_points<<'\n';
-   }
- }
- 
-@@ -216,7 +247,7 @@ bool Pipeline::initializeBias(const std::vector<ImuMeasurement>& imu_data,
-     for (size_t i = 0; i < pointcloud.size(); ++i) {
-       ranges[i] = pointcloud[i].head<3>().norm();
-     }
+@@ -219 +250 @@ bool Pipeline::initializeBias(const std::vector<ImuMeasurement>& imu_data,
 -    map_->integratePoints(T_W_I_init * pointcloud, &ranges);
 +    // Replayed outbound poses replace map integration and correspondence search.
-     phase_ = Phase::Running;
-   }
-   return true;

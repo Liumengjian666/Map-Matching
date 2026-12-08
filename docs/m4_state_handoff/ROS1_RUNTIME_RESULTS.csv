@@ -1,0 +1,2 @@
+arm,input_messages,output_messages,csv_scans,input_hz_wall,output_hz_wall,output_hz_sensor,matched_offline_scan_count,max_position_delta_offline_m,max_sync_queue,last_observed_sync_queue,bag_clock_lag_median_ms,bag_clock_lag_p95_ms,bag_clock_lag_max_ms,core_median_ms,core_p95_ms,callback_e2e_p95_ms,peak_localizer_resident_kib,last_cumulative_localizer_cpu_pct
+F,2917,2874,2874,10.00010249,10.00281809,9.999998805,2874,0,1,1,8.3527315,16.6331799,80.457764,9.739852,15.7516282,17.80943875,274296,60
