@@ -1,0 +1,52 @@
+{
+  "input_clouds": 1189,
+  "output_poses": 1186,
+  "output_coverage": 0.9974768713204374,
+  "ref_raw_samples": 23300,
+  "associated": 1173,
+  "ref_coverage_of_output": 0.9890387858347386,
+  "ref_coverage_of_input": 0.9865433137089992,
+  "ref_coverage_of_overlap_reference": 0.05036928890415665,
+  "reference_overlap_rows": 23288,
+  "max_diff_s": 0.02,
+  "assoc_max_ms": 19.371986389160156,
+  "assoc_p95_ms": 3.6695003509521475,
+  "ate_se3_rmse_m": 55.40526844913215,
+  "rpe_10m_chord_ratio_rmse_percent": 1177.3110553988502,
+  "rpe_10m_nominal_rmse_percent": 147.37897285656132,
+  "rpe_10m_point_distance_rmse_m": 14.737897285656132,
+  "rpe_pairs": 1071,
+  "scale": 1.0,
+  "matched_start_time": 1691509832.456942,
+  "matched_end_time": 1691509950.971264,
+  "end_uncovered_output_s": 0.0,
+  "path_est_m_matched": 246.85118172054217,
+  "path_ref_m_matched": 179.48703204667066,
+  "chord_est_m_matched": 119.9601082488359,
+  "chord_ref_m_matched": 0.1559035515880923,
+  "chord_est_m_full": 119.96549287879597,
+  "path_est_m_full": 246.86880123383773,
+  "pose_origin": "enwide",
+  "alignment_rotation": [
+    [
+      -0.9937228962175022,
+      -0.10840240107423908,
+      -0.027635574436568677
+    ],
+    [
+      0.1083608954471358,
+      -0.9941070964676437,
+      0.0029995150552489863
+    ],
+    [
+      -0.027797875296400053,
+      -1.392880419253858e-05,
+      0.9996135643012228
+    ]
+  ],
+  "alignment_translation": [
+    38.78919416192798,
+    -18.28709004945674,
+    1.2461821755321378
+  ]
+}

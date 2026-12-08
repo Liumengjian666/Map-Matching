@@ -1,0 +1,26 @@
+{
+  "20": {
+    "source": "native online ROS snapshot, author BIEVR offline unit-weight inspection",
+    "local_geometry_points": 14174,
+    "positive_mid_points": 13969,
+    "mid_median_m": 0.00359315,
+    "native_fine": 2246,
+    "native_coarse": 2313
+  },
+  "60": {
+    "source": "native online ROS snapshot, author BIEVR offline unit-weight inspection",
+    "local_geometry_points": 14209,
+    "positive_mid_points": 14023,
+    "mid_median_m": 0.00311227,
+    "native_fine": 2528,
+    "native_coarse": 2212
+  },
+  "110": {
+    "source": "native online ROS snapshot, author BIEVR offline unit-weight inspection",
+    "local_geometry_points": 13834,
+    "positive_mid_points": 13647,
+    "mid_median_m": 0.0033977,
+    "native_fine": 2009,
+    "native_coarse": 3077
+  }
+}

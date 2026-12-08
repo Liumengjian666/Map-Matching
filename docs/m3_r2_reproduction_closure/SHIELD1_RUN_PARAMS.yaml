@@ -1,0 +1,26 @@
+map:
+  pixel_size_m: 0.05
+  voxel_size_m: 0.5
+  normal_tolerance_deg: 3
+  smooth: true
+  weighted: true
+  max_size: 1500000
+  frame: odom
+preprocess:
+  downsample_resolution_m: 0.1
+  informed_sampling: true
+  point_filter_num: 1
+optimization:
+  huber_delta: 0.1
+imu:
+  window_s: 10
+  t_init: 0.2
+  frame: imu
+debug:
+  publish_all_clouds: true
+  timing: false
+  log: false
+  dashboard: false
+  dashboard_ascii_path: ''
+  trajectory_path: /home/jian/m3_r2_closure_ws/run/author_shield/trajectory.tum
+max_num_threads: 0

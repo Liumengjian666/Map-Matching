@@ -1,0 +1,48 @@
+INFO  Loading config from '/home/jian/m3_r2_closure_ws/run/author_shield/params.yaml'.
+INFO  Loading config from '/home/jian/m3_r2_closure_ws/run/author_shield/sensor.yaml'.
+INFO  ================ BIEVR-LIO config ================
+topics:
+  pointcloud:           /livox/lidar
+  imu:                  /livox/imu
+max_num_threads:        automatic
+lidar:
+  min_range_m:          0.5
+  max_range_m:          200
+map:
+  pixel_size_m:   0.05
+  voxel_size_m:   0.5
+  normal_tolerance_deg: 3
+  max_size:             1500000
+  smooth:               true
+  weighted:             true
+  frame:                odom
+preprocess:
+  downsample_res_m:     0.1
+  informed_sampling:    true
+  point_filter_num:     1
+optimization:
+  huber_delta:          0.1
+  img_residual:         true
+  img_jacobian:         true
+imu:
+  window_s:             10
+  t_init:               0.2
+  normalized:           -1
+  frame:                imu
+debug:
+  publish_all_clouds:        true
+  print_timing:         false
+  print_debug:          false
+  dashboard:            false
+  log_path:             /home/jian/m3_r2_closure_ws/run/author_shield/trajectory.tum
+calibration (LiDAR -> IMU):
+  T_I_L t:  [0.04165, 0.02326, -0.0284]
+  T_I_L R:  [1, 0, 0, 0, 1, 0, 0, 0, 1]
+==================================================
+INFO  Logging to /home/jian/m3_r2_closure_ws/run/author_shield/trajectory.tum
+INFO  BiasInitializer: autodetected IMU as raw (mean |acc| = 9.74652).
+INFO  Bias initialized:  0.00237603 -0.00228327  -0.0600419   0.00285959  0.000413155 -0.000987725
+INFO  Initial Pitch: 2.26454
+INFO  Initial Roll: 2.17779
+INFO  Done with for loop.
+INFO  Bag closed

@@ -1,0 +1,99 @@
+{
+  "cloud_count": 1189,
+  "imu_count": 11861,
+  "point_cloud_fields": {
+    "x": [
+      0,
+      7
+    ],
+    "y": [
+      4,
+      7
+    ],
+    "z": [
+      8,
+      7
+    ],
+    "intensity": [
+      16,
+      7
+    ],
+    "t": [
+      20,
+      6
+    ],
+    "reflectivity": [
+      24,
+      4
+    ],
+    "ring": [
+      26,
+      4
+    ],
+    "ambient": [
+      28,
+      4
+    ],
+    "range": [
+      32,
+      6
+    ]
+  },
+  "scan_head_dt_ms": {
+    "min": 92.09856599999999,
+    "median": 99.999923,
+    "max": 211.26853
+  },
+  "imu_dt_ms": {
+    "min": 6.152108999999999,
+    "median": 10.0132215,
+    "max": 160.538431
+  },
+  "scan_end_offset_ms": {
+    "min": 12.98344,
+    "median": 99.88418999999999,
+    "max": 152.634513
+  },
+  "cloud_start_time_reversals": 0,
+  "cloud_end_time_reversals": 0,
+  "removed_for_imu_overlap": [
+    {
+      "scan": 0,
+      "cloud_stamp_ns": 1691509831957016952,
+      "queue_front_imu_ns": 1691509831977652418,
+      "difference_ms": 20.635465999999997
+    },
+    {
+      "scan": 224,
+      "cloud_stamp_ns": 1691509854461721414,
+      "queue_front_imu_ns": 1691509854508768198,
+      "difference_ms": 47.046783999999995
+    }
+  ],
+  "scans_no_saved_pose": [
+    0,
+    1,
+    224
+  ],
+  "wrapped_points": 0,
+  "scans_with_wrapped_points": 0,
+  "acc_norm_m_s2": {
+    "min": 4.712263912218145,
+    "median": 9.962102790738957,
+    "max": 15.634591842508716
+  },
+  "gyro_norm_rad_s": {
+    "min": 0.006168538790551217,
+    "median": 0.8373633855329319,
+    "max": 3.8356061014161025
+  },
+  "initial_first_0p20_s_acc_mean": [
+    -0.5925079060872395,
+    0.032834765625,
+    9.895121451822913
+  ],
+  "pose_end_match_max_us": 0.64,
+  "pose_end_match_within_two_us": 1186,
+  "header_gap_largest_at_scan": 223,
+  "reference_frame": "TunnelD original T_W_I at scan end"
+}

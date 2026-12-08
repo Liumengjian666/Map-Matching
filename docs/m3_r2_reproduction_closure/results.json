@@ -1,0 +1,32 @@
+{
+  "task": "M3-R2-REPRODUCTION-CLOSURE",
+  "parent": "0cc6f79640aff1f2963b2035727183550815fb46",
+  "upstream_author_sha": "ccb78282786c3e191e7bb8a8069f751b42ef759e",
+  "gates": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "BLOCKED",
+    "E": "BLOCKED"
+  },
+  "new_complete_author_trajectories": 1,
+  "shield1_engineering_positive_control": "PASS_CONDITIONAL_REFERENCE_ORIGIN",
+  "enwide_same_sensor_positive_control": "BLOCKED_INCOMPLETE_BAG",
+  "tunneld_evo_ate_m": 55.40526844913215,
+  "shield1_evo_ate_m": {
+    "geode_toolkit_imu": 0.4164438419639683,
+    "geode_toolkit_lidar": 0.41777344578826053,
+    "geode_native": 0.29594467376951195
+  },
+  "tunneld_paper_ate_m": null,
+  "runwayd_paper_ate_m": 4.35,
+  "runwayd_paper_re_10m_percent": 10.8,
+  "reference_pose_aligned_scale": 1.0,
+  "shield1_poses": 5424,
+  "shield1_input_scans": 5427,
+  "shield1_associated": 1391,
+  "shield1_wall_s": 374.17,
+  "shield1_peak_rss_kib": 267392,
+  "fixed_prior_map_localization_run": false,
+  "M4_started": false
+}

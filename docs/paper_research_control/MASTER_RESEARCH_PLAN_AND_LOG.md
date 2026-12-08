@@ -441,3 +441,7 @@ h1/3/5平移倍率原始缺失1727/1728/1729，其中起始历史不足1/3/5、�
 证据：docs/p63_r13_full_remaining_risk_ranking/REPORT.md、PRE_REGISTERED_CONTRACT.md、SHADOW_SEAL.json、REFERENCE_LABELS.csv、RANKING_METRICS.csv、TEMPORAL_RUNS.csv、BENEFICIAL_CORRECTION_COUNTEREXAMPLES.csv、RESULTS.json、全部源码和日志。参考仍同图GICP+IMU、非动捕，无协方差/NIS或实际拒绝后收益结论。
 
 存储实测：本轮归档8884224B，工作树57651200B，可用23459926016B（21.849GiB），高于20GiB。无下载/删除，不新建编译环境。首次稀疏工作树缺Git info目录的环境错误已在新工作树元数据内解决，非算法修复；日志保留。
+
+## M3-R2-REPRODUCTION-CLOSURE · 2026-12-08
+
+BIEVR-LIO 原文 Table III 的 4.35 m / 10.8% 属于 RunwayD，撤销将其用于评价 TunnelD 的历史结论。保留历史实测；TunnelD 重评 ATE 55.405 m。GEODE Shield1 从 HIKVISION 恢复并以原版 ROS1 gamma 完整运行，输出 5,424/5,427，位置 ATE 在三种原点解释下为 0.296–0.418 m。结果支持作者原版在 Shield1 可正常跟踪，但 ENWIDE 同传感器正对照及 TunnelD 最终归因仍待闭合。KatzenseeD 原始录包不完整，已保存可续传分片及全部参考。新增一条原版里程计轨迹；未改 M3、NDT、UKF 或 M4。下一步由科研总控验收决定。 [本轮报告](../m3_r2_reproduction_closure/REPORT.md)

@@ -1,0 +1,158 @@
+{
+  "geode_toolkit_imu": {
+    "input_clouds": 5427,
+    "output_poses": 5424,
+    "output_coverage": 0.9994472084024323,
+    "ref_raw_samples": 1561,
+    "associated": 1391,
+    "ref_coverage_of_output": 0.256452802359882,
+    "ref_coverage_of_input": 0.25631103740556477,
+    "ref_coverage_of_overlap_reference": 1.0,
+    "reference_overlap_rows": 1391,
+    "max_diff_s": 0.06,
+    "assoc_max_ms": 50.2171516418457,
+    "assoc_p95_ms": 49.805402755737305,
+    "ate_se3_rmse_m": 0.4164438419639683,
+    "rpe_10m_chord_ratio_rmse_percent": 4.760451675891588,
+    "rpe_10m_nominal_rmse_percent": 2.34518388259409,
+    "rpe_10m_point_distance_rmse_m": 0.23451838825940896,
+    "rpe_pairs": 1360,
+    "scale": 1.0,
+    "matched_start_time": 1706671289.800152,
+    "matched_end_time": 1706671810.000224,
+    "end_uncovered_output_s": 21.999481916427612,
+    "path_est_m_matched": 694.6172526373051,
+    "path_ref_m_matched": 691.8309756867955,
+    "chord_est_m_matched": 0.11433461523915775,
+    "chord_ref_m_matched": 0.07157583391059852,
+    "chord_est_m_full": 0.09466200217131826,
+    "path_est_m_full": 700.396789957493,
+    "pose_origin": "geode_toolkit_imu",
+    "alignment_rotation": [
+      [
+        0.16264449419338917,
+        -0.9811735323763516,
+        -0.104140615864749
+      ],
+      [
+        0.9857274987601948,
+        0.16622718456821603,
+        -0.026642471703924378
+      ],
+      [
+        0.04345188944737382,
+        -0.09832101746135888,
+        0.9942056682743351
+      ]
+    ],
+    "alignment_translation": [
+      1000.1383214069319,
+      2004.3428443976134,
+      9.398499931256874
+    ]
+  },
+  "geode_toolkit_lidar": {
+    "input_clouds": 5427,
+    "output_poses": 5424,
+    "output_coverage": 0.9994472084024323,
+    "ref_raw_samples": 1561,
+    "associated": 1391,
+    "ref_coverage_of_output": 0.256452802359882,
+    "ref_coverage_of_input": 0.25631103740556477,
+    "ref_coverage_of_overlap_reference": 1.0,
+    "reference_overlap_rows": 1391,
+    "max_diff_s": 0.06,
+    "assoc_max_ms": 50.2171516418457,
+    "assoc_p95_ms": 49.805402755737305,
+    "ate_se3_rmse_m": 0.41777344578826053,
+    "rpe_10m_chord_ratio_rmse_percent": 4.567440303859633,
+    "rpe_10m_nominal_rmse_percent": 2.323390747318721,
+    "rpe_10m_point_distance_rmse_m": 0.2323390747318721,
+    "rpe_pairs": 1360,
+    "scale": 1.0,
+    "matched_start_time": 1706671289.800152,
+    "matched_end_time": 1706671810.000224,
+    "end_uncovered_output_s": 21.999481916427612,
+    "path_est_m_matched": 694.6298852573846,
+    "path_ref_m_matched": 691.8309756867955,
+    "chord_est_m_matched": 0.12287933445274983,
+    "chord_ref_m_matched": 0.07157583391059852,
+    "chord_est_m_full": 0.10082523756968237,
+    "path_est_m_full": 700.3612296162444,
+    "pose_origin": "geode_toolkit_lidar",
+    "alignment_rotation": [
+      [
+        0.16245576115080704,
+        -0.9808707317215022,
+        -0.10724147202009446
+      ],
+      [
+        0.9857275975568213,
+        0.16619473050973319,
+        -0.026840547044623474
+      ],
+      [
+        0.044150074561311946,
+        -0.10135047707298654,
+        0.9938706413378499
+      ]
+    ],
+    "alignment_translation": [
+      1000.1407104070323,
+      2004.3412577871713,
+      9.423438438114358
+    ]
+  },
+  "geode_native": {
+    "input_clouds": 5427,
+    "output_poses": 5424,
+    "output_coverage": 0.9994472084024323,
+    "ref_raw_samples": 1561,
+    "associated": 1391,
+    "ref_coverage_of_output": 0.256452802359882,
+    "ref_coverage_of_input": 0.25631103740556477,
+    "ref_coverage_of_overlap_reference": 1.0,
+    "reference_overlap_rows": 1391,
+    "max_diff_s": 0.06,
+    "assoc_max_ms": 50.2171516418457,
+    "assoc_p95_ms": 49.805402755737305,
+    "ate_se3_rmse_m": 0.29594467376951195,
+    "rpe_10m_chord_ratio_rmse_percent": 3.2929762378948597,
+    "rpe_10m_nominal_rmse_percent": 2.252863016531718,
+    "rpe_10m_point_distance_rmse_m": 0.22528630165317176,
+    "rpe_pairs": 1360,
+    "scale": 1.0,
+    "matched_start_time": 1706671289.800152,
+    "matched_end_time": 1706671810.000224,
+    "end_uncovered_output_s": 21.999481916427612,
+    "path_est_m_matched": 693.103552627827,
+    "path_ref_m_matched": 691.8309756867955,
+    "chord_est_m_matched": 0.06710983785556333,
+    "chord_ref_m_matched": 0.07157583391059852,
+    "chord_est_m_full": 0.049186670287792396,
+    "path_est_m_full": 698.0910360947346,
+    "pose_origin": "geode_native",
+    "alignment_rotation": [
+      [
+        0.16566867352329062,
+        -0.9852990855688099,
+        -0.04170854337304223
+      ],
+      [
+        0.9857348058866163,
+        0.16671823190589102,
+        -0.023063469250051236
+      ],
+      [
+        0.029677989768643553,
+        -0.03729266854813795,
+        0.9988635911854279
+      ]
+    ],
+    "alignment_translation": [
+      1000.0235646399265,
+      2004.350308744373,
+      9.761469138613604
+    ]
+  }
+}
