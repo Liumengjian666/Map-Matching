@@ -1,0 +1,132 @@
+{
+  "task": "M5-R1-OBSERVABLE-SUBSPACE-MOTION-PROTECTION",
+  "parent": "ecccb11d67ae9327434749e63567b8055e72cc7e",
+  "plan_parent": "bb44b7201585dd150700d505c955a146a365edf4",
+  "status": "FAIL",
+  "gates": {
+    "projected_ukf": "PASS",
+    "shield1_early": "PASS",
+    "shield1_late": "FAIL",
+    "iilabs_normal_conditional": "PASS",
+    "full_return": "BLOCKED",
+    "ros1_native_rate": "BLOCKED"
+  },
+  "conditions": {
+    "shield1_reference": "frozen outbound transform and strict 60 ms pairing, conditional only",
+    "iilabs_reference": "historical first-pose OptiTrack seed, conditional regression",
+    "max_fixed_diagnostic_frames": 8,
+    "repairs": 1
+  },
+  "thresholds": {
+    "early_increase_max": 0.05,
+    "late_increase_max": 0.05,
+    "late_rmse_target_m": 3.382,
+    "late_loss_target_s": 5.2,
+    "normal_increase_max": 0.05
+  },
+  "shield1": {
+    "early": {
+      "scans": 200,
+      "pairs": 52,
+      "axial_rmse_m": 0.2628962324,
+      "severe_loss_s": 0.0,
+      "projected": 0,
+      "native_full": 200,
+      "no_map_update": 0
+    },
+    "late": {
+      "scans": 100,
+      "pairs": 25,
+      "axial_rmse_m": 4.93731386,
+      "severe_loss_s": 5.999960003,
+      "projected": 0,
+      "native_full": 94,
+      "no_map_update": 6
+    },
+    "v1_early": {
+      "scans": 200,
+      "pairs": 52,
+      "axial_rmse_m": 66.96946762,
+      "severe_loss_s": 15.29996656,
+      "projected": 52,
+      "native_full": 0,
+      "no_map_update": 148
+    },
+    "v1_late": {
+      "scans": 100,
+      "pairs": 25,
+      "axial_rmse_m": 25.55690884,
+      "severe_loss_s": 5.999582319,
+      "projected": 68,
+      "native_full": 0,
+      "no_map_update": 32
+    }
+  },
+  "iilabs": [
+    {
+      "area": "east",
+      "arm": "K",
+      "pairs": 169,
+      "identical_pose_frames": 169,
+      "ate_rmse_m": 0.02904338272,
+      "status": "PASS"
+    },
+    {
+      "area": "east",
+      "arm": "L",
+      "pairs": 169,
+      "identical_pose_frames": 169,
+      "ate_rmse_m": 0.02922096761,
+      "status": "PASS"
+    },
+    {
+      "area": "turn",
+      "arm": "K",
+      "pairs": 119,
+      "identical_pose_frames": 119,
+      "ate_rmse_m": 0.02636832167,
+      "status": "PASS"
+    },
+    {
+      "area": "turn",
+      "arm": "L",
+      "pairs": 119,
+      "identical_pose_frames": 119,
+      "ate_rmse_m": 0.02636832167,
+      "status": "PASS"
+    },
+    {
+      "area": "west",
+      "arm": "K",
+      "pairs": 389,
+      "identical_pose_frames": 389,
+      "ate_rmse_m": 0.03393584346,
+      "status": "PASS"
+    },
+    {
+      "area": "west",
+      "arm": "L",
+      "pairs": 389,
+      "identical_pose_frames": 389,
+      "ate_rmse_m": 0.03392732655,
+      "status": "PASS"
+    },
+    {
+      "area": "combined",
+      "arm": "K",
+      "pairs": 677,
+      "identical_pose_frames": 677,
+      "ate_rmse_m": 0.03153583238,
+      "status": "PASS"
+    },
+    {
+      "area": "combined",
+      "arm": "L",
+      "pairs": 677,
+      "identical_pose_frames": 677,
+      "ate_rmse_m": 0.03157149844,
+      "status": "PASS"
+    }
+  ],
+  "next": "awaiting_research_control_acceptance"
+}

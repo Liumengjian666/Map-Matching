@@ -1,0 +1,11 @@
+--- old/pose_estimator.hpp
++++ new/pose_estimator.hpp
+@@ -70,6 +70,8 @@
+   char direction_action='N';
+   Eigen::Vector3f research_guess_shift=Eigen::Vector3f::Zero();
+   void importAuthorState(const Eigen::VectorXf& mean, const ros::Time& state_time, const ros::Time& observation_time);
++  bool correctProjectedMap(const Eigen::Matrix4f& guess, const Eigen::Matrix4f& observation_pose, const Eigen::MatrixXf& basis);
++  Eigen::VectorXf hypotheticalFullMap(const Eigen::Matrix4f& observation_pose) const;
+   void research_translate_mean(const Eigen::Vector3f& offset);
+
+   std::unique_ptr<PoseEstimator> r2_fork(pcl::Registration<PointT,PointT>::Ptr& matcher) const;

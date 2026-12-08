@@ -1,0 +1,18 @@
+--- docs/m5_motion/subspace.hpp
++++ docs/m5_motion/subspace.hpp
+@@ -7 +6,0 @@
+-#include <limits>
+@@ -39,3 +38 @@
+-  const Mat6 first=info.split[0]/double(info.count[0]);
+-  const Mat6 second=info.split[1]/double(info.count[1]);
+-  out.split_noise=.5*(first-second).norm();
++  out.split_noise=.5*(info.split[0]/double(info.count[0])-info.split[1]/double(info.count[1])).norm();
+@@ -45,2 +42 @@
+-  // Use the resolution of the input Jacobians, not spread in stronger modes.
+-  const double floor=std::numeric_limits<float>::epsilon()*out.eigen.maxCoeff();
++  const double floor=std::max(1e-12,out.split_noise);
+@@ -49,3 +45 @@
+-    const Vec6 direction=eig.eigenvectors().col(i);
+-    if(direction.dot(first*direction)>floor && direction.dot(second*direction)>floor)
+-      out.basis.col(out.rank++)=direction;
++    out.basis.col(out.rank++)=eig.eigenvectors().col(i);
