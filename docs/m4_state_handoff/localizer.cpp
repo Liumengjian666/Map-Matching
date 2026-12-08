@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
+#include <cstring>
 #include <deque>
 #include <filesystem>
 #include <fstream>
@@ -191,6 +192,8 @@ struct Stats {
   motion::Space k_space;
   double h_screen_ms=0.,h_validate_ms=0.,h_innovation=0.,h_nis=0.,h_effective_fraction=0.;
   size_t h_seed_hits=0,h_end_hits=0,h_m1_selected=0;
+  uint64_t ordered_matches=0;
+  double frontend_pack_ms=0.,m2_initial_ms=0.,m2_terminal_ms=0.;
   std::string h_attempt="NA",h_result="NA",h_reason="NA",h_end_m2="NA";
 
 };
@@ -403,7 +406,7 @@ class Matcher : public Registration {
     const Pose guess=map_from_filter*filter_guess;
     stats={};
     stats.input=high.size();
-    if(arm=='H'||arm=='K'||arm=='R'){
+    if(arm=='H'||arm=='K'||arm=='R'||arm=='J'){
       runFrontend(aligned,filter_guess,guess);
       return;
     }
@@ -702,13 +705,30 @@ class Matcher : public Registration {
     record();
   }
 
+  static uint64_t hashMatchOrder(const bievr::Pointcloud& points) {
+    uint64_t hash=14695981039346656037ULL;
+    for(size_t i=0;i<points.size();++i){
+      for(int j=0;j<3;++j){
+        const double coordinate=points[i](j);
+        uint64_t bits;
+        std::memcpy(&bits,&coordinate,sizeof(bits));
+        hash=(hash^bits)*1099511628211ULL;
+      }
+    }
+    return hash;
+  }
+
   void runFrontend(Cloud& aligned,const Pose& filter_guess,const Pose& guess) {
     const LocalPose seed(guess.cast<double>());
+    auto started=Clock::now();
     const auto full=cloudOf(high);
+    stats.frontend_pack_ms=elapsedMs(started);
     const auto begin=Clock::now();
     std::vector<m1::PointMoment> moments;
     const auto raw=native.screen(*full,guess,h_m1?&moments:nullptr);
+    const auto initial_start=Clock::now();
     const auto initial=m2::evaluate(raw);
+    stats.m2_initial_ms=elapsedMs(initial_start);
     stats.m2=m2::name(initial.state);
     stats.weak_dim=initial.translation.dim;
     if(initial.translation.valid&&initial.translation.dim&&!initial.translation.ambiguous)
@@ -734,6 +754,7 @@ class Matcher : public Registration {
       stats.coarse=stats.selected=chosen->size();
       coarse_points.resize(chosen->size());
       for(size_t i=0;i<chosen->size();++i) coarse_points[i]=(*chosen)[i].getVector3fMap().cast<double>();
+      if(arm=='J' && std::getenv("M7_AUDIT"))stats.ordered_matches=hashMatchOrder(coarse_points);
       const auto match=Clock::now();
       native.setMaximumIterations(35);
       native.setInputSource(chosen);
@@ -749,7 +770,9 @@ class Matcher : public Registration {
         stats.h_innovation=std::hypot(translation,5.*Eigen::AngleAxisf(relative).angle());
         motion::Information info;
         const auto end=native.screen(*full,fitted,nullptr,arm=='K'&&chosen==full?&info:nullptr);
+        const auto terminal_start=Clock::now();
         const auto certified=m2::evaluate(end);
+        stats.m2_terminal_ms=elapsedMs(terminal_start);
         stats.h_end_m2=m2::name(certified.state);
         stats.h_end_hits=end.hits;
         stats.effective=end.hits;
@@ -776,6 +799,7 @@ class Matcher : public Registration {
       stats.select_ms=elapsedMs(select);
       const auto match=Clock::now();
       stats.iterations=-1;
+      if(arm=='J' && std::getenv("M7_AUDIT"))stats.ordered_matches=hashMatchOrder(chosen);
       bievr::LsqRegistration solve(*map,chosen);
       const auto candidate=solve.computeTransformation(seed);
       fitted=candidate.matrix().cast<float>();
@@ -888,7 +912,7 @@ struct Branch {
     stream<<std::setprecision(17)<<"frame,stamp_ns,x,y,z,qx,qy,qz,qw,match_x,match_y,match_z,corrections,"
       "input,selected,effective,selected_coarse,selected_fine,iter,coarse_iter,last_step_m,converged,probability,convert_ms,"
       "predict_ms,deskew_ms,select_ms,match_ms,ndt_probe_ms,ukf_wrapper_ms,core_ms,callback_wall_ms,lag_ms,"
-      "leaves_initial,leaves_final,association_changes,supported_endpoint,gradient0,gradient1,m2,m2_dim,axis_x,axis_y,axis_z,pred_x,pred_y,pred_z,pred_vx,pred_vy,pred_vz,vx,vy,vz,bax,bay,baz,bgx,bgy,bgz,replaces_initial,replaces_final,coarse_queries,fine_queries,trials,rejected_support,fine_chart,fine_valid,coarse_pairs,score_native,score_g,h_attempt,h_result,h_reason,h_end_m2,h_screen_ms,h_validate_ms,h_innovation,h_nis,h_seed_hits,h_end_hits,h_effective_fraction,h_m1_selected,k_rank,k_support,k_split,k_e0,k_e1,k_e2,k_e3,k_e4,k_e5,k_update,k_info_ms,k_projection_ms,k_retained,k_removed,k_delta_p,k_delta_v,k_delta_ba,k_delta_bg,k_weak_tx,k_weak_ty,k_weak_tz,k_f_would_update,same_state_f_dpos,same_state_f_dvel,same_state_f_dba,same_state_f_dbg\n";
+      "leaves_initial,leaves_final,association_changes,supported_endpoint,gradient0,gradient1,m2,m2_dim,axis_x,axis_y,axis_z,pred_x,pred_y,pred_z,pred_vx,pred_vy,pred_vz,vx,vy,vz,bax,bay,baz,bgx,bgy,bgz,replaces_initial,replaces_final,coarse_queries,fine_queries,trials,rejected_support,fine_chart,fine_valid,coarse_pairs,score_native,score_g,h_attempt,h_result,h_reason,h_end_m2,h_screen_ms,h_validate_ms,h_innovation,h_nis,h_seed_hits,h_end_hits,h_effective_fraction,h_m1_selected,k_rank,k_support,k_split,k_e0,k_e1,k_e2,k_e3,k_e4,k_e5,k_update,k_info_ms,k_projection_ms,k_retained,k_removed,k_delta_p,k_delta_v,k_delta_ba,k_delta_bg,k_weak_tx,k_weak_ty,k_weak_tz,k_f_would_update,same_state_f_dpos,same_state_f_dvel,same_state_f_dba,same_state_f_dbg,ordered_matches,frontend_pack_ms,m2_initial_ms,m2_terminal_ms,ros_publish_ms\n";
   }
 
   void remember(Stamp time) {
@@ -990,12 +1014,13 @@ struct View {
     decision.color.a=1;
     decision.color.r=corrections?0.f:1.f;
     decision.color.g=corrections?1.f:0.f;
-    decision.text=m.arm=='K'?m.stats.k_update:(m.arm=='H'||m.arm=='R')?m.stats.h_result:(corrections?"Map observation submitted":"No map observation");
+    decision.text=m.arm=='K'?m.stats.k_update:(m.arm=='H'||m.arm=='R'||m.arm=='J')?m.stats.h_result:(corrections?"Map observation submitted":"No map observation");
+    if(m.arm=='J')decision.text=m.stats.h_attempt+"  "+m.stats.h_result;
     valid.publish(decision);
     p.pose=poseMessage(post);
     poses.poses.push_back(p);
     if(poses.poses.size()%10==1){poses.header.stamp=p.header.stamp;path.publish(poses);}
-    if(m.inspect_now||m.arm=='H'){
+    if(m.inspect_now||m.arm=='H'||m.arm=='J'){
       visualization_msgs::Marker marker;
       marker.header=p.header;marker.ns="m2";marker.type=visualization_msgs::Marker::ARROW;
       marker.action=m.stats.weak.norm()>0?visualization_msgs::Marker::ADD:visualization_msgs::Marker::DELETE;
@@ -1160,6 +1185,7 @@ class Engine {
       matcher->candidate_log=&recovery_candidates;
       matcher->recovery_log=&recovery_events;
     }
+    if(arm=='J')matcher->h_m1=true;
     auto estimator=from.tracker->r2_fork(ptr);
     if((estimator->logged_mean()-from.tracker->logged_mean()).norm()!=0 ||
        (estimator->covariance()-from.tracker->covariance()).norm()!=0)
@@ -1307,7 +1333,7 @@ class Engine {
     const double deskew_ms=elapsedMs(deskew_start);
     if(!matcher.high.size()) throw std::runtime_error("Empty scan");
     matcher.peer_budget=budget;
-    matcher.inspect_now=testing&&(frame%25==0)&&matcher.arm!='H'&&matcher.arm!='K'&&matcher.arm!='R';
+    matcher.inspect_now=testing&&(frame%25==0)&&matcher.arm!='H'&&matcher.arm!='K'&&matcher.arm!='R'&&matcher.arm!='J';
     matcher.frame_number=frame;
     matcher.query_trace=query_trace.is_open()?&query_trace:nullptr;
     const auto corr_start=Clock::now();
@@ -1316,7 +1342,7 @@ class Engine {
     branch.tracker->decision_hook=[&](const Pose& prediction,Pose& matched){
       return mapAdmission(*branch.tracker,matcher,prediction,matched);
     };
-    if(matcher.arm=='H'||matcher.arm=='K'||matcher.arm=='R') matcher.h_pred_cov=branch.tracker->covariance();
+    if(matcher.arm=='H'||matcher.arm=='K'||matcher.arm=='R'||matcher.arm=='J') matcher.h_pred_cov=branch.tracker->covariance();
     if(matcher.arm=='R'){
       matcher.scan_stamp=scan.last;
       matcher.recovery_velocity=pred_vel;
@@ -1343,7 +1369,12 @@ class Engine {
     const V3 vel=map_from_filter.topLeftCorner<3,3>()*branch.tracker->vel();
     const auto mean=branch.tracker->logged_mean();
     const double lag=view? (ros::Time::now()-rosTime(scan.last)).toSec()*1000. : 0.;
-    if(view&&testing&&branch.matcher.arm==arms.back())view->publish(branch,scan.last,waiting.size(),input_count,predicted_pose,count);
+    double publish_ms=0.;
+    if(view&&testing&&branch.matcher.arm==arms.back()){
+      const auto publish_start=Clock::now();
+      view->publish(branch,scan.last,waiting.size(),input_count,predicted_pose,count);
+      publish_ms=elapsedMs(publish_start);
+    }
     branch.stream<<frame<<','<<scan.last<<','<<post.x()<<','<<post.y()<<','<<post.z()<<','
       <<q.x()<<','<<q.y()<<','<<q.z()<<','<<q.w()<<','<<registered(0,3)<<','<<registered(1,3)<<','<<registered(2,3)<<','<<count<<','
       <<s.input<<','<<s.selected<<','<<s.effective<<','<<s.coarse<<','<<s.fine<<','<<s.iterations<<','<<s.coarse_iterations<<','
@@ -1367,7 +1398,8 @@ class Engine {
     branch.stream<<','<<s.k_update<<','<<s.k_info_ms<<','<<s.k_project_ms<<','<<s.k_retained<<','<<s.k_removed
       <<','<<change.head<3>().norm()<<','<<change.segment<3>(3).norm()<<','<<change.segment<3>(10).norm()
       <<','<<change.segment<3>(13).norm()<<','<<weak(0,0)<<','<<weak(1,1)<<','<<weak(2,2)
-      <<','<<s.k_f_would_update<<','<<s.k_shadow_dp<<','<<s.k_shadow_dv<<','<<s.k_shadow_dba<<','<<s.k_shadow_dbg<<'\n';
+      <<','<<s.k_f_would_update<<','<<s.k_shadow_dp<<','<<s.k_shadow_dv<<','<<s.k_shadow_dba<<','<<s.k_shadow_dbg<<','<<s.ordered_matches<<','<<s.frontend_pack_ms<<','<<s.m2_initial_ms<<','
+      <<s.m2_terminal_ms<<','<<publish_ms<<'\n';
     if(diagnostic && branch.matcher.arm=='F'){
       static const std::set<size_t> frames{30,50,70,75,80,120,2524,2548,2557,2580,2605,2615};
       if(frames.count(frame)) fixedDiagnostics(matcher.high,predicted_pose,scan.last);

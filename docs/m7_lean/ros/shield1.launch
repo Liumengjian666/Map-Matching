@@ -1,0 +1,13 @@
+<launch>
+  <arg name="assets" default="/home/jian/shield1_mechanism_ws/run"/>
+  <arg name="out" default="/home/jian/m7_lean_ws/run/ros_live"/>
+  <arg name="handoff" default="/home/jian/m4_handoff_ws/run/short/handoff.txt"/>
+  <arg name="centroids" default="/home/jian/m4_shield1_ws/run/centroids.bin"/>
+  <arg name="threads" default="8"/>
+  <arg name="variant" default="J"/>
+  <arg name="rviz" default="true"/>
+  <param name="/use_sim_time" value="true"/>
+  <node pkg="m7_shield1_lean" type="run_node.sh" name="m7_shield1" output="screen"
+        args="$(arg variant) $(arg assets)/fixed/prior_ndt_15cm.pcd $(arg assets)/fixed/prior_bievr_observed.bin $(arg centroids) $(arg handoff) $(arg out) J 0 $(arg threads)"/>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="shield1_rviz" args="-d $(find m7_shield1_lean)/shield1.rviz"/>
+</launch>

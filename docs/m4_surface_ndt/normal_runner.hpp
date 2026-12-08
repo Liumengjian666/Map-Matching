@@ -62,8 +62,9 @@ void window(const std::filesystem::path& dir,const std::filesystem::path& out,Cl
     throw std::runtime_error("No frozen normal evaluation anchor");
   const Eigen::Quaternionf q=Eigen::Quaternionf(w,x,y,z).normalized();
   std::ofstream output(out);
-  output<<std::setprecision(17)<<"arm,stamp_ns,x,y,z,qx,qy,qz,qw,input,selected,replaced,corrections,core_ms,select_ms,match_ms,m2,h_attempt,h_result,h_reason,h_screen_ms,h_validate_ms,h_innovation,h_nis,h_end_m2,h_seed_hits,h_end_hits,h_m1_selected,k_rank,k_support,k_split,k_e0,k_e1,k_e2,k_e3,k_e4,k_e5,k_update,k_info_ms,k_projection_ms\n";
-  Matcher mh('R',target,map,native,nullptr),mj('R',target,map,native,nullptr);
+  output<<std::setprecision(17)<<"arm,stamp_ns,x,y,z,qx,qy,qz,qw,input,selected,replaced,corrections,core_ms,select_ms,match_ms,m2,h_attempt,h_result,h_reason,h_screen_ms,h_validate_ms,h_innovation,h_nis,h_end_m2,h_seed_hits,h_end_hits,h_m1_selected,k_rank,k_support,k_split,k_e0,k_e1,k_e2,k_e3,k_e4,k_e5,k_update,k_info_ms,k_projection_ms,ordered_matches,frontend_pack_ms,m2_initial_ms,m2_terminal_ms,convert_ms,predict_ms\n";
+  const bool m7=std::getenv("M7_ONLY_J") != nullptr;
+  Matcher mh('R',target,map,native,nullptr),mj(m7?'J':'R',target,map,native,nullptr);
   mj.h_m1=true;
   Registration::Ptr rh(&mh,[](Registration*){}),rj(&mj,[](Registration*){});
   Tracker h(rh,pos,q,0.),j(rj,pos,q,0.);
@@ -101,18 +102,21 @@ void window(const std::filesystem::path& dir,const std::filesystem::path& out,Cl
     const auto apply=[&](char arm,Tracker& tracker,Matcher& matcher){
       const auto begin=Clock::now();
       for(const auto& item:batch) tracker.predict(rosTime(item.t),item.acc,item.gyro);
+      const double predict_ms=elapsedMs(begin);
       auto& memory=arm=='R'?h_history:j_history;
       auto& registration=arm=='R'?rh:rj;
       matcher.high=cloud;
       matcher.scan_stamp=stamp;
       matcher.recovery_velocity=tracker.vel();
-      matcher.past=memory.propagate(batch,stamp);
+      if(!m7)matcher.past=memory.propagate(batch,stamp);
       tracker.decision_hook=[&](const Pose& prediction,Pose& matched){return mapAdmission(tracker,matcher,prediction,matched);};
       matcher.h_pred_cov=tracker.covariance();
       const auto before=tracker.map_updates;
       tracker.correct(rosTime(stamp),base);
-      if(matcher.stats.h_attempt!="F")memory.anchors.clear();
-      else if(tracker.map_updates>before)memory.keep(std::move(matcher.recovery_points),tracker,registration,stamp);
+      if(!m7){
+        if(matcher.stats.h_attempt!="F")memory.anchors.clear();
+        else if(tracker.map_updates>before)memory.keep(std::move(matcher.recovery_points),tracker,registration,stamp);
+      }
       const auto p=tracker.pos();
       const auto q=tracker.quat();
       const auto& s=matcher.stats;
@@ -122,10 +126,11 @@ void window(const std::filesystem::path& dir,const std::filesystem::path& out,Cl
             <<s.h_result<<','<<s.h_reason<<','<<s.h_screen_ms<<','<<s.h_validate_ms<<','<<s.h_innovation<<','<<s.h_nis<<','<<s.h_end_m2<<','<<s.h_seed_hits<<','
             <<s.h_end_hits<<','<<s.h_m1_selected<<','<<s.k_space.rank<<','<<s.k_space.support<<','<<s.k_space.split_noise;
       for(int i=0;i<6;++i) output<<','<<s.k_space.eigen(i);
-      output<<','<<s.k_update<<','<<s.k_info_ms<<','<<s.k_project_ms<<'\n';
+      output<<','<<s.k_update<<','<<s.k_info_ms<<','<<s.k_project_ms<<','<<s.ordered_matches<<','<<s.frontend_pack_ms<<','
+            <<s.m2_initial_ms<<','<<s.m2_terminal_ms<<','<<common<<','<<predict_ms<<'\n';
     };
-    apply('R',h,mh);
-    apply('S',j,mj);
+    if(m7)apply('J',j,mj);
+    else{apply('R',h,mh);apply('S',j,mj);}
   }
 }
 }

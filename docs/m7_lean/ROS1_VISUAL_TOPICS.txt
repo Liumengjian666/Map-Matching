@@ -1,0 +1,88 @@
+Type: sensor_msgs/PointCloud2
+
+Publishers:
+ * /m7_shield1 (http://jian-Lenovo-ThinkBook-14p-Gen-2:43775/)
+
+Subscribers:
+ * /shield1_rviz (http://jian-Lenovo-ThinkBook-14p-Gen-2:42799/)
+
+
+Type: sensor_msgs/PointCloud2
+
+Publishers:
+ * /m7_shield1 (http://jian-Lenovo-ThinkBook-14p-Gen-2:43775/)
+
+Subscribers:
+ * /shield1_rviz (http://jian-Lenovo-ThinkBook-14p-Gen-2:42799/)
+
+
+Type: sensor_msgs/PointCloud2
+
+Publishers:
+ * /m7_shield1 (http://jian-Lenovo-ThinkBook-14p-Gen-2:43775/)
+
+Subscribers:
+ * /shield1_rviz (http://jian-Lenovo-ThinkBook-14p-Gen-2:42799/)
+
+
+Type: sensor_msgs/PointCloud2
+
+Publishers:
+ * /m7_shield1 (http://jian-Lenovo-ThinkBook-14p-Gen-2:43775/)
+
+Subscribers:
+ * /shield1_rviz (http://jian-Lenovo-ThinkBook-14p-Gen-2:42799/)
+
+
+Type: geometry_msgs/PoseStamped
+
+Publishers:
+ * /m7_shield1 (http://jian-Lenovo-ThinkBook-14p-Gen-2:43775/)
+
+Subscribers:
+ * /shield1_rviz (http://jian-Lenovo-ThinkBook-14p-Gen-2:42799/)
+
+
+Type: geometry_msgs/PoseStamped
+
+Publishers:
+ * /m7_shield1 (http://jian-Lenovo-ThinkBook-14p-Gen-2:43775/)
+
+Subscribers:
+ * /shield1_rviz (http://jian-Lenovo-ThinkBook-14p-Gen-2:42799/)
+
+
+Type: geometry_msgs/PoseStamped
+
+Publishers:
+ * /m7_shield1 (http://jian-Lenovo-ThinkBook-14p-Gen-2:43775/)
+
+Subscribers:
+ * /shield1_rviz (http://jian-Lenovo-ThinkBook-14p-Gen-2:42799/)
+
+
+Type: nav_msgs/Path
+
+Publishers:
+ * /m7_shield1 (http://jian-Lenovo-ThinkBook-14p-Gen-2:43775/)
+
+Subscribers:
+ * /shield1_rviz (http://jian-Lenovo-ThinkBook-14p-Gen-2:42799/)
+
+
+Type: visualization_msgs/Marker
+
+Publishers:
+ * /m7_shield1 (http://jian-Lenovo-ThinkBook-14p-Gen-2:43775/)
+
+Subscribers:
+ * /shield1_rviz (http://jian-Lenovo-ThinkBook-14p-Gen-2:42799/)
+
+
+Type: visualization_msgs/Marker
+
+Publishers:
+ * /m7_shield1 (http://jian-Lenovo-ThinkBook-14p-Gen-2:43775/)
+
+Subscribers:
+ * /shield1_rviz (http://jian-Lenovo-ThinkBook-14p-Gen-2:42799/)

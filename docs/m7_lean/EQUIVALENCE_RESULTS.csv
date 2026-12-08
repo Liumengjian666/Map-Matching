@@ -1,0 +1,6 @@
+dataset,scans,pose_mismatches,max_position_difference_m,h_attempt_mismatches,h_result_mismatches,h_reason_mismatches,h_seed_hits_mismatches,h_end_hits_mismatches,selected_mismatches,corrections_mismatches,ordered_matches_mismatches,effective_mismatches,selected_coarse_mismatches,selected_fine_mismatches,h_nis_mismatches,m2_mismatches,h_end_m2_mismatches,iter_mismatches,status
+early,200,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,PASS
+late,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,PASS
+east,169,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,PASS
+west,389,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,PASS
+turn,119,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,,PASS

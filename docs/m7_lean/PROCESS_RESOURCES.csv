@@ -1,0 +1,10 @@
+process,max_rss_kib,wall
+j_early,276464,0:02.22
+fast_early,276284,0:02.20
+j_late,320856,0:20.99
+fast_late,320536,0:21.82
+j_normal,121008,0:15.81
+fast_normal,120876,0:15.25
+full,295316,0:26.09
+cold_j,276516,0:00.52
+cold_fast,276592,0:00.50
