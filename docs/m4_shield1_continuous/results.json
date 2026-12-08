@@ -1,0 +1,53 @@
+{
+  "task": "M4-R1-SHIELD1-FROZEN-MAP-CONTINUOUS-BASELINES",
+  "experiment_parent": "0beef573d41f3da4620801b8b7bc4eedc2191b82",
+  "plan_parent": "3cdc156daa9407dee55a0ebf23b6f814f39b221c",
+  "gates": {
+    "A": "BLOCKED",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "PASS",
+    "F": "FAIL"
+  },
+  "gate_A_blocker": "2025_MultiResolution_Manifold_NDT_Full_Text_Unavailable",
+  "clean_start_geometry_benefit": "BLOCKED",
+  "full_arms": 6,
+  "raw_return_scans": 2875,
+  "output_per_arm": 2874,
+  "common_strict_reference_pairs": 676,
+  "axial_RMSE_m": {
+    "A": 241.795658,
+    "B": 207.341307,
+    "C": 241.105999,
+    "D": 85.3749724,
+    "E": 65605.4625,
+    "F": 40904.4944
+  },
+  "axis_RPE_10m_RMSE_m": {
+    "A": 13.3462189,
+    "B": 10.1918547,
+    "C": 17.3562432,
+    "D": 27.2168233,
+    "E": 6474.61458,
+    "F": 4301.88652
+  },
+  "axial_sustained_loss_intervals": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 3,
+    "E": 1,
+    "F": 1
+  },
+  "numeric_relative_gate_arms": [
+    "B"
+  ],
+  "ros_full_F_outputs": 2874,
+  "ros_full_F_p95_lag_ms": 12.033354,
+  "all_arms_sustained_loss": true,
+  "mapping_rebuilt": false,
+  "return_map_updates": 0,
+  "m3_restarted": false,
+  "M5_started": false
+}

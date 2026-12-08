@@ -1,0 +1,22 @@
+{
+  "first_reference_stamp_ns": 1706671544699671788,
+  "mapping_only_reference_xyz": [
+    328.5078224882978,
+    74.37279324076056,
+    -8.863930327729733
+  ],
+  "M4_shared_warm_xyz": [
+    334.802886963,
+    75.8248443604,
+    -9.25544071198
+  ],
+  "M4_shared_warm_axial_error_m": 6.468461662926324,
+  "archived_M3_causal_predictor_timestamp_ns": 1706671544699671788,
+  "archived_M3_causal_predictor_xyz": [
+    329.24378664198883,
+    74.61052842824328,
+    -9.147129702895432
+  ],
+  "archived_M3_causal_predictor_axial_error_m": 0.7775780228058821,
+  "M3_pose_used_online": false
+}

@@ -1,0 +1,4 @@
+ccf6f12178a6ae0aaa5ea88b5c726c2e86d490bfcca7c02797d2fb62fd1a2022  /home/jian/shield1_mechanism_ws/run/fixed/prior_ndt_15cm.pcd
+8667d206a7e01c55847dc3502df43b524c0c126d3fb51fbad9572a6a60d2b34b  /home/jian/shield1_mechanism_ws/run/fixed/prior_bievr_observed.bin
+125a872e7828c390b125a1af57482f40c1893d6238b02005fc146fde8a59a7f0  run/centroids.bin
+f638277b02aee9e8fad005658b94d2ffed29eebbbe08a432765f94ebc3b254fc  run/anchor.txt

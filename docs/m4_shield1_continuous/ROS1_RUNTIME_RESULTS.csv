@@ -1,0 +1,2 @@
+arm,player_rate,input_lidar_with_warm,output_return,input_hz,output_hz,latency_median_ms,latency_p95_ms,latency_max_ms,sync_queue_peak,final_unprocessed_scan,offline_ros_pose_match
+F,1,3032,2874,10.000016,10.0028504,3.71059,12.033354,83.006117,2,1,True

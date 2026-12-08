@@ -1,0 +1,7 @@
+arm,diagnostic_frames,optimization_iterations_median,coarse_iterations_median,last_step_translation_median_m,initial_unique_valid_leaves_median,end_unique_valid_leaves_median,median_association_changed_fraction,median_endpoint_support_points,height_solver_effective_points_median,median_normalized_gradient_norm_initial,median_normalized_gradient_norm_final
+A,115,2,0,0.00496436935,1633,1641,0.0411805556,14342,,1.98430281,0.0309408895
+B,115,2,2,0.00490478007,1680,1690,0.0861204013,14362,,2.26047604,0.0456385529
+C,115,2,0,0.00498595997,1652,1664,0.0566206773,5209,,3.98719747,0.0449983781
+D,115,3,0,0.00499327923,927,925,0.0786944696,4826,,1.64728804,0.0379363891
+E,115,,0,,0,0,0,0,0,0,0
+F,115,,0,,0,0,0,0,0,0,0

@@ -1,0 +1,8 @@
+# 成熟方法文献与实现
+
+| 方法 | 文献机制与源码对应 | 本轮情况 |
+| --- | --- | --- |
+| BIEVR-LIO RSS 2026 | III-A 式 4–8 是加权高度图及重投影。III-B 式 9 是 MID，源码 BIEVR/src/preprocess.cpp 的 sampleInformed 保留至多 300 个高 MID 体素的 10 cm 点并对其余点按粗尺度抽样。III-C 式 10–11 和附录式 14–19 是高度残差及图像导数，源码 ls_optimizer.cpp 的 linearize 和 ls_optimizer.h 的 sampleValueAndGradient | 固定作者 ccb78282786c3e191e7bb8a8069f751b42ef759e，复用前轮在线消融。D 复用选点，E/F 复用未改目标与 LM，改用公共 UKF。 [论文](https://arxiv.org/html/2604.14421v2) · [作者源码](https://github.com/ethz-asl/BIEVR-LIO/tree/ccb78282786c3e191e7bb8a8069f751b42ef759e) |
+| Magnusson 2009 3D-NDT | 每空间单元拟合高斯，用变换后的源点累积目标。迭代离散化用先粗后细的初值传递处理盆宽与终点分辨率。此处 DIRECT7 是冻结的 NDT-OMP 实现，采用本项目旧 C6 的 2→1 m 串行方案，不声称复现论文全部插值 | A/B/C/D 实跑。B 每级 25，并以细层最终位姿完成唯一滤波校正。历史位于 T11 recovery.hpp 的 C6 分支，T12/T13 延用。 [学位论文](https://oru.diva-portal.org/smash/get/diva2:276162/FULLTEXT02.pdf) · [NDT-OMP](https://github.com/koide3/ndt_omp) |
+| Koide 等 ICRA 2021 VGICP | 体素聚合点协方差而非用采样坐标直接拟合 NDT 体素。CPU 实现使用体素邻域并行对应与 GICP 误差。源码 fast_vgicp_impl.hpp 对应体素创建、对应更新、线性化 | 已核对官方源码 0e7ec1441c99f7be453db2ea216d5de029387417。研发范围只执行六臂，本轮未运行 VGICP，不用已有 PCL GICP 结果冒充。 [作者原文](https://staff.aist.go.jp/k.koide/assets/pdf/icra2021_02.pdf) · [官方 CPU 实现](https://github.com/koide3/fast_gicp/blob/0e7ec1441c99f7be453db2ea216d5de029387417/include/fast_gicp/gicp/impl/fast_vgicp_impl.hpp) |
+| Zhang 等 2025 多分辨率流形 NDT | DOI 已核实。出版方 PDF 访问受限，ResearchGate 实际只提供出版预览和全文索取入口。当前无法逐式核验算法 | 全文及复现 BLOCKED。不用摘要或已有 C6 代替该算法。 [DOI](https://doi.org/10.1088/1361-6501/ae234b) · [出版预览](https://www.researchgate.net/publication/397928262_A_localization_method_for_AGV_in_degenerate_environments_based_on_hybrid_descriptor_matching_and_multi-resolution_manifold_NDT) |
