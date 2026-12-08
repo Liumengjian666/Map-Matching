@@ -1,6 +1,6 @@
 # 本次创新科研规划（唯一有效总控文件）
-版本：v1.0｜2026-12-07｜科研总控：ChatGPT；执行：Codex；最终研究与投稿批准：用户/导师
-基于 M3-R1 冻结提交 c80b1cbe69ae03f9ca75b639713b1b8ca09830ad。
+版本：v1.1｜2026-12-08｜科研总控：ChatGPT；执行：Codex；最终研究与投稿批准：用户/导师
+基于 M3-R1 冻结提交 c80b1cbe69ae03f9ca75b639713b1b8ca09830ad；本次验收 M3-R2 0cc6f79640aff1f2963b2035727183550815fb46。
 本文件专用于当前 M0–M8 创新路线，取代旧 P62/P63 C+G、P64-Q4 事件恢复优先规划的指导地位；旧文件及实验仅供历史证据，不再作为现行任务指令。禁止删除唯一原始数据或负结果。
 
 ## 1. 原始设想与目标
@@ -39,7 +39,7 @@
 - Gelfand Geometrically Stable Sampling for ICP, DOI 10.1109/IM.2003.1240258；Jiao Greedy-Based Feature Selection https://arxiv.org/abs/2103.13090 ；EAMC Error Analysis-Based Map Compression DOI 10.1109/TIE.2022.3219077。
 - RMS Redundancy-Minimizing Point Cloud Sampling https://arxiv.org/abs/2312.07337 ，https://github.com/ctu-mrs/RMS ；Koide Exact Point Cloud Downsampling https://arxiv.org/abs/2307.02948 ，2025 扩展 https://arxiv.org/abs/2505.01017 。
 - X-ICP https://arxiv.org/abs/2211.16335 ；DCReg https://arxiv.org/abs/2509.06285 ，https://github.com/JokerJohn/DCReg ；SuperLoc https://arxiv.org/abs/2412.02901 ；Informed, Constrained, Aligned https://arxiv.org/abs/2408.11809 。
-- **BIEVR-LIO RSS 2026** https://arxiv.org/abs/2604.14421 ，https://roboticsproceedings.org/rss22/p049.html ，https://github.com/ethz-asl/BIEVR-LIO ：体素局部高度图、MID 及地图引导采样、细节残差。最优先；本项目尚未复现，先核实作者参数、GEODE结果及ENWIDE限制。
+- **BIEVR-LIO RSS 2026** https://arxiv.org/abs/2604.14421 ，https://roboticsproceedings.org/rss22/p049.html ，https://github.com/ethz-asl/BIEVR-LIO ：体素局部高度图、MID 及地图引导采样、细节残差。最优先；M3-R2 已运行作者 ccb78282786c3e191e7bb8a8069f751b42ef759e（ENWIDE 1186 位姿），论文精度未复现；固定图高度图/MID 只读适配通过；GEODE正控BLOCKED。
 - **DR-ICP** Journal of Field Robotics 2026 DOI 10.1002/rob.70362：多尺度曲率与法向分析；完整方法/源码尚未核实，取得全文后才复现。
 - **DeCOD** https://arxiv.org/abs/2609.36753 （2026预印本）：横截面结构地标及偏移描述子；原版未复现，源码待核。
 - FE-LOAM DOI 10.3390/rs17152656 ：时空稳定特征；扫描线假设需评估 Mid-360；原版未复现。
@@ -47,7 +47,7 @@
 - Multi-Category Feature Extraction and Matching DOI 10.3390/rs17142425 ；多分辨率流形 NDT DOI 10.1088/1361-6501/ae234b ：全文和实现待按阶段核实。
 - COIN-LIO https://arxiv.org/abs/2310.01235 ，https://github.com/ethz-asl/COIN-LIO ：T13已报告作者里程计复现，非固定图基线。
 - Park与Chung DOI 10.1002/rob.22392 ；RegScorer https://github.com/WHU-USI3DV/RegScorer ：候选概率/一致性参照，原版资格待核。
-上述参考不代表无相关前例或已验证创新。M1 的 Gelfand 型对照是适配而非原版，RMS/Koide 未正式复现；M2 的精确Hessian/Schur/历史点面对照不等于 X-ICP/DCReg 原版复现。M3-R2 首先补足成熟机制复现，其他模块启动时同样核查，旧模块缺口留至相应复核/集成阶段，不无限重做。
+上述参考不代表无相关前例或已验证创新。M1 的 Gelfand 型对照是适配而非原版，RMS/Koide 未正式复现；M2 的精确Hessian/Schur/历史点面对照不等于 X-ICP/DCReg 原版复现。M3-R2 已完成作者运行及固定图诊断，但正向机制资格未闭合；其他模块启动时同样核查，旧模块缺口留至相应复核/集成阶段，不无限重做。
 
 ## 4. 数据与证据等级
 - IILABS：DIFF独立建图与OMNI查询、OptiTrack独立参考；正常定位回归，现有677帧已暴露开发样本。
@@ -64,9 +64,17 @@
 |M1-R2|单次邻域探测改善12困难帧P95但33–45s误差增量固定2.018m/自适应1.591m；自适应全数据点数−49.9886%，正常耗时−29.72%；Gate F FAIL|冻结，不继续M1-R3；6e3d1317bed9b5a19bc1fe963ae18f35e8ad858f|
 |M2-R1|TunnelD可信单轴957/1069（89.52%），可信轴均≤20°；IILABS代理47/603提示退化、52不确定；复用开销中位≤1.68ms；1890帧逐帧一致；Gate G FAIL|只读诊断可用；不直接控制M1预算或M4；baae76d667765d2e9c24bf0184cacb32b714d2a2|
 |M3-R1|21029重复表面、0认证微结构；ENWIDE覆盖4/6，误排纠正0/3；细层排序有益有害；51.03ms；Gate E/F FAIL；329帧只读一致|冻结负面算法，复用资产；c80b1cbe69ae03f9ca75b639713b1b8ca09830ad|
-|M3-R2|尚未收到执行报告|唯一获准任务：文献驱动微结构成熟基线复现与适配|
-|M4–M8|未启动|待总控逐项批准|
+|M3-R2|作者原版 ENWIDE 1186位姿，20–33s净位移23.902/25.112m，全程刚体对齐位置RMSE55.41m（论文4.35m未复现）；固定图MID及共同支撑高度图纠错0/3；244帧跨组预测差中位44.6mm，MID与弱向变化Spearman 0.094；诊断5.53ms，329帧只读一致，ROS3.47Hz|工程适配PASS，B/D/F FAIL，E BLOCKED；GEODE配额、DR-ICP全文、共框和分站限制保留；冻结M3-R1/R2为诊断，不启用权重；0cc6f79640aff1f2963b2035727183550815fb46|
+|M4|尚未实施|批准独立成熟多分辨率配准基线复现与固定图适配；不依赖未验收M3结构分类|
+|M5–M8|未启动|待总控逐项批准|
 
-## 6. 唯一 NEXT
-M3-R2-LITERATURE-DRIVEN-MICRO-GEOMETRY-BASELINE-AND-ADAPTATION：
-先获得BIEVR-LIO原文、作者源码和公式→源码对应，优先复现高度图/MID/地图引导采样的完整关键机制（条件允许原版GEODE单序列）；核查DR-ICP全文、DeCOD/FE-LOAM原始定义；在独立建图的冻结地图中适配成熟机制，以原版/适配/原M3同协议对照。若发现有证据的不足（例如非平面度不等于弱向价值），才提出一个最小数学改进；无有效细结构或缺合格数据则记录边界与BLOCKED，不调阈值制造正样本。保持M3只读，不修改UKF、不启动M4。提交报告、文献公式与源码映射、实际复现与适配结果、结构可视化、候选曲线、运行成本、ROS1入口及本文件状态更新，等待验收。
+## 6. 唯一 NEXT（2026-12-08 总控批准）
+M4-R1-LITERATURE-DRIVEN-MULTI-RESOLUTION-REGISTRATION
+
+M3-R2 阶段收束：保持成熟算法复现/固定图适配成果，微小结构判别未通过，不批准自主M3-R3或将MID/M3权重接入优化。GEODE正控BLOCKED不等于无效；允许一次有限恢复已知录包或官方合法镜像核验，无资产则记录，不阻塞独立M4成熟匹配研究。后续有正控时才重开M3性能验证。
+
+M4先回答匹配模型与尺度是否真实影响退化下的运动估计，不默认微小结构存在。复用T13 GICP在20–33s净位移24.683m、NDT0.436m、MS60 25.112m的开发反例；全段GICP也失败，不把短段模长当完整精度。优先核对 Magnusson 2009 3D-NDT多尺度、Zhang等2025 DOI 10.1088/1361-6501/ae234b（本次全文未核实）、Koide VGICP ICRA2021 DOI 10.1109/ICRA48506.2021.9560835 与官方 fast_gicp（https://github.com/koide3/fast_gicp），Gupta等2023 Revisiting Distribution-Based Registration Methods。Eckart等2018分层GMM https://arxiv.org/abs/1807.02587 作为局部尺度自适应前例，不强制复现GPU算法。先原文/代码/作者关键机制验证，已有T12/T13 MRNDT和GICP对照可复用但需同初值确认，BIEVR固定图诊断只作机制参照。原文或代码不可得则明确BLOCKED，不冒充作者原版。
+
+同状态因果分叉，冻结地图/点云/初值/UKF，比较原生NDT、传统串行MRNDT、独立GICP及成熟VGICP，区分分辨率、对应方式、源协方差、目标函数及支撑变化。固定帧和小连续窗先行；有独立或明确条件参考的正向证据、明确成熟方法不足才批准一个最小NDT多尺度适配原型（不是强制自行设计新公式）。若通过固定帧及正常回归，实际替换单次配准终值进入原UKF，保持一次地图观测提交；不启用M1退化删点、M3权重、T10、T13或M5/M6。M2只读。完整ENWIDE、IILABS、FusionPortable回归及ROS1，实测成本和停止条件。ENWIDE开发目标：20–33s净位移误差降低≥50%，其他预注册区间不得额外恶化>1m、条件横向RMSE增量≤0.30m；IILABS各区段及合并ATE RMSE增量≤5%。这些为新预注册研发目标，非已验证。不得以Hessian变大、单帧候选排名或全程对齐掩盖误差。若成熟方法不足/正向证据未建立则保留边界并停止，不强行构造多层联合目标。M4实际结果需总控验收，M5仍未批准。
+
+本次规划变更仅将M4的前置条件从未通过的M3权重改为独立成熟匹配机制资格，原始创新主线不变。M3-R2报告：docs/m3_r2_literature_driven/REPORT.md（固定提交0cc6f79640aff1f2963b2035727183550815fb46）。总控回读九份核心文件，未独立复跑。后续每轮先读本文件最新远端版本，再更新本文件；不得另建冲突总控。
