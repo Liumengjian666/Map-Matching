@@ -1,0 +1,4 @@
+arm,short_scans,strict_60ms_pairs,useful_observations,valid_observation_fraction,initial_axial_to_first_ref_m,first_pred_axial_m,first_output_axial_m,axial_rmse_m,axial_p95_m,axial_max_m,longest_supported_run_over_2m_s,maximum_ref_gap_s,first_ref_over_2m_s,status
+W0,200,52,200,1,6.468463933,,6.540640275,33.89116899,58.78919655,62.44613935,19.80035108,0.600585958,0,FAIL
+W1,200,52,200,1,0.9049033154,0.7775782956,0.7681169201,0.487330081,0.7284370638,0.9167018085,0,0.600585958,,PASS
+W2,200,52,200,1,0.9049033154,0.7773630776,0.768423758,0.2628962324,0.4917866312,0.8555672949,0,0.600585958,,PASS

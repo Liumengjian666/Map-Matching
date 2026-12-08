@@ -1,0 +1,13 @@
+{
+  "handoff_strictly_before_fork": true,
+  "short_and_full_f_identical": true,
+  "timestamp_delta_ns": 99837864,
+  "author_and_ukf_first_prediction_position_difference_m": 0.003973227391998831,
+  "gravity_rotation_deg": 1.2796535643134348,
+  "gravity_U_m_per_s2": [
+    4.8905564792095166e-17,
+    6.938893903907228e-18,
+    -9.806649999998935
+  ],
+  "history_samples": 63
+}
