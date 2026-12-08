@@ -62,10 +62,11 @@ void window(const std::filesystem::path& dir,const std::filesystem::path& out,Cl
     throw std::runtime_error("No frozen normal evaluation anchor");
   const Eigen::Quaternionf q=Eigen::Quaternionf(w,x,y,z).normalized();
   std::ofstream output(out);
-  output<<std::setprecision(17)<<"arm,stamp_ns,x,y,z,qx,qy,qz,qw,input,selected,replaced,corrections,core_ms,select_ms,match_ms\n";
-  Matcher ma('A',target,map,native,nullptr),mg('G',target,map,native,nullptr);
-  Registration::Ptr ra(&ma,[](Registration*){}),rg(&mg,[](Registration*){});
-  Tracker a(ra,pos,q,0.),g(rg,pos,q,0.);
+  output<<std::setprecision(17)<<"arm,stamp_ns,x,y,z,qx,qy,qz,qw,input,selected,replaced,corrections,core_ms,select_ms,match_ms,m2,h_attempt,h_result,h_reason,h_screen_ms,h_validate_ms,h_innovation,h_nis,h_end_m2,h_seed_hits,h_end_hits,h_m1_selected\n";
+  Matcher ma('A',target,map,native,nullptr),mh('H',target,map,native,nullptr),mj('H',target,map,native,nullptr);
+  mj.h_m1=true;
+  Registration::Ptr ra(&ma,[](Registration*){}),rh(&mh,[](Registration*){}),rj(&mj,[](Registration*){});
+  Tracker a(ra,pos,q,0.),h(rh,pos,q,0.),j(rj,pos,q,0.);
   Imu sample;
   auto next=[&]()->bool{
     return bool(imu>>sample.t>>sample.acc.x()>>sample.acc.y()>>sample.acc.z()
@@ -96,6 +97,7 @@ void window(const std::filesystem::path& dir,const std::filesystem::path& out,Cl
       for(const auto& item:batch) tracker.predict(rosTime(item.t),item.acc,item.gyro);
       matcher.high=cloud;
       tracker.decision_hook=[&](const Pose&,Pose&){return matcher.observations;};
+      if(matcher.arm=='H') matcher.h_pred_cov=tracker.covariance();
       const auto before=tracker.map_updates;
       tracker.correct(rosTime(stamp),base);
       const auto p=tracker.pos();
@@ -103,10 +105,13 @@ void window(const std::filesystem::path& dir,const std::filesystem::path& out,Cl
       const auto& s=matcher.stats;
       output<<arm<<','<<stamp<<','<<p.x()<<','<<p.y()<<','<<p.z()<<','<<q.x()<<','<<q.y()<<','<<q.z()<<','<<q.w()
             <<','<<s.input<<','<<s.selected<<','<<s.replaces_final<<','<<tracker.map_updates-before<<','
-            <<elapsedMs(begin)+common<<','<<s.select_ms<<','<<s.match_ms<<'\n';
+            <<elapsedMs(begin)+common<<','<<s.select_ms<<','<<s.match_ms<<','<<s.m2<<','<<s.h_attempt<<','
+            <<s.h_result<<','<<s.h_reason<<','<<s.h_screen_ms<<','<<s.h_validate_ms<<','<<s.h_innovation<<','<<s.h_nis<<','<<s.h_end_m2<<','<<s.h_seed_hits<<','
+            <<s.h_end_hits<<','<<s.h_m1_selected<<'\n';
     };
     apply('A',a,ma);
-    apply('G',g,mg);
+    apply('H',h,mh);
+    apply('J',j,mj);
   }
 }
 }

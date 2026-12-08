@@ -51,6 +51,9 @@ double elapsedMs(Clock::time_point start) {
 }
 ros::Time rosTime(Stamp stamp) { ros::Time t; t.fromNSec(stamp); return t; }
 
+#include "m1_cached.hpp"
+#include "admission.hpp"
+
 template<typename T> void read(std::istream& s,T* out,size_t n=1) {
   if (!s.read(reinterpret_cast<char*>(out),sizeof(T)*n)) throw std::runtime_error("Truncated sensor/map input");
 }
@@ -179,6 +182,10 @@ struct Stats {
   size_t replaces_initial=0,replaces_final=0,g_queries=0,f_queries=0,trials=0,rejected_support=0;
   size_t fine_chart=0,fine_valid=0,coarse_pairs=0;
   double score_native=0.,score_g=0.;
+  double h_screen_ms=0.,h_validate_ms=0.,h_innovation=0.,h_nis=0.,h_effective_fraction=0.;
+  size_t h_seed_hits=0,h_end_hits=0,h_m1_selected=0;
+  std::string h_attempt="NA",h_result="NA",h_reason="NA",h_end_m2="NA";
+
 };
 
 class Native : public pclomp::NormalDistributionsTransform<Point,Point> {
@@ -191,6 +198,50 @@ class Native : public pclomp::NormalDistributionsTransform<Point,Point> {
     setNeighborhoodSearchMethod(pclomp::DIRECT7);
     setNumThreads(threads);
     setInputTarget(target);
+  }
+  m2::Information screen(const Cloud& source,const Pose& pose,
+                         std::vector<m1::PointMoment>* moments=nullptr) const {
+    if(moments) moments->resize(source.size());
+    const Eigen::Matrix3f Rf=pose.topLeftCorner<3,3>();
+    const Eigen::Vector3f tf=pose.topRightCorner<3,1>();
+    const Eigen::Matrix3d R=Rf.cast<double>();
+    return tbb::parallel_deterministic_reduce(tbb::blocked_range<size_t>(0,source.size(),256),m2::Information{},
+      [&](const auto& rows,m2::Information result) {
+        std::vector<TargetGridLeafConstPtr> leaves;
+        leaves.reserve(7);
+        for(size_t i=rows.begin();i!=rows.end();++i) {
+          const auto& point=source[i];
+          Point q;
+          q.getVector3fMap()=Rf*point.getVector3fMap()+tf;
+          Eigen::Matrix3d C=Eigen::Matrix3d::Zero();
+          Eigen::Vector3d g=Eigen::Vector3d::Zero();
+          double reward=0.;
+          target_cells_.getNeighborhoodAtPoint7(q,leaves);
+          for(const auto* leaf:leaves){
+            const Eigen::Vector3f e=(q.getVector3fMap().cast<double>()-leaf->getMean()).cast<float>();
+            const Eigen::Matrix3f Q=leaf->getInverseCov().cast<float>();
+            const Eigen::Vector3f r=Q*e;
+            const float exponent=std::exp(-.5f*float(gauss_d2_)*e.dot(r));
+            const float valid=float(gauss_d2_)*exponent;
+            if(!(valid>=0 && valid<=1)) continue;
+            const float weight=-gauss_d1_*valid;
+            reward+=float(-gauss_d1_*exponent);
+            C.noalias()+=double(weight)*Q.cast<double>();
+            if(moments) g.noalias()+=double(weight)*r.cast<double>();
+          }
+          Eigen::Matrix<double,3,6> j;
+          j<<R,-R*bievr::skew(point.getVector3fMap().cast<double>())/5.;
+          const m2::Mat6 information=j.transpose()*C*j;
+          result.add(i,information,reward);
+          if(moments) (*moments)[i]={information,j.transpose()*g,reward};
+        }
+        return result;
+      },[](m2::Information a,const m2::Information& b){
+        a.sum+=b.sum;a.count+=b.count;a.hits+=b.hits;
+        a.weights+=b.weights;a.weights_squared+=b.weights_squared;
+        for(size_t k=0;k<2;++k){a.split[k]+=b.split[k];a.counts[k]+=b.counts[k];}
+        return a;
+      });
   }
   surface::Objective surfaceObjective(const bievr::BIEVRMap& map) const {
     return {target_cells_,map,{-gauss_d1_,gauss_d2_}};
@@ -322,12 +373,18 @@ class Matcher : public Registration {
   std::ofstream* query_trace=nullptr;
   size_t frame_number=0;
   std::ostream* trials_output=nullptr;
+  bool h_m1=false;
+  Eigen::MatrixXf h_pred_cov;
 
  protected:
   void computeTransformation(Cloud& aligned,const Matrix4& filter_guess) override {
     const Pose guess=map_from_filter*filter_guess;
     stats={};
     stats.input=high.size();
+    if(arm=='H'){
+      runFrontend(aligned,filter_guess,guess);
+      return;
+    }
     const auto sample=Clock::now();
     const LocalPose seed(guess.cast<double>());
     bievr::Pointcloud chosen;
@@ -446,6 +503,107 @@ class Matcher : public Registration {
     pcl::transformPointCloud(*input_,aligned,final_transformation_);
   }
  private:
+  size_t fineSupport(const bievr::Pointcloud& source,const LocalPose& pose) const {
+    return tbb::parallel_deterministic_reduce(tbb::blocked_range<size_t>(0,source.size(),256),size_t(0),
+      [&](const auto& rows,size_t valid){
+        for(size_t i=rows.begin();i!=rows.end();++i){
+          const Eigen::Vector3d point=pose*source[i];
+          size_t hash=map->hashIndex(point);
+          const auto* v=map->getVoxel(hash);
+          if(!v && map->nearestVoxel(point,hash)) v=map->getVoxel(hash);
+          if(v){
+            const Eigen::Vector3d x=v->T_C_W_*point;
+            double height;
+            valid+=bievr::getSubPixelValue(v,x.x()*map->inv_px_size,x.y()*map->inv_px_size,height);
+          }
+        }
+        return valid;
+      },std::plus<size_t>{});
+  }
+
+  void runFrontend(Cloud& aligned,const Pose& filter_guess,const Pose& guess) {
+    const LocalPose seed(guess.cast<double>());
+    const auto full=cloudOf(high);
+    const auto begin=Clock::now();
+    std::vector<m1::PointMoment> moments;
+    const auto raw=native.screen(*full,guess,h_m1?&moments:nullptr);
+    const auto initial=m2::evaluate(raw);
+    stats.m2=m2::name(initial.state);
+    stats.weak_dim=initial.translation.dim;
+    if(initial.translation.valid&&initial.translation.dim&&!initial.translation.ambiguous)
+      stats.weak=guess.topLeftCorner<3,3>()*initial.translation.vectors.col(0).cast<float>();
+    stats.h_seed_hits=raw.hits;
+    stats.h_effective_fraction=raw.fraction();
+    stats.h_screen_ms=elapsedMs(begin);
+    coarse_points=bievr::Pointcloud();
+    fine_points=bievr::Pointcloud();
+    Pose fitted=guess;
+    if(initial.pose_safe_for_reduction_hint) {
+      stats.h_attempt="NDT";
+      Cloud::ConstPtr chosen=full;
+      const auto select=Clock::now();
+      if(h_m1){
+        const auto subset=m1::select(moments,full,"M1",.5,7,true);
+        chosen=subset.selected;
+        if(!subset.fallback) stats.h_m1_selected=chosen->size();
+      }
+      stats.select_ms=elapsedMs(select);
+      stats.coarse=stats.selected=chosen->size();
+      coarse_points.resize(chosen->size());
+      for(size_t i=0;i<chosen->size();++i) coarse_points[i]=(*chosen)[i].getVector3fMap().cast<double>();
+      const auto match=Clock::now();
+      native.setMaximumIterations(35);
+      native.setInputSource(chosen);
+      native.align(aligned,guess);
+      fitted=native.getFinalTransformation();
+      stats.iterations=native.getFinalNumIteration();
+      stats.probability=native.getTransformationProbability();
+      stats.match_ms=elapsedMs(match);
+      const auto verify=Clock::now();
+      if(fitted.allFinite()){
+        const Eigen::Matrix3f relative=guess.topLeftCorner<3,3>().transpose()*fitted.topLeftCorner<3,3>();
+        const double translation=(fitted.topRightCorner<3,1>()-guess.topRightCorner<3,1>()).norm();
+        stats.h_innovation=std::hypot(translation,5.*Eigen::AngleAxisf(relative).angle());
+        const auto end=native.screen(*full,fitted);
+        const auto certified=m2::evaluate(end);
+        stats.h_end_m2=m2::name(certified.state);
+        stats.h_end_hits=end.hits;
+        stats.effective=end.hits;
+        stats.h_nis=frontend::innovation(filter_guess,(map_from_filter.transpose()*fitted).eval(),h_pred_cov);
+        stats.converged=native.hasConverged() && certified.pose_safe_for_reduction_hint &&
+            stats.h_nis<=frontend::chi2_6_99;
+      }
+      stats.h_reason=stats.converged?"NDT_CHECKS_PASSED":"NDT_UNCERTIFIED";
+      stats.h_validate_ms=elapsedMs(verify);
+    } else {
+      stats.h_attempt="F";
+      const auto select=Clock::now();
+      bievr::sampleInformed(*map,seed,high,coarse_points,fine_points,.1,300);
+      const auto chosen=fine_points+coarse_points;
+      stats.coarse=coarse_points.size();
+      stats.fine=fine_points.size();
+      stats.selected=chosen.size();
+      stats.select_ms=elapsedMs(select);
+      const auto match=Clock::now();
+      stats.iterations=-1;
+      bievr::LsqRegistration solve(*map,chosen);
+      const auto candidate=solve.computeTransformation(seed);
+      fitted=candidate.matrix().cast<float>();
+      stats.match_ms=elapsedMs(match);
+      const auto verify=Clock::now();
+      if(fitted.allFinite()) stats.effective=fineSupport(chosen,candidate);
+      stats.h_nis=frontend::innovation(filter_guess,(map_from_filter.transpose()*fitted).eval(),h_pred_cov);
+      const bool supported=fitted.allFinite() && solve.numEffectivePoints()>0 && stats.effective>=250;
+      stats.converged=supported && stats.h_nis<=frontend::chi2_6_99;
+      stats.h_reason=stats.converged?"F_FINAL_SUPPORTED":(supported?"F_INNOVATION":"F_INSUFFICIENT_SUPPORT");
+      stats.h_validate_ms=elapsedMs(verify);
+    }
+    converged_=observations=stats.converged;
+    stats.h_result=observations?stats.h_attempt:"NO_RELIABLE_MAP";
+    final_transformation_=observations?(map_from_filter.transpose()*fitted).eval():filter_guess;
+    pcl::transformPointCloud(*input_,aligned,final_transformation_);
+  }
+
   std::shared_ptr<const bievr::BIEVRMap> map;
   Native& native;
   Native* coarse_ndt;
@@ -496,7 +654,7 @@ struct Branch {
     stream<<std::setprecision(17)<<"frame,stamp_ns,x,y,z,qx,qy,qz,qw,match_x,match_y,match_z,corrections,"
       "input,selected,effective,selected_coarse,selected_fine,iter,coarse_iter,last_step_m,converged,probability,convert_ms,"
       "predict_ms,deskew_ms,select_ms,match_ms,ndt_probe_ms,ukf_wrapper_ms,core_ms,callback_wall_ms,lag_ms,"
-      "leaves_initial,leaves_final,association_changes,supported_endpoint,gradient0,gradient1,m2,m2_dim,axis_x,axis_y,axis_z,pred_x,pred_y,pred_z,pred_vx,pred_vy,pred_vz,vx,vy,vz,bax,bay,baz,bgx,bgy,bgz,replaces_initial,replaces_final,coarse_queries,fine_queries,trials,rejected_support,fine_chart,fine_valid,coarse_pairs,score_native,score_g\n";
+      "leaves_initial,leaves_final,association_changes,supported_endpoint,gradient0,gradient1,m2,m2_dim,axis_x,axis_y,axis_z,pred_x,pred_y,pred_z,pred_vx,pred_vy,pred_vz,vx,vy,vz,bax,bay,baz,bgx,bgy,bgz,replaces_initial,replaces_final,coarse_queries,fine_queries,trials,rejected_support,fine_chart,fine_valid,coarse_pairs,score_native,score_g,h_attempt,h_result,h_reason,h_end_m2,h_screen_ms,h_validate_ms,h_innovation,h_nis,h_seed_hits,h_end_hits,h_effective_fraction,h_m1_selected\n";
   }
 
   void remember(Stamp time) {
@@ -598,12 +756,12 @@ struct View {
     decision.color.a=1;
     decision.color.r=corrections?0.f:1.f;
     decision.color.g=corrections?1.f:0.f;
-    decision.text=corrections?"Map observation submitted":"No map observation";
+    decision.text=m.arm=='H'?m.stats.h_result:(corrections?"Map observation submitted":"No map observation");
     valid.publish(decision);
     p.pose=poseMessage(post);
     poses.poses.push_back(p);
     if(poses.poses.size()%10==1){poses.header.stamp=p.header.stamp;path.publish(poses);}
-    if(m.inspect_now){
+    if(m.inspect_now||m.arm=='H'){
       visualization_msgs::Marker marker;
       marker.header=p.header;marker.ns="m2";marker.type=visualization_msgs::Marker::ARROW;
       marker.action=m.stats.weak.norm()>0?visualization_msgs::Marker::ADD:visualization_msgs::Marker::DELETE;
@@ -759,6 +917,7 @@ class Engine {
   void addBranch(char arm,const Branch& from) {
     auto* matcher=new Matcher(arm,target,map,native,coarse.get(),map_from_filter,vgicp.get());
     Registration::Ptr ptr(matcher);
+    matcher->h_m1=std::getenv("H_M1") && std::string(std::getenv("H_M1"))=="1";
     auto estimator=from.tracker->r2_fork(ptr);
     if((estimator->logged_mean()-from.tracker->logged_mean()).norm()!=0 ||
        (estimator->covariance()-from.tracker->covariance()).norm()!=0)
@@ -906,12 +1065,13 @@ class Engine {
     const double deskew_ms=elapsedMs(deskew_start);
     if(!matcher.high.size()) throw std::runtime_error("Empty scan");
     matcher.peer_budget=budget;
-    matcher.inspect_now=testing&&(frame%25==0);
+    matcher.inspect_now=testing&&(frame%25==0)&&matcher.arm!='H';
     matcher.frame_number=frame;
     matcher.query_trace=query_trace.is_open()?&query_trace:nullptr;
     const auto corr_start=Clock::now();
     const auto before=branch.tracker->map_updates;
     branch.tracker->decision_hook=[&](const Pose&,Pose&){return matcher.observations;};
+    if(matcher.arm=='H') matcher.h_pred_cov=branch.tracker->covariance();
     branch.tracker->correct(rosTime(scan.last),cloudOf(matcher.high));
     if(!branch.history.empty()){
       branch.history.back().p=branch.tracker->pos();
@@ -942,7 +1102,9 @@ class Engine {
       <<mean(13)<<','<<mean(14)<<','<<mean(15)<<','
       <<s.replaces_initial<<','<<s.replaces_final<<','<<s.g_queries<<','<<s.f_queries<<','
       <<s.trials<<','<<s.rejected_support<<','<<s.fine_chart<<','<<s.fine_valid<<','<<s.coarse_pairs<<','
-      <<s.score_native<<','<<s.score_g<<'\n';
+      <<s.score_native<<','<<s.score_g<<','<<s.h_attempt<<','<<s.h_result<<','<<s.h_reason<<','<<s.h_end_m2<<','
+      <<s.h_screen_ms<<','<<s.h_validate_ms<<','<<s.h_innovation<<','<<s.h_nis<<','<<s.h_seed_hits<<','<<s.h_end_hits<<','
+      <<s.h_effective_fraction<<','<<s.h_m1_selected<<'\n';
     if(diagnostic && branch.matcher.arm=='F'){
       static const std::set<size_t> frames{30,50,70,75,80,120,2524,2548,2557,2580,2605,2615};
       if(frames.count(frame)) fixedDiagnostics(matcher.high,predicted_pose,scan.last);
