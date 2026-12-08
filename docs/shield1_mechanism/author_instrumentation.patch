@@ -1,0 +1,96 @@
+diff --git a/BIEVR/src/ls_optimizer.cpp b/BIEVR/src/ls_optimizer.cpp
+index 07dfa5c..2a3f4f4 100644
+--- a/BIEVR/src/ls_optimizer.cpp
++++ b/BIEVR/src/ls_optimizer.cpp
+@@ -105 +105 @@ double LsqRegistration::linearize(const Transform& T_W_L, Matrix66* H, Vector6*
+-          Eigen::Matrix<double, 1, 2> I_Jac;
++          Eigen::Matrix<double, 1, 2> I_Jac = Eigen::Matrix<double, 1, 2>::Zero();
+diff --git a/BIEVR/src/pipeline.cpp b/BIEVR/src/pipeline.cpp
+index 1ec1f52..696926f 100644
+--- a/BIEVR/src/pipeline.cpp
++++ b/BIEVR/src/pipeline.cpp
+@@ -2,0 +3,2 @@
++#include <chrono>
++#include <cstdlib>
+@@ -3,0 +6 @@
++#include <iomanip>
+@@ -12,0 +16,47 @@ namespace bievr {
++namespace {
++using Clock = std::chrono::steady_clock;
++
++double milliseconds(Clock::time_point begin, Clock::time_point end) {
++  return std::chrono::duration<double, std::milli>(end - begin).count();
++}
++
++uint64_t threshold(const char* name) {
++  const char* value = std::getenv(name);
++  return value ? std::stoull(value) : 0;
++}
++
++struct Capture {
++  std::ofstream stream;
++  uint64_t freeze = threshold("SHIELD_FREEZE_NS");
++  uint64_t stop = threshold("SHIELD_STOP_NS");
++
++  Capture() {
++    if (const char* filename = std::getenv("SHIELD_CAPTURE")) {
++      stream.open(filename, std::ios::binary);
++      if (!stream) throw std::runtime_error("Cannot open Shield capture");
++    }
++  }
++
++  void write(uint64_t stamp, uint32_t stage, const Transform& pose,
++             const Pointcloud& cloud, const std::vector<double>& ranges) {
++    if (!stream.is_open()) return;
++    const auto count = static_cast<uint32_t>(cloud.size());
++    stream.write(reinterpret_cast<const char*>(&stamp), sizeof stamp);
++    stream.write(reinterpret_cast<const char*>(&stage), sizeof stage);
++    stream.write(reinterpret_cast<const char*>(&count), sizeof count);
++    Eigen::Matrix4d matrix = pose.matrix();
++    stream.write(reinterpret_cast<const char*>(matrix.data()), 16 * sizeof(double));
++    for (size_t i = 0; i < cloud.size(); ++i) {
++      const double record[4] = {cloud[i].x(), cloud[i].y(), cloud[i].z(), ranges[i]};
++      stream.write(reinterpret_cast<const char*>(record), sizeof record);
++    }
++    if (!stream) throw std::runtime_error("Cannot write Shield capture");
++  }
++};
++
++Capture& capture() {
++  static Capture instance;
++  return instance;
++}
++}  // namespace
++
+@@ -47,0 +98,7 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
++  const auto frame_begin = Clock::now();
++  static const char* csv_path = std::getenv("SHIELD_RUNTIME_CSV");
++  static std::ofstream csv(csv_path ? csv_path : "/dev/null");
++  if (csv_path && csv.tellp() == 0)
++    csv << "stamp_ns,input_points,selected_points,effective_points,coarse_points,fine_points,sample_ms,registration_ms,frame_ms\n";
++  auto& recorder = capture();
++  if (recorder.stop && points_L.end_stamp >= recorder.stop) return;
+@@ -129,0 +187,2 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
++  const bool update_map = !recorder.freeze || points_L.end_stamp < recorder.freeze;
++  const auto sample_begin = Clock::now();
+@@ -135,0 +195 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
++  const auto registration_begin = Clock::now();
+@@ -141,0 +202 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
++  const auto registration_end = Clock::now();
+@@ -146 +207,6 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
+-  map_->integratePoints(points_registered, &ranges);
++  if (update_map) {
++    map_->integratePoints(points_registered, &ranges);
++    recorder.write(points_L.end_stamp, 0, T_W_I, points_undistorted_I, ranges);
++  } else {
++    recorder.write(points_L.end_stamp, 1, T_W_I_init, points_undistorted_I, ranges);
++  }
+@@ -165,0 +232,6 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
++  if (csv_path)
++    csv << points_L.end_stamp << ',' << points_undistorted_I.size() << ',' << source_filtered.size()
++        << ',' << n_effective_points << ',' << source_coarse.size() << ',' << source_fine.size()
++        << ',' << milliseconds(sample_begin, registration_begin) << ','
++        << milliseconds(registration_begin, registration_end) << ','
++        << milliseconds(frame_begin, Clock::now()) << '\n';
+@@ -230,0 +303 @@ void Pipeline::tryInitMap(uint64_t stamp, const State& x_j_pred, const Transform
++  capture().write(stamp, 0, T_W_I_init, undistorted, ranges);
