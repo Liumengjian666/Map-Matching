@@ -1,0 +1,16 @@
+dataset,sequence,stage,method,result,real_scans,reference_pairs,evidence
+FusionPortable,20220225_building_day,full_preflight,all,BLOCKED,0,0,Official query 7z header and complete reference verified; no full raw replay and anchor sensor frame or clock contract
+FusionPortable,20220216_corridor_day,full_preflight,all,BLOCKED,0,0,Historical complete replay; formal map/reference origin and recording clock unresolved
+Newer College,01_short_experiment,full_preflight,all,BLOCKED,0,0,Known scan shards and TLS ROI; full synchronized stream and RS_C1/Base export convention unresolved
+Boreas,2021-04-08-12-44,metadata_and_pose_contract,all,PASS,2,0,Official point records and calibration plus public ENU reference; IMU not independent of POSPac
+Boreas,2021-04-08-12-44,full_preflight,all,BLOCKED,0,0,Route-wide frozen-map coverage and full replay unavailable in this batch
+MulRan,DCC01/DCC02,fallback_qualification,all,BLOCKED,0,0,Paired local stream and frozen map not available
+GEODE,Shield1,historical_scope,all,CONDITIONAL,2874,676,Previously exposed disjoint go/return split in a single recording; old axial FAIL preserved
+IILABS,Slippage,short,A,PASS,201,201,201 map updates and zero severe loss events
+IILABS,Slippage,short,GICP,PASS,201,201,201 map updates and zero severe loss events
+IILABS,Slippage,full,A,PASS,910,910,Conditional once-reference initialization and no severe loss
+IILABS,Slippage,full,GICP,PASS,910,910,Conditional once-reference initialization and no severe loss
+IILABS,Slippage,full,M1 noninferiority,PASS,910,910,Preserves tracking vs full NDT under frozen thresholds
+IILABS,Slippage,full,M1 independent advantage,FAIL,910,910,Same-budget random is faster; 20 percent joint superiority not established
+Boreas,2021-04-08-12-44,real_short,A,PASS,193,193,Winter-only frozen ROI and zero severe loss; no full-run claim
+Boreas,2021-04-08-12-44,real_short,GICP,PASS,193,193,Winter-only frozen ROI and zero severe loss; no full-run claim

@@ -1,0 +1,10 @@
+# 公开数据与成熟论文的实际协议
+
+| 论文及章节 | 实际序列及传感器 | 地图、参考及评价协议 |
+|---|---|---|
+| DCReg §7.1 Table 2 | FusionPortable Corridor/Building（OS1-128），GEODE Stairs（OS1-64），SubT-MRS Cave01/02/04（VLP-16），另含 MS Parking Lot（Pandar32）。部分场景使用限距压力条件 | 真实配准与退化测试，不能统一当作冻结先验图定位。FusionPortable 室内参考由查询点云配准到 Leica 地图，GEODE 参考随序列变化。选场景时区分原始观测与限距条件。[原文](https://arxiv.org/html/2509.06285v3) · [FusionPortable 原论文](https://arxiv.org/abs/2208.11865) · [GEODE](https://thisparticle.github.io/geode/) |
+| RMS §V Tables I–IV | D1 X-ICP 仿真无人机、D2 Dronument、D3 DARPA SubT、D4 KITTI（含 #00）、D5 Hilti-Oxford #04/#14。论文实验仅用 3D LiDAR，D4/5 列为 16×1024/32×2000 @ 10 Hz | 采样接入 KISS-ICP 与 LOAM 里程计，不用固定先验图。KITTI 与 Hilti-Oxford 分别使用发布的车载定位和测绘参考。记录绝对及相对误差、选点率和运行时间。本轮将作者直方图机制适配至共同 NDT 后端。[原文](https://arxiv.org/pdf/2312.07337) · [源码](https://github.com/ctu-mrs/RMS) |
+| PIN-SLAM §V Tables IV–VIII、XI | KITTI 00–10；MulRan KAIST01–03、DCC01–03、Riverside01–03；Newer College 01/02、quad e、math e、ug e、cloister、stairs（64/128 线）；Hilti-21 rpg、lab、base1、base4、cons2、camp2（64 线） | PIN-LO 为里程计，PIN-SLAM 更新神经点地图并做回环。MulRan 参考来自官方车载导航，NCD 为 TLS 派生，Hilti 使用官方参考。论文另将 Newer College 重建与 Leica 图比较。Quad Extension 与原版 Quad with Dynamics 是不同记录。[原文](https://arxiv.org/abs/2401.09101) · [官方评价配置](https://github.com/PRBonn/PIN_SLAM/tree/main/eval) |
+| 2Fast-2Lamaa §9.2–9.4、Tables 7/8 | Boreas/Boreas-RT 车载 Velodyne/IMU，RT 有独立 DMU 配置；Newer College 原版 01_short、02_long、05_quad、06_spinning、07_parkland 使用 OS1-64 LiDAR 与内置 IMU | 同时评估里程计和固定图。Boreas 用跨走航图，POSPac GNSS/INS 参照存在跨测次旋转偏差。Newer College 的 Leica 图及 ICP 派生参考与本文一致性检查相关；论文里程计 ATE 有 Umeyama 对齐，固定图直接 RMSE 属演示。VBR 实验才使用在线闭环。Boreas legacy 输入 IMU 与参考同硬件，区别于 RT。[正式原文](https://journals.sagepub.com/doi/10.1177/02783649261451003) · [作者转换代码](https://github.com/clegenti/2fast2lamaa/blob/main/scripts/boreas_to_ros2bags.py) |
+
+Boreas 正式排行榜以 boreas-2020-11-26-13-58 建图，另外10条走航用于固定图定位。其指标是建图与测试轨迹间的相对位姿 RMSE。本文选择有双边公开参照的 2020-12-18 与 2021-04-08，使用共框跟踪误差及短窗位置精度，不能与榜单数值直接对照。 [2Fast-2Lamaa §9.2.2、§9.2.4](https://journals.sagepub.com/doi/10.1177/02783649261451003)

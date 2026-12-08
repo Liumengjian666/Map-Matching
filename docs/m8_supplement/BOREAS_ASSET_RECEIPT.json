@@ -1,0 +1,40 @@
+{
+  "assets": [
+    {
+      "seq": "boreas-2020-12-18-13-44",
+      "lidar_files": 9608,
+      "lidar_bytes": 48440643216,
+      "sample": "boreas-2020-12-18-13-44/lidar/1608317079419434.bin",
+      "sample_points": 214183,
+      "raw_point_time_s_min": -0.0517580509185791,
+      "raw_point_time_s_max": 0.0517575740814209
+    },
+    {
+      "seq": "boreas-2021-04-08-12-44",
+      "lidar_files": 8866,
+      "lidar_bytes": 44780893392,
+      "sample": "boreas-2021-04-08-12-44/lidar/1617900271190186.bin",
+      "sample_points": 209042,
+      "raw_point_time_s_min": -0.0517582893371582,
+      "raw_point_time_s_max": 0.0517573356628418
+    }
+  ],
+  "raw_imu_samples": 191907,
+  "raw_imu_Hz": 199.99542246805265,
+  "raw_imu_spacing_p95_s": 0.005000114440917969,
+  "pose_rows": [
+    9608,
+    8866
+  ],
+  "pose_duration_s": [
+    996.388122,
+    919.340332
+  ],
+  "xy_distance_to_mapping_vehicle_trajectory_m": {
+    "median": 0.5401082650317065,
+    "p95": 2.6110670059074472,
+    "maximum": 7.234099669689169,
+    "within_20_m": 1.0
+  },
+  "calibrated_lidar_to_applanix_file_equal": true
+}
