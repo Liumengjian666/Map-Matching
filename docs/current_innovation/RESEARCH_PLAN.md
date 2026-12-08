@@ -1,5 +1,5 @@
 # 本次创新科研规划（唯一有效总控文件）
-版本：v1.3｜2026-12-08｜科研总控：ChatGPT；执行：Codex；最终研究与投稿批准：用户/导师
+版本：v1.4｜2026-12-08｜科研总控：ChatGPT；执行：Codex；最终研究与投稿批准：用户/导师
 基于 M3-R1 冻结提交 c80b1cbe69ae03f9ca75b639713b1b8ca09830ad；本次验收 M3-R2 0cc6f79640aff1f2963b2035727183550815fb46。
 本文件专用于当前 M0–M8 创新路线，取代旧 P62/P63 C+G、P64-Q4 事件恢复优先规划的指导地位；旧文件及实验仅供历史证据，不再作为现行任务指令。禁止删除唯一原始数据或负结果。
 
@@ -39,7 +39,7 @@
 - Gelfand Geometrically Stable Sampling for ICP, DOI 10.1109/IM.2003.1240258；Jiao Greedy-Based Feature Selection https://arxiv.org/abs/2103.13090 ；EAMC Error Analysis-Based Map Compression DOI 10.1109/TIE.2022.3219077。
 - RMS Redundancy-Minimizing Point Cloud Sampling https://arxiv.org/abs/2312.07337 ，https://github.com/ctu-mrs/RMS ；Koide Exact Point Cloud Downsampling https://arxiv.org/abs/2307.02948 ，2025 扩展 https://arxiv.org/abs/2505.01017 。
 - X-ICP https://arxiv.org/abs/2211.16335 ；DCReg https://arxiv.org/abs/2509.06285 ，https://github.com/JokerJohn/DCReg ；SuperLoc https://arxiv.org/abs/2412.02901 ；Informed, Constrained, Aligned https://arxiv.org/abs/2408.11809 。
-- **BIEVR-LIO RSS 2026** https://arxiv.org/abs/2604.14421 ，https://roboticsproceedings.org/rss22/p049.html ，https://github.com/ethz-asl/BIEVR-LIO ：体素局部高度图、MID 及地图引导采样、细节残差。最优先；M3-R2 已运行作者 ccb78282786c3e191e7bb8a8069f751b42ef759e（ENWIDE 1186 位姿），TunnelD无论文同序列数值（原误引RunwayD）；固定图高度图/MID 只读适配通过；GEODE Shield1已恢复，作者原版工程正控条件通过（0.296–0.418m）；ENWIDE同传感器正控仍BLOCKED。
+- **BIEVR-LIO RSS 2026** https://arxiv.org/abs/2604.14421 ，https://roboticsproceedings.org/rss22/p049.html ，https://github.com/ethz-asl/BIEVR-LIO ：体素局部高度图、MID 及地图引导采样、细节残差。最优先；M3-R2 已运行作者 ccb78282786c3e191e7bb8a8069f751b42ef759e（ENWIDE 1186 位姿），TunnelD无论文同序列数值（原误引RunwayD）；固定图高度图/MID 只读适配通过；GEODE Shield1作者原版与消融已通过成熟机制正控：HR 0.325m、ID 0.296m，平面及无切向项发散；固定图局部机制有支持、连续精度仍待验证；ENWIDE同传感器正控仍BLOCKED。
 - **DR-ICP** Journal of Field Robotics 2026 DOI 10.1002/rob.70362：多尺度曲率与法向分析；完整方法/源码尚未核实，取得全文后才复现。
 - **DeCOD** https://arxiv.org/abs/2609.36753 （2026预印本）：横截面结构地标及偏移描述子；原版未复现，源码待核。
 - FE-LOAM DOI 10.3390/rs17152656 ：时空稳定特征；扫描线假设需评估 Mid-360；原版未复现。
@@ -66,7 +66,8 @@
 |M3-R1|21029重复表面、0认证微结构；ENWIDE覆盖4/6，误排纠正0/3；细层排序有益有害；51.03ms；Gate E/F FAIL；329帧只读一致|冻结负面算法，复用资产；c80b1cbe69ae03f9ca75b639713b1b8ca09830ad|
 |M3-R2|作者原版 ENWIDE 1186位姿，20–33s净位移23.902/25.112m，全程刚体对齐位置RMSE55.41m（Table III的4.35m实际为RunwayD；TunnelD未报告，原复现差距判定撤销）；固定图MID及共同支撑高度图纠错0/3；244帧跨组预测差中位44.6mm，MID与弱向变化Spearman 0.094；诊断5.53ms，329帧只读一致，ROS3.47Hz|工程适配PASS；历史B FAIL的论文数值依据撤销，同序列正控未闭合；D/F FAIL，E BLOCKED；GEODE配额、DR-ICP全文、共框和分站限制保留；冻结M3-R1/R2为诊断，不启用权重；0cc6f79640aff1f2963b2035727183550815fb46|
 |M3-R2复现闭环|Shield1 5424/5427位姿，三原点ATE 0.296–0.418m，1391配对、尾约22s无参考；TunnelD evo 55.405m；A–C PASS，D/E BLOCKED|Shield1条件性工程正控通过，GEODE作者issue16推荐Shield直接评价（0.296m为优先口径，物理原点仍有限制）；同传感器正控未闭合；683e1733f8fd7bad09ee608dbace9d15ddc26ce2|
-|M4|尚未收到实施报告|仍暂缓，先完成已恢复Shield1上的成熟机制消融和固定地图资格；不改变后续M4研究范围|
+|M3-R2 Shield1机制|作者消融通过，HR/ID ATE 0.325/0.296m，ID同窗口减点63.1%、核心均值18.68→12.08ms；固定图2400建图帧，9/10轴向曲率增加，严格参考1/10，候选无有效标签|A–D PASS、E BLOCKED；成熟机制资格通过，M3判别性能仍未验证；0beef573d41f3da4620801b8b7bc4eedc2191b82|
+|M4|尚未执行|批准M4-R1首段：Shield1成熟固定图匹配真实连续定位及多尺度对照，不依赖未经验证M3权重；后续自主联合目标待审批|
 |M5–M8|未启动|待总控逐项批准|
 
 ## 6. 暂缓的下一阶段（v1.1批准，v1.2暂缓；以下为原M4任务留档）
@@ -101,4 +102,9 @@ M3-R2复现补验接受为条件性通过的Shield1工程正控，保留Gate D/E
 - **固定地图参考资格**：使用独立截断去程的 2400 个积分帧和 56,862,207 个回波构建 NDT 和作者高度图。返程捕获的去程段与独立捕获逐字节一致。返程没有地图更新。同一采集往返属于不共扫描的开发验证。共框仅拟合 673 个去程位置，近共线导致绕隧道轴的旋转弱可约束。
 - **固定图验证边界**：10 个返程预注册帧已实跑，严格 60 ms 参考仅 1 帧，0.40 s 双侧插值敏感性仅 3 帧。M2 仅在 500 s 产生多槽候选，弱轴偏离物理轴约 84.8°；该帧缺参考。尚无可靠固定图自然误排纠正或可泛化精度优势。没有新增 M3 选点算法、候选恢复、UKF 改动或 M4 试验。
 
-唯一 NEXT：等待科研总控验收上述证据。M4 继续暂缓。 [固定提交报告](https://github.com/Liumengjian666/Map-Matching/blob/0beef573d41f3da4620801b8b7bc4eedc2191b82/docs/shield1_mechanism/REPORT.md)
+当时 NEXT：等待科研总控验收上述证据（v1.4已验收，见下一节）。 [固定提交报告](https://github.com/Liumengjian666/Map-Matching/blob/0beef573d41f3da4620801b8b7bc4eedc2191b82/docs/shield1_mechanism/REPORT.md)
+
+## 10. v1.4 验收与唯一 NEXT（2026-12-08）
+验收0beef573d41f3da4620801b8b7bc4eedc2191b82，接受A–D PASS及E BLOCKED原结论。作者BIEVR切向雅可比和地图引导采样在Shield1有明确里程计正控；9/10固定图同残差轴向曲率增加，中位倍率3.53，三插值参考帧MID-NDT轴向RMSE0.188m、NDT0.255m，但样本不足且MID-NDT局部求解中位24.67ms较全点13.77ms慢。高MID非方向性且并非全部稳定。M3自主权重/自然候选纠错仍未验证，不再开展M3-R3，不用候选误排作为M4前置硬门（M6另行处理）。冻结原版、消融及去程地图。GEODE同录包不共扫描仅开发协议，原点及共框条件保留；去程673配对拟合RMSE0.276m，近共线绕轴定姿弱。唯一多槽帧M2最弱轴偏离物理轴84.8°不能直接断言检测错误（实际最弱方向可能并非物理轴），M2保持诊断，禁止在线强制物理参考轴。ENWIDE同传感器正控仍BLOCKED，不阻塞此阶段。
+
+唯一NEXT：M4-R1-SHIELD1-FROZEN-MAP-CONTINUOUS-BASELINES（M4-R1第一子阶段；成熟算法复现/适配，不是自主联合NDT研发）。复用v1.1 M4文献矩阵，先学习作者BIEVR已复现残差、Magnusson多尺度NDT及现有MRNDT、VGICP官方CPU关键机制（若本轮资源不足记待执行，不强制全面复现）。2025多分辨率NDT全文仍需核实。首要问题：在同一冻结去程地图和合法共同初始状态下，成熟微小结构/地图引导采样和传统多尺度NDT能否改善真正的返程连续定位？使用已冻结2400积分帧及同源地图/源回波；无新增测试地图点、无全程里程计姿态作为在线种子。复用当前前缀因果初始化，统一转弯/返程开始状态（坐标、姿态、速度、bias、P、IMU时标）；各分支随后独立递推，原版完整作者后端冻结地图只作额外参考，不与共同UKF配准对照混同。预注册起止、参考覆盖和指标，先确认全返程60ms最近关联样本数/时间范围及共同配对（不挑精度帧、不放宽门槛），不外推末尾无参考。使用去程固定变换、禁止测试对齐；近共线下检验去程分段拟合/留出和轴向投影稳定性，主报条件轴向位置误差、参考相对位移与共同合法区间运动误差，绝对横向/姿态不能认证；0.276m建图共框误差及未校准物理杆臂限制写明。以相同真实输入及原生UKF比较A全点NDT，B冻结传统MRNDT（2→1m或已注册成熟设置），C等预算体素NDT，D作者MID选点NDT，E作者高度图完整切向HR，F同目标ID采样；先短窗同状态核查及预算，再最多6条全返程共同后端轨迹（可复用合法历史，若资源不足优先A/D/E/F），另列作者原版冻结图轨迹若已存在，不重复构图。各算法实际输出位姿进入共同UKF一次；不能只影子评分。M1、M3自主权重、M2动作、T10/T13/M5/M6全部关闭。不得对不同目标直接相加或声称独立信息。报告全段共同参考误差、轴向1/10m相对运动、覆盖/失锁、全输入点数、实际优化/选点/去畸变/地图查询/核心及端到端耗时P95、内存、原速ROS1回放。初步阶段目标：至少一个成熟适配相对A在合法共同参考覆盖下轴向RMSE或预注册相对运动误差降低≥20%，另一指标不显著恶化（预注册5%非劣），无新增严重失锁；点数与提速另报，若A已很准则允许仅证明正常非劣/轻量化而不宣称抗退化优势。至少报告IILABS正常回归可行性，不在本轮强制全数据集重跑；后续M4完整验收仍按v1.1及独立数据。若无有效共同参考或坐标/初值不合法则BLOCKED；若成熟适配无收益则FAIL并明确原因。禁止额外调参、新公式、自主联合优化及M5。交付文献源码映射、接口、共同状态/参考合同、连续轨迹/运行数据、ROS1及本文件更新后停止；待总控批准M4下一子阶段。此为阶段安排与预注册研发目标，非已有结果。
