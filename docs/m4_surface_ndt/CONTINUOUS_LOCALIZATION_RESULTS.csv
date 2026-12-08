@@ -1,0 +1,6 @@
+epoch,arm,status,outputs,common_pairs,conditional_axial_rmse_m,relative_10m_axial_rmse_m,severe_runs,conditional_position_rmse_m,conditional_position_max_m,detail
+M4-R1,A,FROZEN_MEASURED,2874,676,206.2002192,10.90518793,2,206.2304594,348.8919999,fixed-map causal clean start
+M4-R1,B,FROZEN_MEASURED,2874,676,191.893,9.857322491,2,191.8949855,306.0323717,fixed-map causal clean start
+M4-R1,F,FROZEN_MEASURED,2874,676,1.010454017,0.8272825605,1,5.740687692,79.80407352,main mature comparator
+M4-R2,G,BLOCKED_SHORT_WINDOW,,,,,,,,new early loss and noninferiority failed
+M4-R2,VGICP_CPU,BLOCKED_SHORT_WINDOW,,,,,,,,short-window alignment and tracking run only
