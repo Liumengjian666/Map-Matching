@@ -8,7 +8,15 @@ if [[ "${bag##*/}" == Shield_tunnel1_gamma.bag && -f "$root/run/shield1_cached.b
   bag="$root/run/shield1_cached.bag"
 fi
 out="$root/run/$mode"
+exec 9>"$root/run/$mode.lock"
+flock 9
+if [[ -s "$out/runtime.txt" ]] && grep -q 'Exit status: 0' "$out/runtime.txt"; then
+  exit 0
+fi
 mkdir "$out"
+if [[ "$mode" == D_timing && -d "$root/run/C" ]]; then
+  until grep -q 'Exit status: 0' "$root/run/C/runtime.txt" 2>/dev/null; do sleep 2; done
+fi
 source /opt/ros/noetic/setup.bash
 export ROS_MASTER_URI="http://127.0.0.1:$port"
 export LD_LIBRARY_PATH="$root/run/install/lib:/home/jian/m3_r2_ws/run/ceres_install/lib:${LD_LIBRARY_PATH:-}"
@@ -36,6 +44,6 @@ master=$!
 trap 'kill -INT "$master" 2>/dev/null || true' EXIT
 for _ in $(seq 1 40); do if rosparam list >/dev/null 2>&1; then break; fi; sleep .25; done
 rosparam list >/dev/null
-cores=4-11
+cores=${SHIELD_CORES:-4-11}
 [[ "$mode" == prefix || "$mode" == frozen_seed ]] && cores=0-3,12-15
 /usr/bin/time -v -o "$out/runtime.txt" taskset -c "$cores" "$root/run/build-ros/devel/lib/bievr_lio_ros/process_bag" --sensor_config_file "$out/sensor.yaml" --params_file "$out/params.yaml" --bag "$bag" >"$out/author.log" 2>&1

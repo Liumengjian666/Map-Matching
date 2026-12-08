@@ -13,3 +13,5 @@
 | BIEVR/src/bievr_map.cpp:151–234, 296–392 | 主平面、高度图重投影及加权平滑、有效像素、MID |
 
 本轮 `author_instrumentation.patch` 引入无切向项的零初始化、A/B/C 计数计时、去程捕获与冻结开关。 `split_bag.py` 物理分离去程录包。 `fixed_map.cpp` 从独立去程捕获重建作者高度图及 DIRECT7 目标点云，读取返程因果预测，运行 M2、同预算体素/MID 和作者原生局部优化器。 `analyze.py` 只运行离线评分。 [作者源码](https://github.com/ethz-asl/BIEVR-LIO/tree/ccb78282786c3e191e7bb8a8069f751b42ef759e)
+
+固定图诊断校验发现，旧 NDT-OMP 叶访问器按值返回逆协方差。初版在本地对返回临时量使用 Eigen 惰性表达，造成 M2 输出异常。改为立即存入 Eigen::Matrix3f 后，使用同一捕获、同一地图哈希、固定时刻和原阈值重跑一次固定诊断。初版输出留在本地 run/fixed_pre_covariance_fix，未用作结论。作者消融三轨迹不受该辅助工具问题影响。

@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy.spatial.transform import Rotation
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "m3_r2_reproduction_closure"))
 from evaluate_evo import evaluate
@@ -35,6 +36,17 @@ def associate(query, ref, max_gap=.06):
     return ref[idx,1:4], np.abs(ref[idx,0]-query)<=max_gap
 
 
+def bracketed_reference(query, ref):
+    right = np.searchsorted(ref[:, 0], query)
+    valid = (right > 0) & (right < len(ref))
+    right = np.clip(right, 1, len(ref) - 1)
+    left = right - 1
+    gap = ref[right, 0] - ref[left, 0]
+    valid &= (gap > 0) & (gap <= .40)
+    weight = ((query - ref[left, 0]) / gap)[:, None]
+    return (1. - weight) * ref[left, 1:4] + weight * ref[right, 1:4], valid
+
+
 def rmse(x):
     return float(np.sqrt(np.mean(np.asarray(x)**2)))
 
@@ -58,6 +70,8 @@ def odometry(args):
             receipt.append({"arm":mode,"status":"BLOCKED_MISSING_TRAJECTORY"})
             continue
         row=evaluate(path,args.ref,5427,"geode_native")
+        sensitivity={variant:evaluate(path,args.ref,5427,variant)["ate_se3_rmse_m"]
+          for variant in ("geode_toolkit_imu","geode_toolkit_lidar")}
         traj=np.loadtxt(path)
         r=np.array(row["alignment_rotation"])
         t=np.array(row["alignment_translation"])
@@ -75,6 +89,8 @@ def odometry(args):
             "axial_rmse_m":rmse(axis_e),
             "input_clouds":row["input_clouds"],"output_poses":row["output_poses"],
             "associated":row["associated"],"ate_se3_rmse_m":row["ate_se3_rmse_m"],
+            "ate_sensitivity_toolkit_imu_m":sensitivity["geode_toolkit_imu"],
+            "ate_sensitivity_toolkit_lidar_m":sensitivity["geode_toolkit_lidar"],
             "rpe_10m_nominal_rmse_percent":row["rpe_10m_nominal_rmse_percent"],
             "rpe_10m_chord_ratio_rmse_percent":row["rpe_10m_chord_ratio_rmse_percent"],
             "path_est_m_matched":row["path_est_m_matched"],"path_ref_m_matched":row["path_ref_m_matched"],
@@ -127,8 +143,21 @@ def frozen(args):
         df["error_m"]=np.where(valid,np.linalg.norm(errors,axis=1),np.nan)
         df["axial_error_m"]=np.where(valid,axial,np.nan)
         df["cross_axis_error_m"]=np.where(valid,np.linalg.norm(errors-axial[:,None]*axis,axis=1),np.nan)
+        interp, valid_interp=bracketed_reference(df.stamp_ns.to_numpy()*1e-9,ref)
+        err_interp=xyz-(interp-t)@r
+        ax_interp=err_interp@axis
+        df["reference_bracket_0_40s"]=valid_interp
+        df["interp_error_m"]=np.where(valid_interp,np.linalg.norm(err_interp,axis=1),np.nan)
+        df["interp_axial_error_m"]=np.where(valid_interp,ax_interp,np.nan)
+        df["interp_cross_axis_error_m"]=np.where(valid_interp,np.linalg.norm(err_interp-ax_interp[:,None]*axis,axis=1),np.nan)
         return df
     fixed=residual(pd.read_csv(raw/"fixed_raw.csv"))
+    seeds=fixed[fixed.arm=="SEED"].set_index("seconds")[["x","y","z"]]
+    seed_xyz=seeds.loc[fixed.seconds].to_numpy()
+    d=fixed[["x","y","z"]].to_numpy()-seed_xyz
+    du=d@axis
+    fixed["axial_update_from_seed_m"]=du
+    fixed["cross_axis_update_from_seed_m"]=np.linalg.norm(d-du[:,None]*axis,axis=1)
     fixed.to_csv(out/"FIXED_MAP_REGISTRATION_RESULTS.csv",index=False,float_format="%.9g")
     candidates=residual(pd.read_csv(raw/"scores_raw.csv"))
     candidates["rank"]=candidates.groupby(["seconds","arm"]).score.rank(ascending=False,method="min").astype(int)
@@ -137,6 +166,10 @@ def frozen(args):
         lambda x: candidates.loc[x.idxmin(),"slot"] if x.notna().any() else -1)
     capped=groups.error_m.transform("min")
     candidates["covered_0_25m_proxy"]=np.where(capped.notna(),capped<=.25,np.nan)
+    candidates["interp_closest_slot_proxy"]=groups.interp_error_m.transform(
+        lambda x: candidates.loc[x.idxmin(),"slot"] if x.notna().any() else -1)
+    interp_capped=groups.interp_error_m.transform("min")
+    candidates["interp_covered_0_25m_proxy"]=np.where(interp_capped.notna(),interp_capped<=.25,np.nan)
     candidates["score_gap_to_winner"]=groups.score.transform("max")-candidates.score
     candidates.to_csv(out/"MULTI_CANDIDATE_RESULTS.csv",index=False,float_format="%.9g")
     rep=pd.read_csv(raw/"repeatability_raw.csv")
@@ -150,17 +183,54 @@ def frozen(args):
     points=pd.read_csv(raw/"structure_points.csv")
     info=pd.read_csv(raw/"information_raw.csv")
     info.to_csv(out/"LOCAL_INFORMATION_AND_AXIAL.csv",index=False,float_format="%.9g")
+    coverage=[]
+    schur=[]
+    for sec, rows in fixed.groupby("seconds"):
+        seed=rows[rows.arm=="SEED"].iloc[0]
+        t_seed=seed[["x","y","z"]].to_numpy(dtype=float)
+        R_seed=Rotation.from_quat(seed[["qx","qy","qz","qw"]].to_numpy(dtype=float)).as_matrix()
+        distance=np.linalg.norm(mapping[:,1:4]-t_seed,axis=1)
+        idx=int(np.argmin(distance))
+        R_map=Rotation.from_quat(mapping[idx,4:8]).as_matrix()
+        coverage.append({"seconds":sec,"nearest_outbound_m":distance[idx],
+            "heading_dot":float(R_map[:,0]@R_seed[:,0]),"common_points":int(seed.legal),
+            "preprocessed_points":int(seed.input),"common_fraction":seed.legal/seed.input})
+        a=R_seed.T@axis
+        for model, block in info[info.seconds==sec].groupby("model"):
+            H=block.sort_values(["row","col"]).value.to_numpy().reshape(6,6)
+            condition=H[3:,3:]-H[3:,:3]@np.linalg.pinv(H[:3,:3])@H[:3,3:]
+            schur.append({"seconds":sec,"model":model,"conditioned_axial":float(a@condition@a)})
+    pd.DataFrame(coverage).to_csv(out/"FROZEN_COVERAGE_RESULTS.csv",index=False,float_format="%.9g")
+    pd.DataFrame(schur).to_csv(out/"AXIAL_SCHUR_RESULTS.csv",index=False,float_format="%.9g")
+    info_summary=[]
+    for sec, group in points.groupby("seconds"):
+        mid=group.mid.to_numpy()
+        high=group[mid>=np.quantile(mid,.75)]
+        tangential=(group.full_axial-group.plain_axial).abs()
+        hi_tangent=(high.full_axial-high.plain_axial).abs()
+        info_summary.append({"seconds":sec,"common_points":len(group),
+            "high_mid_points":len(high),"all_axial_tangent_abs_median":tangential.median(),
+            "high_mid_axial_tangent_abs_median":hi_tangent.median(),
+            "high_mid_axial_tangent_abs_p10":hi_tangent.quantile(.1),
+            "mid_vs_axial_tangent_spearman":group.mid.rank().corr(tangential.rank())})
+    pd.DataFrame(info_summary).to_csv(out/"MID_DIRECTIONAL_DIAGNOSTIC.csv",index=False,float_format="%.9g")
     fig,ax=plt.subplots(2,2,figsize=(12,8),layout="constrained")
     anchor=points[points.seconds==375]
     p=anchor[["x","y","z"]].to_numpy()
     if len(p):
-        along=(p-p.mean(axis=0))@axis
-        inclination=p[:,2]-p[:,2].mean()
+        center=seeds.loc[375].to_numpy()
+        local=p-center
+        along=local@axis
+        keep=(along>=-16)&(along<=3)&(np.abs(local[:,2])<4)
+        anchor=anchor.loc[keep]
+        along=along[keep]
+        inclination=local[keep,2]
         for axes,value,name in ((ax[0,0],anchor.height*1000,"Height image (mm)"),
                                  (ax[0,1],np.hypot(anchor.grad_x,anchor.grad_y),"Gradient norm (m/m)"),
                                  (ax[1,0],1000*anchor.height_r,"Height residual (mm)"),
                                  (ax[1,1],abs(anchor.full_axial)-abs(anchor.plain_axial),"Change in axial Jacobian magnitude")):
-            data=axes.scatter(along,inclination,s=3,c=value,cmap="coolwarm")
+            q=np.quantile(np.asarray(value),[.02,.98])
+            data=axes.scatter(along,inclination,s=3,c=value,cmap="coolwarm",vmin=q[0],vmax=q[1])
             fig.colorbar(data,ax=axes)
             axes.set(title=name,xlabel="Along tunnel (m)",ylabel="Height relative to scan mean (m)")
     fig.savefig(out/"FROZEN_HEIGHT_GRADIENTS.png",dpi=145)

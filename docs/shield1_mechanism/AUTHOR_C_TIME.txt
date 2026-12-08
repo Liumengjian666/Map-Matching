@@ -1,0 +1,23 @@
+	Command being timed: "taskset -c 4-11 /home/jian/shield1_mechanism_ws/run/build-ros/devel/lib/bievr_lio_ros/process_bag --sensor_config_file /home/jian/shield1_mechanism_ws/run/C/sensor.yaml --params_file /home/jian/shield1_mechanism_ws/run/C/params.yaml --bag /media/jian/HIKVISION/dataset_archive_2026-12-02/geode/Shield_tunnel1_gamma/Shield_tunnel1_gamma.bag"
+	User time (seconds): 739.68
+	System time (seconds): 23.36
+	Percent of CPU this job got: 166%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:39.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 270052
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 79
+	Minor (reclaiming a frame) page faults: 81344
+	Voluntary context switches: 265535
+	Involuntary context switches: 856887
+	Swaps: 0
+	File system inputs: 6480
+	File system outputs: 2240
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

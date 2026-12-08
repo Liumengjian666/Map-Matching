@@ -1,0 +1,58 @@
+{
+  "task": "M3-R2-SHIELD1-MECHANISM-AND-FROZEN-MAP-QUALIFICATION",
+  "author_sha": "ccb78282786c3e191e7bb8a8069f751b42ef759e",
+  "experiment_parent": "683e1733f8fd7bad09ee608dbace9d15ddc26ce2",
+  "governing_plan_sha": "056ab39122c9c0676ff0451eb52c7d3d1d95e1f7",
+  "gates": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "BLOCKED"
+  },
+  "reference_protocol": "GEODE_AUTHOR_SHIELD_NATIVE_SE3_NO_SCALE",
+  "author_new_full_tracks": 3,
+  "author_ate_rmse_m": {
+    "A": 55715.3929,
+    "B": 38061.541,
+    "C": 0.324823374,
+    "D": 0.295944674
+  },
+  "author_RPE_10m_nominal_percent": {
+    "A": 50702.318,
+    "B": 55676.2693,
+    "C": 2.20556768,
+    "D": 2.25286302
+  },
+  "author_associated_rows": 1391,
+  "author_reference_tail_uncovered_s": 21.9994819,
+  "author_ID_vs_HR_outbound": {
+    "frames": 2400,
+    "mean_points_reduction_fraction": 0.6314254482655924,
+    "mean_registration_time_reduction_fraction": 0.5880590015619943,
+    "mean_core_time_reduction_fraction": 0.3530711243365907
+  },
+  "map": {
+    "frames": 2400,
+    "returns": 56862207,
+    "ndt_target_points": 601555,
+    "bievr_voxels": 48277,
+    "observed_voxels_exported": 42778,
+    "identical_prefix_bytes": true,
+    "test_updates": 0,
+    "independent_recording": false
+  },
+  "fixed_map": {
+    "tested": 10,
+    "strict_position_pairs": 1,
+    "interpolated_sensitivity_pairs": 3,
+    "distinct_multi_slot_frames": 1,
+    "independently_labelled_multi_slot_frames": 0,
+    "confirmed_real_candidate_corrections": null,
+    "same_residual_axial_curvature_increases": 9,
+    "same_residual_axial_comparisons": 10
+  },
+  "enwide_same_sensor_positive_control": "BLOCKED",
+  "formal_UKF_modified": false,
+  "M4_started": false
+}

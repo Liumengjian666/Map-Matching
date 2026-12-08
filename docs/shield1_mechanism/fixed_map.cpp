@@ -5,6 +5,7 @@
 #include <limits>
 #include <map>
 #include <set>
+#include <unordered_set>
 #include <stdexcept>
 #include <tuple>
 
@@ -96,7 +97,7 @@ class Direct7 : public pclomp::NormalDistributionsTransform<pcl::PointXYZ,pcl::P
       double point_reward=0;
       for (const auto* leaf:neighbors) {
         const Eigen::Vector3f e=(moved[i].getVector3fMap().cast<double>()-leaf->getMean()).cast<float>();
-        const auto M=leaf->getInverseCov().cast<float>();
+        const Eigen::Matrix3f M=leaf->getInverseCov().cast<float>();
         const float b=gauss_d2_;
         const float x=std::exp(-.5f*b*e.dot(M*e));
         if (!(b*x>=0 && b*x<=1)) continue;
@@ -282,7 +283,7 @@ int main(int argc,char** argv) {
   std::map<Key,VoxelMean> cells;
   Frame f;
   size_t frames=0,returns=0;
-  std::set<size_t> touched;
+  std::unordered_set<size_t> touched;
   uint64_t last=0;
   Eigen::Vector3d first_position;
   while (next(mapping,f)) {
@@ -295,6 +296,7 @@ int main(int argc,char** argv) {
     map.integratePoints(world,&f.ranges);
     for (size_t i=0;i<world.size();++i) {
       const Eigen::Vector3d p=world[i];
+      touched.insert(map.hashIndex(p));
       auto& stat=cells[cell(p,.15)];
       stat.sum+=p;
       ++stat.count;
@@ -316,14 +318,14 @@ int main(int argc,char** argv) {
     }
     if (!cloud_file) throw std::runtime_error("Cannot export NDT target");
   }
-  for (const auto& p:*target)
-    touched.insert(map.hashIndex(p.getVector3fMap().cast<double>()));
   std::ofstream map_dump(output+"/prior_bievr_observed.bin",std::ios::binary);
   auto write=[&](const auto* ptr,size_t n) {
     map_dump.write(reinterpret_cast<const char*>(ptr),sizeof(*ptr)*n);
   };
   size_t dumped=0;
-  for (size_t key:touched) {
+  std::vector<size_t> ordered_keys(touched.begin(),touched.end());
+  std::sort(ordered_keys.begin(),ordered_keys.end());
+  for (size_t key:ordered_keys) {
     const auto* voxel=map.getVoxel(key);
     if (!voxel) continue;
     ++dumped;
@@ -356,7 +358,7 @@ int main(int argc,char** argv) {
   result<<std::setprecision(17)<<"seconds,stamp_ns,arm,input,legal,selected,setup_ms,solve_ms,x,y,z,qx,qy,qz,qw,converged\n";
   scores<<std::setprecision(17)<<"seconds,stamp_ns,slot,arm,support,score,x,y,z,qx,qy,qz,qw\n";
   structures<<"seconds,id,x,y,z,mid,height,grad_x,grad_y,plane_r,height_r,plain_axial,full_axial\n";
-  matrices<<"seconds,m2_state,m2_dim,m2_reliability,common,axis_x,axis_y,axis_z,axial_plane,axial_height_normal_only,axial_height_full,m2_axis_x,m2_axis_y,m2_axis_z,m2_axis_angle_deg,model,row,col,value\n";
+  matrices<<"seconds,m2_state,m2_dim,m2_reliability,m2_hits,m2_effective_fraction,m2_spectrum_min,m2_spectrum_max,common,axis_x,axis_y,axis_z,axial_plane,axial_height_normal_only,axial_height_full,m2_axis_x,m2_axis_y,m2_axis_z,m2_axis_angle_deg,model,row,col,value\n";
   size_t slot=0;
   while (slot<sample_seconds.size() && next(testing,f)) {
     if (!f.stage) continue;
@@ -370,7 +372,8 @@ int main(int argc,char** argv) {
     bievr::sampleInformed(map,f.pose,high,coarse,fine,.1,300);
     const auto mid=fine+coarse;
     const auto cloud=asCloud(high);
-    const auto eig=m2::evaluate(ndt.info(*cloud,f.pose.matrix().cast<float>()));
+    const auto moments=ndt.info(*cloud,f.pose.matrix().cast<float>());
+    const auto eig=m2::evaluate(moments);
     const auto hypotheses=candidates(f,eig);
     const auto common=selectCommon(map,high,hypotheses);
     if (common.empty()) continue;
@@ -382,7 +385,8 @@ int main(int argc,char** argv) {
     for (auto model:{0,1})
       for (int r=0;r<6;++r) for (int c=0;c<6;++c)
         matrices << sec << ',' << m2::name(eig.state) << ',' << eig.translation.dim << ','
-                 << eig.translation.reliability << ',' << common.size() << ',' << physical.x() << ','
+                 << eig.translation.reliability << ',' << moments.hits << ',' << moments.fraction() << ','
+                 << eig.translation.values[0] << ',' << eig.translation.values[2] << ',' << common.size() << ',' << physical.x() << ','
                  << physical.y() << ',' << physical.z() << ',' << sums.normal_axis << ','
                  << sums.both_axis << ',' << sums.full_axis << ','
                  << weak.x() << ',' << weak.y() << ',' << weak.z() << ',' << angle << ',' << model << ',' << r << ',' << c

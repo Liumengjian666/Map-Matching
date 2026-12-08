@@ -1,0 +1,28 @@
+map:
+  pixel_size_m: 0.05
+  voxel_size_m: 0.5
+  normal_tolerance_deg: 3
+  smooth: true
+  weighted: true
+  max_size: 1500000
+  frame: odom
+preprocess:
+  downsample_resolution_m: 0.1
+  informed_sampling: false
+  point_filter_num: 1
+optimization:
+  huber_delta: 0.1
+  img_residual: true
+  img_jacobian: false
+imu:
+  window_s: 10
+  t_init: 0.2
+  frame: imu
+debug:
+  publish_all_clouds: true
+  timing: false
+  log: false
+  dashboard: false
+  dashboard_ascii_path: ''
+  trajectory_path: /home/jian/shield1_mechanism_ws/run/B/trajectory.tum
+max_num_threads: 0
