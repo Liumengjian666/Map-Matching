@@ -1,5 +1,5 @@
 # 本次创新科研规划（唯一有效总控文件）
-版本：v1.2｜2026-12-08｜科研总控：ChatGPT；执行：Codex；最终研究与投稿批准：用户/导师
+版本：v1.3｜2026-12-08｜科研总控：ChatGPT；执行：Codex；最终研究与投稿批准：用户/导师
 基于 M3-R1 冻结提交 c80b1cbe69ae03f9ca75b639713b1b8ca09830ad；本次验收 M3-R2 0cc6f79640aff1f2963b2035727183550815fb46。
 本文件专用于当前 M0–M8 创新路线，取代旧 P62/P63 C+G、P64-Q4 事件恢复优先规划的指导地位；旧文件及实验仅供历史证据，不再作为现行任务指令。禁止删除唯一原始数据或负结果。
 
@@ -39,7 +39,7 @@
 - Gelfand Geometrically Stable Sampling for ICP, DOI 10.1109/IM.2003.1240258；Jiao Greedy-Based Feature Selection https://arxiv.org/abs/2103.13090 ；EAMC Error Analysis-Based Map Compression DOI 10.1109/TIE.2022.3219077。
 - RMS Redundancy-Minimizing Point Cloud Sampling https://arxiv.org/abs/2312.07337 ，https://github.com/ctu-mrs/RMS ；Koide Exact Point Cloud Downsampling https://arxiv.org/abs/2307.02948 ，2025 扩展 https://arxiv.org/abs/2505.01017 。
 - X-ICP https://arxiv.org/abs/2211.16335 ；DCReg https://arxiv.org/abs/2509.06285 ，https://github.com/JokerJohn/DCReg ；SuperLoc https://arxiv.org/abs/2412.02901 ；Informed, Constrained, Aligned https://arxiv.org/abs/2408.11809 。
-- **BIEVR-LIO RSS 2026** https://arxiv.org/abs/2604.14421 ，https://roboticsproceedings.org/rss22/p049.html ，https://github.com/ethz-asl/BIEVR-LIO ：体素局部高度图、MID 及地图引导采样、细节残差。最优先；M3-R2 已运行作者 ccb78282786c3e191e7bb8a8069f751b42ef759e（ENWIDE 1186 位姿），TunnelD无论文同序列数值（原误引RunwayD）；固定图高度图/MID 只读适配通过；GEODE正控BLOCKED。
+- **BIEVR-LIO RSS 2026** https://arxiv.org/abs/2604.14421 ，https://roboticsproceedings.org/rss22/p049.html ，https://github.com/ethz-asl/BIEVR-LIO ：体素局部高度图、MID 及地图引导采样、细节残差。最优先；M3-R2 已运行作者 ccb78282786c3e191e7bb8a8069f751b42ef759e（ENWIDE 1186 位姿），TunnelD无论文同序列数值（原误引RunwayD）；固定图高度图/MID 只读适配通过；GEODE Shield1已恢复，作者原版工程正控条件通过（0.296–0.418m）；ENWIDE同传感器正控仍BLOCKED。
 - **DR-ICP** Journal of Field Robotics 2026 DOI 10.1002/rob.70362：多尺度曲率与法向分析；完整方法/源码尚未核实，取得全文后才复现。
 - **DeCOD** https://arxiv.org/abs/2609.36753 （2026预印本）：横截面结构地标及偏移描述子；原版未复现，源码待核。
 - FE-LOAM DOI 10.3390/rs17152656 ：时空稳定特征；扫描线假设需评估 Mid-360；原版未复现。
@@ -65,7 +65,8 @@
 |M2-R1|TunnelD可信单轴957/1069（89.52%），可信轴均≤20°；IILABS代理47/603提示退化、52不确定；复用开销中位≤1.68ms；1890帧逐帧一致；Gate G FAIL|只读诊断可用；不直接控制M1预算或M4；baae76d667765d2e9c24bf0184cacb32b714d2a2|
 |M3-R1|21029重复表面、0认证微结构；ENWIDE覆盖4/6，误排纠正0/3；细层排序有益有害；51.03ms；Gate E/F FAIL；329帧只读一致|冻结负面算法，复用资产；c80b1cbe69ae03f9ca75b639713b1b8ca09830ad|
 |M3-R2|作者原版 ENWIDE 1186位姿，20–33s净位移23.902/25.112m，全程刚体对齐位置RMSE55.41m（Table III的4.35m实际为RunwayD；TunnelD未报告，原复现差距判定撤销）；固定图MID及共同支撑高度图纠错0/3；244帧跨组预测差中位44.6mm，MID与弱向变化Spearman 0.094；诊断5.53ms，329帧只读一致，ROS3.47Hz|工程适配PASS；历史B FAIL的论文数值依据撤销，同序列正控未闭合；D/F FAIL，E BLOCKED；GEODE配额、DR-ICP全文、共框和分站限制保留；冻结M3-R1/R2为诊断，不启用权重；0cc6f79640aff1f2963b2035727183550815fb46|
-|M4|尚未收到实施报告|原v1.1已批准任务暂缓启动，先完成M3-R2有限复现核对；不改变后续M4研究范围|
+|M3-R2复现闭环|Shield1 5424/5427位姿，三原点ATE 0.296–0.418m，1391配对、尾约22s无参考；TunnelD evo 55.405m；A–C PASS，D/E BLOCKED|Shield1条件性工程正控通过，GEODE作者issue16推荐Shield直接评价（0.296m为优先口径，物理原点仍有限制）；同传感器正控未闭合；683e1733f8fd7bad09ee608dbace9d15ddc26ce2|
+|M4|尚未收到实施报告|仍暂缓，先完成已恢复Shield1上的成熟机制消融和固定地图资格；不改变后续M4研究范围|
 |M5–M8|未启动|待总控逐项批准|
 
 ## 6. 暂缓的下一阶段（v1.1批准，v1.2暂缓；以下为原M4任务留档）
@@ -79,7 +80,14 @@ M4先回答匹配模型与尺度是否真实影响退化下的运动估计，不
 
 本次规划变更仅将M4的前置条件从未通过的M3权重改为独立成熟匹配机制资格，原始创新主线不变。M3-R2报告：docs/m3_r2_literature_driven/REPORT.md（固定提交0cc6f79640aff1f2963b2035727183550815fb46）。总控回读九份核心文件，未独立复跑。后续每轮先读本文件最新远端版本，再更新本文件；不得另建冲突总控。
 
-## 7. v1.2 文献纠错与唯一 NEXT（2026-12-08）
+## 7. v1.2 文献纠错及已执行补验（2026-12-08，历史任务）
 总控独立核对 BIEVR-LIO arXiv v2 Table III: https://arxiv.org/html/2604.14421v2 。4.35 m/10.8%是 RunwayD，不是 TunnelD；表III没有 TunnelS/D。§V明确承认ENWIDE Tunnel几何不足时纯几何方法受限。原M3-R2报告与v1.1中“55.41 vs 4.35未复现论文”的结论属于错误序列比较，撤销此比较，不改动实测55.4056m和原报告历史。第三方工程记录 https://rsasaki0109.github.io/lidar_slam/research/enwide-photometric-registration-2026-10.html 报告作者代码2306022、ROS2、enwide配置下TunnelD 58.30m，KatzenseeD约0.24m、FieldS约0.16m；非同行评审、不同版本及评价细节，作交叉线索而非同协议证明。
 
-唯一NEXT：M3-R2-REPRODUCTION-CLOSURE（有限补验，不是M3-R3算法研发）。暂缓M4启动。先纠正论文数据映射，核对原作者轨迹坐标/IMU到棱镜杆臂、时标及点时间、作者原始配置/版本，使用evo按位置参考做SE3无尺度对齐及论文10m相对误差，保留未对齐及覆盖率。用一条已报告的同传感器正控（KatzenseeD优先，若现有/官方可得FieldS则可替代）以未修改作者核心代码运行完整序列；预注册误差容差，不追求小数点复刻。GEODE Shield1优先仅检查已有外置盘与官方合法下载资产，配额仍阻塞则不强行下载；若取得可在作者配置下完成一次正控。总新正式轨迹原则上最多3条（一个ENWIDE正控、一个可得GEODE正控、仅明确工程根因修复或版本差异时TunnelD一次复跑），禁止调参匹配GT，不重建固定图、不改M3、不启动M4。正控通过且TunnelD仍差，则将其归为有交叉证据的场景局限而非论文数值复现失败；正控失败则明确工程或版本阻塞；正控不可得则BLOCKED。真实微结构正控仍未闭合，不将原版里程计成功等同固定图判别有效。更新文献映射和验收状态、Git提交/回读后停止，待总控批准恢复M4。保留原v1.1 M4研究范围及全部历史数据。
+当时NEXT：M3-R2-REPRODUCTION-CLOSURE（有限补验，不是M3-R3算法研发）。暂缓M4启动。先纠正论文数据映射，核对原作者轨迹坐标/IMU到棱镜杆臂、时标及点时间、作者原始配置/版本，使用evo按位置参考做SE3无尺度对齐及论文10m相对误差，保留未对齐及覆盖率。用一条已报告的同传感器正控（KatzenseeD优先，若现有/官方可得FieldS则可替代）以未修改作者核心代码运行完整序列；预注册误差容差，不追求小数点复刻。GEODE Shield1优先仅检查已有外置盘与官方合法下载资产，配额仍阻塞则不强行下载；若取得可在作者配置下完成一次正控。总新正式轨迹原则上最多3条（一个ENWIDE正控、一个可得GEODE正控、仅明确工程根因修复或版本差异时TunnelD一次复跑），禁止调参匹配GT，不重建固定图、不改M3、不启动M4。正控通过且TunnelD仍差，则将其归为有交叉证据的场景局限而非论文数值复现失败；正控失败则明确工程或版本阻塞；正控不可得则BLOCKED。真实微结构正控仍未闭合，不将原版里程计成功等同固定图判别有效。更新文献映射和验收状态、Git提交/回读后停止，待总控批准恢复M4。保留原v1.1 M4研究范围及全部历史数据。
+
+## 8. v1.3 阶段验收与唯一 NEXT（2026-12-08）
+M3-R2复现补验接受为条件性通过的Shield1工程正控，保留Gate D/E BLOCKED和M3固定图性能FAIL。证据固定提交683e1733f8fd7bad09ee608dbace9d15ddc26ce2，docs/m3_r2_reproduction_closure/。总控回读报告、正控CSV、评价协议、资产、归因、时序、源码及results共8文件；另读取完整作者轨迹。GEODE作者与BIEVR作者在 https://github.com/PengYu-Team/GEODE_dataset/issues/16#issuecomment-3734579578 明确Shield单设备可直接对GT评价；因此native 0.295945m作为推荐协议主值、其他两种原点保留敏感性，不认定物理杆臂完全标定。参考配对1391/5424（采样覆盖约25.65%，不是仅25.65%时长），末尾22s无参考。作者估计轨迹542.3002s、累计698.091m、最远345.066m在247.500s、末端距起点0.049m，显示往返可能性，尚未认证独立地图覆盖。录包路径/home/jian/geode/Shield_tunnel1_gamma/Shield_tunnel1_gamma.bag。KatzenseeD未完整、FieldS未取得；不将Ouster归因完全闭合。执行方提交更新的是旧docs/paper_research_control/下文件而非现行唯一规划；以后必须以research/current-innovation-plan分支本文件为准，实验分支可引用该SHA，不再平行更新旧台账。
+
+唯一NEXT：M3-R2-SHIELD1-MECHANISM-AND-FROZEN-MAP-QUALIFICATION（已有成熟方法的有限正控验证，非M3-R3自主算法）。M4暂缓。优先核对BIEVR原文Table VII，复用已运行的ID完整轨迹；按作者源码原始消融语义最多新增3条作者里程计轨迹：Plane/无图像切向Jacobian/HR，BIEVR/无图像切向Jacobian/HR，BIEVR/有切向Jacobian/HR；核查配置/源码是否提供开关，否则最小显式消融且保存diff，不冒称未改作者代码。与ID比较，控制同样的后端/初始化/线程/输入、图更新、评价，分别检验细节表示、切向导数、地图引导采样的贡献；不调参拟合GT。记录ATE、10m相对运动、轴向误差、输出覆盖、计算和实际点数。若资源不足先两条BIEVR HR消融，Plane单列NOT_RUN；RD暂不强制。以真实作者已有正控而非ENWIDE继续耗时；KatzenseeD仅已有完整资产时按v1.2预注册补跑，不强行下载。
+
+固定图资格：使用Shield1去程独立截断运行并冻结地图和建图姿态，不能使用完整往返里程计姿态或后续滑窗回溯跨边界；从原始回波/原始逐点测距生成粗NDT和作者高度图，不使用测试回波或GT构图。依据估计轨迹、时序和固定地图重叠核实去返程，冻结分割并排除转弯边界和共用扫描，首帧初始化统一且因果，不能从全程BIEVR结果提供测试初值。mapping-only参考只用于离线共框认证（不进入在线地图或匹配），评价返程用同一冻结变换、不得后验逐算法对齐或选原点；不能认证则条件/机制诊断，非独立固定图ATE。同一录包去/返属于非共扫描开发验证，不宣称独立测次。预注册8–12代表帧/候选由因果预测与M2生成，GT仅事后标签；复用M3-R2作者MID及高度图，按同预算对照原生NDT全点、体素、MID NDT、作者平面与高度图同支撑残差，必要时实际作者局部优化验证而不改正式UKF。记录覆盖、候选排序、弱向实际终值、强向约束、两组真实回波稳定性、细节残差、运行成本。存在真实弱向/判别正效益才批准后续M4利用；若无自然误排不宣称纠错，若覆盖/参考不足明确BLOCKED，若无收益则保留边界并停止。禁止新增经验权重、重做ENWIDE全段、正式联合优化、M5/M6。最多一个固定图构建和一次有界机制实验。报告、原版消融、分割/冻结证据、候选结果、实际结构图、运行成本、ROS1适配状态和本文件更新后停止。全部科研目标及M3失败事实保留。
