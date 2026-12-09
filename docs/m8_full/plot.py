@@ -73,8 +73,10 @@ if table.exists():
     for row in rows:
         x,y=float(row['core_median_ms']),float(row['ATE_RMSE_m'])
         ax.scatter(x,y,s=65)
-        ax.annotate(row['method'],(x,y),xytext=(5,3),textcoords='offset points')
+        offset=(-36,5) if row['method']=='GICP' else (5,5)
+        ax.annotate(row['method'],(x,y),xytext=offset,textcoords='offset points')
     ax.set_yscale('log')
+    ax.margins(x=.12,y=.2)
     ax.set(xlabel='Core latency median (ms)',ylabel='ATE RMSE (m, log scale)',title=f'{a.dataset} • full-run accuracy and computation')
     ax.grid(alpha=.22)
     fig.savefig(a.output/(a.dataset+'_ACCURACY_RUNTIME.png'),dpi=170)
