@@ -1,0 +1,80 @@
+{
+  "archive_parts": {
+    "ouster_scan-001.zip": {
+      "status": "official_HTTP_206_central_directory",
+      "bytes": 2146451157,
+      "entries": 1734,
+      "first": 1583836591582553088,
+      "last": 1583838120756284416
+    },
+    "ouster_scan-002.zip": {
+      "status": "official_HTTP_206_central_directory",
+      "bytes": 2146778834,
+      "entries": 1738,
+      "first": 1583836591982548736,
+      "last": 1583838119856420608
+    },
+    "ouster_scan-003.zip": {
+      "status": "official_HTTP_206_central_directory",
+      "bytes": 2146668735,
+      "entries": 1738,
+      "first": 1583836591382579456,
+      "last": 1583838120556443648
+    },
+    "ouster_scan-004.zip": {
+      "status": "official_HTTP_206_central_directory",
+      "bytes": 2145997721,
+      "entries": 1733,
+      "first": 1583836592482761216,
+      "last": 1583838120456461824
+    },
+    "ouster_scan-005.zip": {
+      "status": "official_HTTP_206_central_directory",
+      "bytes": 2146104083,
+      "entries": 1734,
+      "first": 1583836591282592512,
+      "last": 1583838120856252160
+    },
+    "ouster_scan-006.zip": {
+      "status": "local_central_directory",
+      "bytes": 2146413576,
+      "entries": 1738,
+      "first": 1583836591782496512,
+      "last": 1583838120656347648
+    },
+    "ouster_scan-007.zip": {
+      "status": "local_central_directory",
+      "bytes": 2028743003,
+      "entries": 1642,
+      "first": 1583836591482568704,
+      "last": 1583838121156355584
+    },
+    "ouster_scan-008.zip": {
+      "status": "local_central_directory",
+      "bytes": 1778139507,
+      "entries": 1441,
+      "first": 1583836592382729728,
+      "last": 1583838121056272640
+    },
+    "ouster_scan-009.zip": {
+      "status": "local_central_directory",
+      "bytes": 1608024800,
+      "entries": 1299,
+      "first": 1583836592082589184,
+      "last": 1583838120356477184
+    },
+    "ouster_scan-010.zip": {
+      "status": "local_central_directory",
+      "bytes": 621605476,
+      "entries": 504,
+      "first": 1583836591182590976,
+      "last": 1583838119956440320
+    }
+  },
+  "local_unique": 8001,
+  "local_gaps_gt_200ms": 2850,
+  "local_largest_gap_s": 1.20024704,
+  "recoverable_missing": 7300,
+  "known_archive_scan_times": 15301,
+  "absent_part_bytes": 10732000530
+}

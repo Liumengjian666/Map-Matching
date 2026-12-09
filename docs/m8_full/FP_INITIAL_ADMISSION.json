@@ -1,0 +1,23 @@
+{
+  "probe": true,
+  "scans": 10,
+  "source_imu_samples": 133,
+  "first_scan_ns": 1645005900404786081,
+  "last_scan_ns": 1645005901307589776,
+  "seed_reference_ns": 1645005900402228355,
+  "scan_frame": "os_sensor",
+  "imu_frame": "os_imu",
+  "seed_imu_lag_ms": 10.595612,
+  "force_in_map_mps2": [
+    0.29666854312790525,
+    -0.18566133339343405,
+    9.8003510989556
+  ],
+  "initial_point_span_raw_ns": [
+    0,
+    1999899320
+  ],
+  "initial_point_support_1m": 0.9924455085865258,
+  "initial_point_nn_p95_m": 0.21478677458673098,
+  "map_sha256": "11bf09c94d71c10f123f7229c0291229da958ef72718464e981591b3df6ebdbb"
+}

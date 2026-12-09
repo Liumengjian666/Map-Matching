@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export root=$PWD
+export m8_frozen=/home/jian/m1_r1_ws/run/m1-build
+export authors=/home/jian/m8_rms_upstream
+historical=/home/jian/m8_final_ws/run
+mkdir -p run/build
+if [[ ! -e run/rms ]]; then ln -s "$historical/rms" run/rms; fi
+python3 docs/m8_full/overlay.py "$historical/causal.cpp" run/build/causal.cpp
+sha256sum "$historical/causal.cpp" "$historical/compile.sh" run/build/causal.cpp > run/build/source.sha256
+bash "$historical/compile.sh" "$PWD/run/build"
