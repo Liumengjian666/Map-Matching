@@ -51,10 +51,10 @@
     },
     "boreas-2021-04-08-12-44": {
       "required": 8866,
-      "sizes_verified": 5536,
+      "sizes_verified": 5809,
       "expected_bytes": 44780893392,
-      "cached_verified_bytes": 28146870096,
-      "last_checkpoint_utc": "2026-12-09T12:51:50+00:00"
+      "cached_verified_bytes": 29549366856,
+      "last_checkpoint_utc": "2026-12-09T13:22:05+00:00"
     }
   },
   "Boreas_manifest_sha256": "d6504bef02e513b9ec11e3c0c7ebdc5da0067fa4ffc5dfbbeabac327a69c57ac",
@@ -141,5 +141,19 @@
       "rpe1_ax_rmse_m": null,
       "rpe10_ax_rmse_m": 0.9570164778
     }
+  },
+  "Boreas_acquisition_repair": {
+    "failure": "full-object GET responses intermittently ended with IncompleteRead near 1.2 MB; 54 errors were logged before stopping the full-object downloader",
+    "range_probe": "HTTP 206 returned exact 1,000,000 B and expected Content-Range/ETag",
+    "single_object_recovery": {
+      "stamp": "1617900867178101",
+      "bytes": 5167848,
+      "md5_verified": true
+    },
+    "method": "resumable 1,000,000 B HTTP Range chunks with Content-Range, ETag, byte-length and final MD5 validation where ETag is a single-part MD5",
+    "status": "IN_PROGRESS",
+    "pending_at_checkpoint": 3057,
+    "ordered_replay_frames_at_checkpoint": 5706,
+    "checkpoint_utc": "2026-12-09T13:22:05+00:00"
   }
 }
