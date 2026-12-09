@@ -1,38 +1,74 @@
-# M8-R2 全程基线与数据闭环
+# M8-R2：多数据集完整基线与数据闭环
 
-本轮按 V2.4 优先运行完整测次。冻结定位器和采样方法，修改限于离线运行器的帧数保护、资产流水线与评价接口。Boreas 沿用冬图春测。FusionPortable 使用已有 Corridor。Newer College 维持官方 Short。IILABS 是历史完整条件性对照。
+本报告完成 Boreas 全段定位，并汇总已完成的 FusionPortable Corridor 与历史 IILABS Slippage 结果。算法与参数均冻结；本轮没有开发 M9，也没有修改 M0–M7。
 
-## 实验状态
+## 结论
 
-Boreas 官方对象清单包含961个冬季建图包和8,866个春季定位包，合计49,626,054,576 B。冬季961帧已经生成并冻结8,277,226点的全路线地图。春季8,866个对象现全部按清单长度校验，范围恢复任务补齐3,057个对象、共15,231,526,536 B并以退出码0结束；PCD解码为8,866帧。此前完整 GET 的54个短读仍保留为下载故障记录，未被当作有效输入。原生NDT A 已按因果顺序处理完整8,866帧，轨迹帧号0–8865连续、首末扫描时间戳匹配，耗时8:09:31，峰值RSS 1,560,796 kB，进程退出码0。GICP全段运行已自动开始，截至2026-12-09 16:10 UTC输出172帧，故暂不报告最终Boreas基线或采样结论。 [范围恢复实现](fetch_ranges.py) · [运行器核验](RUNNER_COMPATIBILITY.json) · [执行状态](results.json)
+- Boreas 冬季独立建图 961 帧，春季定位 8,866 帧；冻结地图含 8,277,226 点、132,435,764 字节。原生 NDT 全段有效输出 8,866/8,866 帧，完整参考配对 8,866/8,866，但出现两次预注册严重误差事件。ATE RMSE 为 0.1520 m，1 s 位置 RPE RMSE 为 0.1612 m。基线完整，未达到采样实验准入条件。
+- 冻结参数 GICP 全段也完成，但第 1118 帧起不再接受地图观测，之后主要是惯性传播；严重误差从 27.481 s 出现。其全段 ATE RMSE 为 1,189,685.995 m。这只说明本次冻结 GICP 参数及状态/地图门控下失败，不代表 GICP 算法的一般性能。
+- FusionPortable Corridor 的 NDT 条件性地图相关 ATE RMSE 为 0.05236 m；冻结 GICP 在约 116.6 s 后失去有效更新。该参考与地图相关，不作为独立绝对真值。
+- IILABS 是已曝光、已知动捕初值的条件性跟踪。三个数据集身份（Boreas、FusionPortable、IILABS）都有完整条件性运行资产，但只有两个是本轮完成的新公共全段；这不等于完成三个原定主数据集，也不是三库盲测。
+- Boreas 的 M1/随机/体素/RMS 组按冻结流程未运行：原生 NDT 两次严重事件，故不得绕过门槛继续采样比较。跨数据集 M1 独立优势仍未成立；IILABS 同预算结果中随机、体素和 RMS 已形成强对照。
+- 原定 Newer College Short 仍 BLOCKED：完整序列 15,301 个已知扫描时标中本地有 8,001 个，缺少跨越全段的 7,300 帧（10,732,000,530 字节）；不能拼接成连续实验。
 
-Corridor 使用完整32.24 GB的官方原包。已在首帧验证时间关联、内置 IMU 比力及官方 LiDAR 参考对 Leica 图的物理支撑。该条件协议允许解释冻结图定位与公开参考的贴合程度，仍不能提供独立绝对真值。原生 NDT 与冻结 PCL GICP 均完成 5,726 扫描，且共用 4,404 条严格 5 ms 参考配对（76.91%）。NDT 位置 ATE RMSE 为 0.05236 m、P95 0.08081 m、最大 0.29308 m；1 秒平移 RPE 为 0.03716 m，关联区间无持续 1 秒的 0.50 m 严重失锁。核心中位数 45.03 ms、端到端 P95 124.39 ms、整段进程吞吐 16.34 Hz。GICP 在约 116.6 s 首次超过 10 m 参考误差，约 120.8 s 起不再接受地图观测，随后只靠 IMU 传播而发散；全段 1,208/5,726 扫描获得地图更新，ATE RMSE 440,568 m，严重误差累计持续约101.79 s。这个结果属于本次固定 GICP 参数和滤波协议，不代表 GICP 在其他参数或环境中的一般性能。完整轨迹和错误曲线未裁剪。没有参考的扫描仍保留在运行输出中。 [坐标合同](MAP_GT_INIT_CONTRACT.md) · [覆盖](COVERAGE_REPORT.md) · [GICP 失败分析](GICP_FAILURE_ANALYSIS.md)
+## 全段定位结果
 
-Newer College 缺少五个完整扫描分卷及7,300帧。本轮静止 IMU 对机器人 Base 解释给出0.862°竖直误差，对直接光学解释为91.560°，支持机器人 Base 的条件口径。完整走航仍受分卷与实际发布轴导出记录阻塞。当前结果不足以评价跨数据集共同退化，也不足以确认 M1 在大规模输入上的独立采样优势。 [缺帧名单](NCD_MISSING_SCAN_TIMESTAMPS.txt) · [静止实证](NCD_STATIC_AXES.json)
+所有指标来自未裁剪的因果全段输出。Boreas 位置参考与算法输入共享 IMU/ENU 参考合同；FusionPortable 采用地图相关条件口径；IILABS 使用此前已建立的 OptiTrack 条件性初值协议。完整列见 [FULL_BASELINE_RESULTS.csv](FULL_BASELINE_RESULTS.csv)。
 
-## Shield1 勘误
+| 数据集 / 方法 | 扫描 / 参考配对 | ATE RMSE | ATE P95 / 最大 | 1 s 位置 RPE | 严重事件 | 地图更新 |
+|---|---:|---:|---:|---:|---:|---:|
+| Boreas NDT | 8866 / 8866 | 0.1520 m | 0.2707 / 0.6049 m | 0.1612 m | 2，首个 908.037 s，合计 10.889 s | 8866 |
+| Boreas GICP* | 8866 / 8866 | 1,189,685.995 m | 2,512,416.356 / 2,797,616.743 m | 4,020.429 m | 1 段，首个 27.481 s，891.859 s | 1118 |
+| FusionPortable NDT† | 5726 / 4404 | 0.05236 m | 0.08081 / 0.29308 m | 0.03432 m | 0 | 5726 |
+| FusionPortable GICP† | 5726 / 4404 | 440,568.057 m | 951,750.809 / 1,074,503.151 m | 2515.695 m | 68 段，101.788 s | 1208 |
+| IILABS NDT‡ | 910 / 910 | 0.03978 m | 0.05573 / 0.07051 m | 0.01263 m | 0 | 910 |
+| IILABS GICP‡ | 910 / 910 | 0.03062 m | 0.04421 / 0.06133 m | 0.01253 m | 0 | 910 |
 
-| 历史分支 | 1 m 轴向相对 RMSE | 正确的 10 m 轴向相对 RMSE |
-|---|---:|---:|
-| A 原生 NDT | 1.335 m | 10.905 m |
-| B 串行多分辨率 NDT | 1.207 m | 9.857 m |
-| F | 0.470 m | 0.827 m |
-| J | — | 0.957 m |
+* Boreas GICP 使用冻结 PCL GICP：最大对应距离 1 m、最多 25 次迭代、变换阈值 0.001，并加入下面说明的精确“无对应可能”运行时守卫。配准目标、参数、候选准入及 UKF 均未改变。其巨大的全段误差是在失锁后继续递推的完整轨迹结果，必须与失锁前的可用定位区分。
 
-此前 R1 报告仅误抄 A/B 列。原提交及 M7 原始值保持可追溯。纵向定位 FAIL、三维误差改善与10 Hz数据链 PASS 分别保留。 [M7 原表](../m7_lean/CONTINUOUS_LOCALIZATION_RESULTS.csv)
+† FusionPortable 参考为地图相关条件性评价，严格 5 ms 最近邻关联覆盖 4,404/5,726 帧（76.91%）；未配对扫描仍保留在算法输出中。
 
-## 当前可支持的比较结论
+‡ IILABS 是此前已接触的走航及条件初值，不是盲测。
 
-本轮新增一个完整公开走航对照（FusionPortable Corridor）和一条正在运行的完整 Boreas 对照。FusionPortable 的 NDT 条件性轨迹平稳，而该冻结 GICP 设置在约两分钟后丢失可接受地图更新；不能据此外推到 GICP 的最佳实现。IILABS 是此前已接触的条件性参考数据，不是新增盲测。Newer College 缺失分卷覆盖整段，不能拼成完整因果走航。因此当前尚未完成三个新的合格完整数据集，也不能宣布跨场景泛化通过。
+原生 NDT 在 Boreas 大部分路段保持较小误差，但末段有两次严重误差；FusionPortable 条件轨迹也稳定。当前数据不支持“原生 NDT 在所有长走廊都共同失效”。本次冻结 GICP 设置在两个困难公共序列中都存在严重失效，不能外推为 GICP 家族的普遍结论。完整轨迹图：[Boreas](Boreas_MAP_COVERAGE.png)、[FusionPortable](FusionPortable_MAP_COVERAGE.png)。
 
-GICP 的 440 km 级最终误差主要是**运行器所见的失败结果**：前1,208帧有地图更新；第1,208帧（120.799 s）起 `updates=0`，后续状态完全由该冻结滤波器的 IMU 前向传播继续形成。它不应被解释为 GICP 的独立 ATE 精度表现，也不应从轨迹中删除；报告同时给出首次持续误差、停止地图更新和未截断全程结果，以揭示失效后的状态发散。NDT 和 GICP 使用同一地图、传感器序列、初始化、滤波器及 CPU 计时设置，但登记的 PCL GICP 最大对应距离为1 m、最多25次迭代、变换阈值0.001，结论只限于这一冻结参数化。
+## GICP 无对应运行时守卫与等价性
 
-当前 Gate 汇总：FusionPortable 完整双基线 PASS（条件性地图相关评价）；Boreas 完整基线 IN_PROGRESS；Newer College BLOCKED；三个主数据集的闭环仍 BLOCKED。全段采样消融尚未执行：当前因果门槛按冻结协议规定，只有原生 NDT 全参考覆盖且无严重失锁时才继续。IILABS 的历史 M1 结果保留为条件性采样证据，不能替代 Boreas 大规模场景验证。
+未优化的 PCL GICP Boreas 尝试在第 1350 帧停止并原样保存。其首个未收敛帧为 1118，最后一次地图更新为 1117；之后无更新帧的逐帧耗时上升到数秒至数十秒。
 
-## 文件索引
+本轮增加可选的保守 AABB 宽阶段：将当前源扫描包围盒按因果预测变换，并与固定目标地图 AABB 求最小欧氏距离下界。只有该下界严格大于 PCL 最大对应距离 1 m 时，才能证明不存在任何可接受点对；否则执行原 PCL GICP。每帧重新判断，不将失锁状态跨帧缓存。
 
-- [各数据集及资格](DATASET_MANIFEST.csv)
-- [完整基线数值](FULL_BASELINE_RESULTS.csv)
-- [对照与采样结果](COMPARATIVE_RESULTS.csv)
-- [运行时指标](RUNTIME_RESULTS.csv)
-- [单行复现入口](REPRODUCTION.md)
+验证结果：在原始未优化部分与守卫版重叠的 0–1350 帧中，收敛标志、匹配支撑、地图更新决定及预测/NDT/UKF 三组 4×4 位姿矩阵全部逐项一致；不一致项为 0，矩阵最大绝对差为 0。首个未收敛仍为 1118，最后更新仍为 1117。首次守卫拒绝发生于 1267 帧。1267–1350 帧处理耗时中位数从未优化版 19.340 s 降至守卫版 23.1 ms；最大值从 45.118 s 降至 1.575 s。数据记录在 [GICP_GUARD_EQUIVALENCE.csv](GICP_GUARD_EQUIVALENCE.csv)。这证明运行时跳过不会改变被测状态，不证明 GICP 定位正确；也不能把失锁后无配准工作产生的低中位耗时作为成功加速结果。
+
+全段守卫版 GICP 的核心耗时中位数为 15.87 ms，但 P95 为 704.17 ms、最大 27.86 s；E2E P95 为 951.98 ms、最大 27.86 s，地图更新只有 1118/8866。该失锁轨迹不满足实时定位成功条件。独立数值等价单元检查也通过，源码与编译输入哈希见 [GICP_EXACT_AABB_GUARD.md](GICP_EXACT_AABB_GUARD.md) 和 [GICP_BUILD_SHA256.txt](GICP_BUILD_SHA256.txt)。
+
+## 计算、采样与资源
+
+| 数据集 / 方法 | 核心中位数 / P95 | E2E 中位数 / P95 / 最大 | 离线整段吞吐 | 峰值 RSS |
+|---|---:|---:|---:|---:|
+| Boreas NDT | 115.80 / 487.16 ms | 123.72 / 499.37 / 4468.20 ms | 0.302 Hz* | 1,560,796 KiB |
+| Boreas GICP† | 15.87 / 704.17 ms | 22.68 / 951.98 / 27,860.92 ms | 3.801 Hz | 1,721,736 KiB |
+| FusionPortable NDT | 45.03 / 107.88 ms | 53.90 / 124.39 / 1601.95 ms | 16.34 Hz | 168,220 KiB |
+| FusionPortable GICP | 87.05 / 244.68 ms | 95.64 / 265.19 / 1938.97 ms | 7.78 Hz | 149,072 KiB |
+
+* Boreas NDT 的离线墙钟包含 27,581.46 s 顺序等待资产，核心及活跃帧时延不含这段等待；0.302 Hz 不是算法吞吐率。Boreas 全程 E2E 与核心的高 P95/最大值仍表明不能宣称 10 Hz。Boreas 地图占 132.44 MB。
+
+本次必须保留完整条件：减点率、精度、运行时按相同定位 runner 和线程报告。Boreas 没有运行减点组，不能据此推断大规模点云下 M1。IILABS 同 runner：M1 平均 5,437.5 点（较 10,875.6 减少 50.0%），ATE 相对全点 NDT +0.12%、1 s RPE +0.57%，核心中位数 28.11 ms、相对 M8A 的 42.33 ms 降低约 33.6%。然而随机同预算核心中位数约 21.78–23.04 ms，体素约 16.85 ms，RMS 约 29.26 ms且点数更少；因此 M1 尚未在等预算精度—效率对照中证明独立优势。细节见 [COMPARATIVE_RESULTS.csv](COMPARATIVE_RESULTS.csv) 与 [RUNTIME_RESULTS.csv](RUNTIME_RESULTS.csv)。
+
+## 数据资格和门状态
+
+- Boreas 完整冬图/春测、完整严格参考配对及 NDT/GICP 连续轨迹：**PASS（条件评价资产）**。两条走航的转向和动态去畸变限制以及位置参考共享 IMU 硬件的约束仍在 [MAP_GT_INIT_CONTRACT.md](MAP_GT_INIT_CONTRACT.md) 中披露。
+- FusionPortable Corridor 全走廊 NDT/GICP：**PASS（地图相关条件评价）**。官方传感器原点/录制时钟尚不能升级为独立绝对真值。
+- Newer College Short：**BLOCKED**。缺失分卷覆盖全走航；不拼接碎片。
+- 三个原定主库（Boreas、FusionPortable、Newer College）均合格：**BLOCKED**。两个新公共完整走航加一个已接触 IILABS 条件数据，并不等同于三个原定主库或盲测泛化。
+- Boreas 采样消融：**按冻结准入门槛 SKIPPED**。原生 NDT 全参考覆盖但有两次严重事件；脚本不会把失败轨迹当作采样正对照。
+- M1 独立贡献：**现有条件数据 FAIL / 跨数据集 BLOCKED**。未达到与最强成熟同预算方法的预注册优势；本轮不重开 M1。
+- 10 Hz 部署：**FAIL / 未证明**。离线全段完成不代表长时间在线实时运行。
+
+完整资产清单见 [DATASET_MANIFEST.csv](DATASET_MANIFEST.csv)，坐标/初值/时序见 [MAP_GT_INIT_CONTRACT.md](MAP_GT_INIT_CONTRACT.md)，地图重叠和参考覆盖见 [COVERAGE_REPORT.md](COVERAGE_REPORT.md)，单行命令见 [REPRODUCTION.md](REPRODUCTION.md)，机器可读结果见 [results.json](results.json)。
+
+完整参考配对轨迹（包含每扫描估计位姿、参考索引、APE、输入点数及更新次数）已压缩随报告交付：[Boreas NDT](trajectories/Boreas_A_trajectory.csv.gz)、[Boreas GICP](trajectories/Boreas_GICP_trajectory.csv.gz)、[FusionPortable NDT](trajectories/FusionPortable_A_trajectory.csv.gz)、[FusionPortable GICP](trajectories/FusionPortable_GICP_trajectory.csv.gz)。文件 SHA-256 见 [TRAJECTORY_SHA256.txt](TRAJECTORY_SHA256.txt)。
+
+## 下一步
+
+本轮无可批准的新算法结论。等待用户、科研总控与导师决定是否继续获取 Newer College 缺失分卷，或以 MulRan 作一次明确的资格替代。保持 M0–M7 冻结，不启动 M9，不修改稳定机器狗工程。

@@ -1,0 +1,18 @@
+Experimental source set for the full Boreas GICP exact-AABB-guard run
+
+Frozen runner source: /home/jian/m8_final_ws/run/causal.cpp
+c592b9fec2d7b7bdc1dd043e95bd3518799e4ddd5dba176bb498fab32e90723f
+
+Frozen compiler script: /home/jian/m8_final_ws/run/compile.sh
+925e772fc27f49c0c3ce838f30939ffe5e367d688481e46b6a2b493bb5eef236
+
+Generated runner translation unit: run/build/causal.cpp
+4a9f6585c0aa3740e2c075f5b029b9a1a2f12d7ffed5734c1bf61e384c15fd1a
+
+Exact GICP AABB guard implementation: docs/m8_full/gicp_exact_aabb.cpp
+06089f207eb77263a6ef4dd6738126515b507e1f9d1920aef688fc276b565f86
+
+Exact GICP AABB guard header: docs/m8_full/gicp_exact_aabb.hpp
+7e4bcf7a2bba7d9dfcf9a6cca534fb519aae145e67261b9573bd96842fb2d6d3
+
+M8 experiment branch source commit before final report: 287f35bdd0efef36212d56a33bcdd37847cf5add

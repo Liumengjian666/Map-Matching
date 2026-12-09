@@ -78,4 +78,38 @@ results=dict(task='M8-SUPPLEMENT-R2-FULL-BASELINES-AND-DATA-CLOSURE',
              datasets=manifest, Boreas_assets=completed_assets(),
              Boreas_manifest_sha256=hashlib.sha256((boreas/'objects.tsv').read_bytes()).hexdigest(),
              verified_full_metrics=extra, shield1_errata=errata)
+
+gicp_metrics=boreas/'metrics'/'Boreas_GICP_metrics.json'
+gicp_dir=boreas/'baselines'/'GICP'
+partial=boreas/'baselines'/'GICP_UNOPTIMIZED_PARTIAL_20261210.receipt.json'
+guard_equivalence=reports/'GICP_GUARD_EQUIVALENCE.csv'
+if gicp_metrics.is_file() and (gicp_dir/'trajectory.csv').is_file():
+    with (gicp_dir/'trajectory.csv').open() as f:
+        trajectory=list(csv.DictReader(f))
+    guard_rows=csv_read(guard_equivalence)
+    source_hashes={line.split(None,1)[1]:line.split(None,1)[0]
+                   for line in (gicp_dir/'source.sha256').read_text().splitlines()}
+    results['Boreas_GICP_guard']={
+        'implementation':'ExactAabbGicp; strict source-target AABB distance lower bound > PCL max correspondence distance',
+        'pcl_parameters':{'max_correspondence_distance_m':1.0,'maximum_iterations':25,'transformation_epsilon':0.001},
+        'full_run':json.loads(gicp_metrics.read_text()),
+        'trajectory_frames':len(trajectory),
+        'first_nonconverged_frame':next((int(r['frame']) for r in trajectory if r['converged']=='0'),None),
+        'last_map_update_frame':max((int(r['frame']) for r in trajectory if int(r['updates'])==1),default=None),
+        'guard_equivalence':guard_rows[0],
+        'unguarded_partial_receipt':json.loads(partial.read_text()),
+        'source_sha256':source_hashes,
+        'interpretation':'The guard only skips geometrically impossible correspondences; it does not restore tracking. Full-run speed is not a successful localization speedup because only 1118/8866 frames received map updates.'}
+
+results['Boreas_sampling_gate']={
+    'status':'SKIPPED_BY_FROZEN_GATE',
+    'condition':'Run M1/random/voxel/RMS only when full native NDT has 8866/8866 reference pairs and zero severe events.',
+    'native_ndt_reference_pairs':next((r['reference_pairs'] for r in extra if r['dataset']=='Boreas' and r['method']=='A'),None),
+    'native_ndt_severe_events':next((r['severe_events'] for r in extra if r['dataset']=='Boreas' and r['method']=='A'),None),
+    'reason':'Native NDT had two severe events; no sampling arm was run and the gate was not altered.'}
+results['dataset_closure']={
+    'new_complete_public_datasets':2,
+    'complete_conditional_dataset_identities_including_previously_exposed_iilabs':3,
+    'original_three_primary_datasets':'BLOCKED: Newer College Short lacks 7300 of 15301 scans across the route.',
+    'independent_blind_multi_dataset_generalization':'NOT_ESTABLISHED'}
 (reports/'results.json').write_text(json.dumps(results,indent=2)+'\n')

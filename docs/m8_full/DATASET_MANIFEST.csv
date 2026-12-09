@@ -1,5 +1,5 @@
 dataset,sequence,source,acquisition,qualification
-Boreas,2020-12-18 map; 2021-04-08 query,Boreas official S3,961 winter files (4845161184 B); 8866 query files (44780893392 B),IN_PROGRESS
+Boreas,2020-12-18 map; 2021-04-08 query,Boreas official S3,961 winter files (4845161184 B); 8866 query files (44780893392 B),COMPLETE_CONDITIONAL
 FusionPortable,20220216_corridor_day,v1 official ROS1 bag and independent Leica map,32244197311 B complete archive and Ouster raw inertial stream,COMPLETE_CONDITIONAL
 Newer College,01_short_experiment,official original stereo scans and Leica TLS,8001 local of 15301 known scan times; 7300 missing from zip parts 001–005 (10732000530 B),BLOCKED
 IILABS,Slippage,independent public Nav A DIFF map and OptiTrack,"R1 archived 910/910 paired scans, previously exposed",INHERITED_CONDITIONAL

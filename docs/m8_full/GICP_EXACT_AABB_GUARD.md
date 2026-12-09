@@ -25,9 +25,27 @@ off-map.
 
 The standalone contract test compares the guarded implementation with stock
 PCL GICP on both an overlapping case and a separated no-pair case. It passed
-with identical convergence state, final transform, and aligned output. The
-full-run report must distinguish this exact runtime guard from stock GICP and
-retain the original unguarded partial attempt as an archived failure record.
+with identical convergence state, final transform, and aligned output.
+
+The complete 8,866-scan Boreas rerun also completed with exit code 0. On the
+overlap with the archived unguarded attempt (frames 0–1350), convergence and
+support flags, update decisions, and all prediction/NDT/UKF 4x4 matrices were
+identical; there were zero mismatches and zero matrix difference. Both runs
+first failed convergence at frame 1118 and last accepted a map update at frame
+1117. The exact AABB rejection first occurred at frame 1267. From frames
+1267–1350, per-frame median time changed from 19.340 s to 23.1 ms. The complete
+trajectory then continued in source order without resetting state. The full
+GICP run updated the map on 1118/8866 scans, first exceeded the severe-error
+threshold at 27.481 s, and accumulated 891.859 s of severe error. Its full-run
+ATE RMSE is therefore a failure trajectory, not an accuracy result for a
+tracked localization system. The complete run metrics and exact overlap
+comparison are archived in the report, results.json and
+GICP_GUARD_EQUIVALENCE.csv. Source hashes are in GICP_BUILD_SHA256.txt.
+
+The earlier unguarded PCL run stopped after frame 1350 because its no-update
+frames had become prohibitively slow. That partial record and its separate
+receipt are retained at the external experiment cache; it is not counted as a
+complete baseline.
 
 Build the guarded baseline with:
 

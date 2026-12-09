@@ -1,6 +1,6 @@
 # 运行与复现
 
-使用本研究工作区根目录，保持上一轮 M8/T11/C++ 编译和 ROS Noetic 依赖所在路径。从准备后的同一只读地图和有序输入创建每个方法的一次状态。结果目录必须是新的，已有结果不被覆盖。运行器允许明确的整段帧数，默认旧1,200帧保护仍有效。新适配仅处理容量、资产等待日志和旧开关已支持的冻结 PCL GICP 参数，未变更配准算法、UKF、M1、体素或 RMS。
+使用本研究工作区根目录，保持上一轮 M8/T11/C++ 编译和 ROS Noetic 依赖所在路径。从准备后的同一只读地图和有序输入创建每个方法的一次状态。完整 Boreas GICP 使用冻结 PCL 参数和可选的精确无对应 AABB 守卫。守卫只在严格证明无点对可能满足 1 m 对应距离时跳过 PCL；其余扫描执行原始 PCL GICP。守卫与未优化 PCL 重叠的前 1,351 帧逐状态等价，记录见 GICP_GUARD_EQUIVALENCE.csv。此守卫不修改目标、滤波或地图观测准入。复现完整流程请用新的输出缓存目录，避免覆盖本轮已归档轨迹。
 
 ## Boreas 本地准备与全程执行
 
@@ -15,6 +15,14 @@ python3 docs/m8_full/prepare.py /media/jian/HIKVISION/M8_Boreas_Full /home/jian/
 M8_STREAM_A=1 bash docs/m8_full/run_boreas_full.sh /media/jian/HIKVISION/M8_Boreas_Full /home/jian/m8_supplement_ws/run/asset_probes
 ```
 
+完整 Boreas 基线须先构建 exact-AABB-guard 版本，再运行统一脚本。脚本会完整运行 A 与 GICP、严格评价参考，然后依照冻结门槛检查是否允许采样；本轮 A 有严重事件，所以采样臂按协议不会执行。请将 CACHE_ROOT 和 META_ROOT 替换为具有完整对象清单和已准备地图的全新数据目录，不要指向现有结果目录。
+
+```bash
+M8_GICP_EXACT_AABB_GUARD=1 bash docs/m8_full/build.sh
+bash docs/m8_full/run_boreas_full.sh /media/jian/HIKVISION/M8_Boreas_Full /home/jian/m8_supplement_ws/run/asset_probes
+python3 docs/m8_full/collect.py /media/jian/HIKVISION/M8_Boreas_Full /media/jian/HIKVISION/M8_FP_Corridor
+```
+
 ## FusionPortable Corridor
 
 官方完整32.24 GB原包位置沿用此前资料。本地 SSD 只存实验解码的 XYZ/I，外盘存输出。官方参考只给一个初始化和离线评估。固定姿态与包源见合同。
@@ -27,3 +35,10 @@ python3 docs/m8_full/collect.py /media/jian/HIKVISION/M8_Boreas_Full /media/jian
 ```
 
 完整度由轨迹时标与输入逐项相等、每扫描至多一次校正、运行器声明数量和进程退出码共同验证。采样对照所有方法使用同一编译物、8线程 NDT 和相同 OMP/BLAS 设置。样本不足或运行终止，不纳入全段误差表。
+
+图表可以用以下单行命令从完整指标回执重建：
+
+```bash
+python3 docs/m8_full/plot.py Boreas /media/jian/HIKVISION/M8_Boreas_Full/replay/map.pcd /home/jian/m8_supplement_ws/run/asset_probes/boreas-2021-04-08-12-44_lidar_poses.csv /media/jian/HIKVISION/M8_Boreas_Full/metrics docs/m8_full
+python3 docs/m8_full/plot.py FusionPortable /home/jian/p64_r3_q11_r5_ws/run/corridor_complete/ndt_map_v015.pcd /home/jian/p64_r3_q11_r5_ws/run/assets/official_corridor_day.txt /media/jian/HIKVISION/M8_FP_Corridor/metrics docs/m8_full
+```
