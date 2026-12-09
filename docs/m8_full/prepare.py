@@ -72,6 +72,18 @@ def map_full(cache, metadata, output, rows):
     (output/'map_receipt.json').write_text(json.dumps(stat,indent=2)+'\n')
 
 def seed_and_imu(metadata, output, rows):
+    receipt=output/'input_receipt.json'
+    if receipt.is_file():
+        # A streaming tracker may already be reading these exact manifests.
+        existing=json.loads(receipt.read_text())
+        with (output/'scans.tsv').open() as f:
+            observed=[int(line.split()[0]) for line in f]
+        expected=[int(row[1])*1000 for row in rows]
+        if observed!=expected or existing['spring_frames']!=len(expected):
+            raise ValueError('existing immutable input does not match the spring manifest')
+        if not all((output/name).is_file() for name in ('imu.tsv','anchor.tsv')):
+            raise ValueError('immutable input is missing a required file')
+        return
     # Only the first pose row can enter the online input.
     first = np.loadtxt(metadata/(SPRING+'_lidar_poses.csv'),delimiter=',',skiprows=1,max_rows=1)
     r = Rotation.from_euler('XYZ',-first[7:10])
@@ -105,7 +117,9 @@ def seed_and_imu(metadata, output, rows):
             print(int(stamp)*1000,stamp+'.pcd',file=f)
     result = dict(spring_frames=len(rows), imu_samples=len(valid), first_scan_ns=start,
                   last_scan_ns=stop, seed_imu_lag_ms=(start-ts[causal])/1e6, world_specific_force=world.tolist())
-    (output/'input_receipt.json').write_text(json.dumps(result,indent=2)+'\n')
+    pending=output/'input_receipt.pending'
+    pending.write_text(json.dumps(result,indent=2)+'\n')
+    pending.replace(receipt)
 
 def scans_full(cache, metadata, output, rows):
     seed_and_imu(metadata,output,rows)

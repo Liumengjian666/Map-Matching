@@ -1,0 +1,24 @@
+{
+  "stamp_ns": 1583836591182590976,
+  "imu_unit": "m/s2, rad/s",
+  "imu_samples": 50,
+  "imu_rate_Hz": 100.0052302735433,
+  "max_gyro_rad_s": 0.04606210227115275,
+  "archive_data": "raw_static_prefix_only",
+  "Base_chain": {
+    "force": [
+      -0.0066237086565480285,
+      0.14838088258750437,
+      9.870450807056155
+    ],
+    "angular_error_from_positive_map_z_deg": 0.8621108294224286
+  },
+  "Optical_chain": {
+    "force": [
+      -9.526581793588294,
+      -2.572915763419502,
+      -0.26870745945886165
+    ],
+    "angular_error_from_positive_map_z_deg": 91.55980334901334
+  }
+}

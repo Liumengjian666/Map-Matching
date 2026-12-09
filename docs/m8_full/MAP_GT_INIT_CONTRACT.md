@@ -26,3 +26,5 @@
 - Newer College Short 的 ground_truth/registered_poses.csv 中 xyzw 是 T_Leica_Base 还是 T_Leica_RS_C1 optical？是否有原版10 Hz T_Leica_OS_L 或对应发布程序？原版离线 PCD 的 Ouster 驱动和点云 frame 是什么？
 
 以上为技术咨询草稿，尚未外发。
+
+补充静止比力对照从原版发布 Ouster IMU 的首0.5秒取50条记录，典型间隔约10 ms，最大角速度0.0461 rad/s。按机器人 Base 解释，地图系比力偏离 +Z 为0.862°；按光学 RS_C1 直接解释为91.560°。没有运行定位或用后验误差挑坐标。该独立物理结果支持机器人 Base 的条件使用。实际 CSV 写出版本与完整扫描分卷仍缺，正式全段验收保持 BLOCKED。 [静止比力实证](NCD_STATIC_AXES.json)

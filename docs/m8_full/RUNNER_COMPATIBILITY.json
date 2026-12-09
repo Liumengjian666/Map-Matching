@@ -1,0 +1,14 @@
+[
+  {
+    "method": "A",
+    "scans": 193,
+    "stamps_and_update_status_exact": true,
+    "maximum_pose_component_change": 0.0
+  },
+  {
+    "method": "GICP",
+    "scans": 193,
+    "stamps_and_update_status_exact": true,
+    "maximum_pose_component_change": 0.0
+  }
+]

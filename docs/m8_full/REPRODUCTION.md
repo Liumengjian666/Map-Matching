@@ -4,14 +4,14 @@
 
 ## Boreas 本地准备与全程执行
 
-前一轮已经取得的官方 CSV、标定、原始 IMU 与193帧缓存复用。objects.tsv 列出精确 9827 个对象、版本 ETag 和字节。分批下载的原始点包经大小检查及原子改名才可供读取。完整计时开始前冻结两侧输入，下载等待另记。以下每行可单独执行，准备任务可以在下载进行时预处理。
+前一轮已经取得的官方 CSV、标定、原始 IMU 与193帧缓存复用。objects.tsv 列出精确 9827 个对象、版本 ETag 和字节。分批下载的原始点包经大小检查及原子改名才可供读取。目标地图冻结后可设置 M8_STREAM_A=1 让原生 NDT 顺序消费已就绪扫描。每扫描等待单列，核心与活跃端到端计时不含资产等待，进程总墙钟频率包含等待。后续臂使用同一个已经完整的扫描缓存。以下每行可单独执行，准备任务可以在下载进行时预处理。
 
 ```bash
 bash docs/m8_full/build.sh
 python3 docs/m8_full/fetch.py /media/jian/HIKVISION/M8_Boreas_Full /home/jian/m8_supplement_ws/run/asset_probes 80
 python3 docs/m8_full/prepare.py /media/jian/HIKVISION/M8_Boreas_Full /home/jian/m8_supplement_ws/run/asset_probes /media/jian/HIKVISION/M8_Boreas_Full/replay map
 python3 docs/m8_full/prepare.py /media/jian/HIKVISION/M8_Boreas_Full /home/jian/m8_supplement_ws/run/asset_probes /media/jian/HIKVISION/M8_Boreas_Full/replay scans
-bash docs/m8_full/run_boreas_full.sh /media/jian/HIKVISION/M8_Boreas_Full /home/jian/m8_supplement_ws/run/asset_probes
+M8_STREAM_A=1 bash docs/m8_full/run_boreas_full.sh /media/jian/HIKVISION/M8_Boreas_Full /home/jian/m8_supplement_ws/run/asset_probes
 ```
 
 ## FusionPortable Corridor

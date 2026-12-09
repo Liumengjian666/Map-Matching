@@ -1,0 +1,144 @@
+{
+  "task": "M8-SUPPLEMENT-R2-FULL-BASELINES-AND-DATA-CLOSURE",
+  "plan": "34e68d376402e5e4fbd225e6f6bcd9c3a544a965",
+  "inherited_experiment": "c92e14768e3c549761f5aec38f857a7963687d7e",
+  "full_complete_new_datasets": 1,
+  "full_complete_conditional_including_iilabs": 2,
+  "primary_original_three_complete": "BLOCKED",
+  "datasets": [
+    {
+      "dataset": "Boreas",
+      "sequence": "2020-12-18 map; 2021-04-08 query",
+      "source": "Boreas official S3",
+      "acquisition": "961 winter files (4845161184 B); 8866 query files (44780893392 B)",
+      "qualification": "IN_PROGRESS"
+    },
+    {
+      "dataset": "FusionPortable",
+      "sequence": "20220216_corridor_day",
+      "source": "v1 official ROS1 bag and independent Leica map",
+      "acquisition": "32244197311 B complete archive and Ouster raw inertial stream",
+      "qualification": "COMPLETE_CONDITIONAL"
+    },
+    {
+      "dataset": "Newer College",
+      "sequence": "01_short_experiment",
+      "source": "official original stereo scans and Leica TLS",
+      "acquisition": "8001 local of 15301 known scan times; 7300 missing from zip parts 001\u2013005 (10732000530 B)",
+      "qualification": "BLOCKED"
+    },
+    {
+      "dataset": "IILABS",
+      "sequence": "Slippage",
+      "source": "independent public Nav A DIFF map and OptiTrack",
+      "acquisition": "R1 archived 910/910 paired scans, previously exposed",
+      "qualification": "INHERITED_CONDITIONAL"
+    },
+    {
+      "dataset": "GEODE",
+      "sequence": "Shield1",
+      "source": "archived M7",
+      "acquisition": "same-recording disjoint go-and-return",
+      "qualification": "HISTORICAL_ONLY"
+    }
+  ],
+  "Boreas_assets": {
+    "boreas-2020-12-18-13-44": {
+      "required": 961,
+      "sizes_verified": 961,
+      "expected_bytes": 4845161184,
+      "cached_verified_bytes": 4845161184
+    },
+    "boreas-2021-04-08-12-44": {
+      "required": 8866,
+      "sizes_verified": 618,
+      "expected_bytes": 44780893392,
+      "cached_verified_bytes": 3100054728
+    }
+  },
+  "Boreas_manifest_sha256": "d6504bef02e513b9ec11e3c0c7ebdc5da0067fa4ffc5dfbbeabac327a69c57ac",
+  "verified_full_metrics": [
+    {
+      "dataset": "FusionPortable",
+      "method": "A",
+      "metric_scope": "map_related_conditional",
+      "scans": 5726,
+      "reference_pairs": 4404,
+      "reference_coverage": 0.7691232972406566,
+      "ATE_RMSE_m": 0.052357645376953255,
+      "ATE_P95_m": 0.0808063120785454,
+      "max_m": 0.29308105201971035,
+      "RPE_pairs": 3435,
+      "RPE_1s_m": 0.03715793684379189,
+      "position_RPE_1s_m": 0.03431975764598572,
+      "RPE_1s_deg": 0.7247472691318312,
+      "severe_events": 0,
+      "first_severe_s": null,
+      "severe_duration_s": 0.0,
+      "map_updates": 5726,
+      "mean_points": 17883.760915123996,
+      "mean_available_points": 17883.760915123996,
+      "selection_median_ms": 0.001397,
+      "optimization_and_update_median_ms": 36.683548,
+      "core_median_ms": 45.0289285,
+      "core_P95_ms": 107.88106025,
+      "e2e_median_ms": 53.9033485,
+      "e2e_P95_ms": 124.38718125,
+      "e2e_max_ms": 1601.950522,
+      "offline_hz": 16.34225697813802,
+      "peak_RSS_KiB": 168220,
+      "map_bytes": 4328202,
+      "source_wait_s": 0.0
+    },
+    {
+      "dataset": "FusionPortable",
+      "method": "GICP",
+      "metric_scope": "map_related_conditional",
+      "scans": 5726,
+      "reference_pairs": 4404,
+      "reference_coverage": 0.7691232972406566,
+      "ATE_RMSE_m": 440568.0573479689,
+      "ATE_P95_m": 951750.8097446369,
+      "max_m": 1074503.1509948522,
+      "RPE_pairs": 3435,
+      "RPE_1s_m": 2515.973010721341,
+      "position_RPE_1s_m": 2515.694608935233,
+      "RPE_1s_deg": 8.61703192144084,
+      "severe_events": 68,
+      "first_severe_s": 112.999002557,
+      "severe_duration_s": 101.787700597,
+      "map_updates": 1208,
+      "mean_points": 17883.760915123996,
+      "mean_available_points": 17883.760915123996,
+      "selection_median_ms": 0.0,
+      "optimization_and_update_median_ms": 79.1572045,
+      "core_median_ms": 87.05090949999999,
+      "core_P95_ms": 244.67965725,
+      "e2e_median_ms": 95.637276,
+      "e2e_P95_ms": 265.192497,
+      "e2e_max_ms": 1938.971503,
+      "offline_hz": 7.778411715162877,
+      "peak_RSS_KiB": 149072,
+      "map_bytes": 4328202,
+      "source_wait_s": 0.0
+    }
+  ],
+  "shield1_errata": {
+    "A": {
+      "rpe1_ax_rmse_m": 1.335002465,
+      "rpe10_ax_rmse_m": 10.90518793
+    },
+    "B": {
+      "rpe1_ax_rmse_m": 1.20710103,
+      "rpe10_ax_rmse_m": 9.857322491
+    },
+    "F": {
+      "rpe1_ax_rmse_m": 0.4697718649,
+      "rpe10_ax_rmse_m": 0.8272825605
+    },
+    "J": {
+      "rpe1_ax_rmse_m": null,
+      "rpe10_ax_rmse_m": 0.9570164778
+    }
+  }
+}
