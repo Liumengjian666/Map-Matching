@@ -51,10 +51,10 @@
     },
     "boreas-2021-04-08-12-44": {
       "required": 8866,
-      "sizes_verified": 3527,
+      "sizes_verified": 3847,
       "expected_bytes": 44780893392,
-      "cached_verified_bytes": 17640195816,
-      "last_checkpoint_utc": "2026-12-09T10:02:00Z"
+      "cached_verified_bytes": 19284956928,
+      "last_checkpoint_utc": "2026-12-09T11:09:51+00:00"
     }
   },
   "Boreas_manifest_sha256": "d6504bef02e513b9ec11e3c0c7ebdc5da0067fa4ffc5dfbbeabac327a69c57ac",
