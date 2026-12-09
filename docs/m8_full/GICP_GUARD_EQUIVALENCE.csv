@@ -1,0 +1,2 @@
+comparison,old_partial_frames,new_frames_checked,discrete_or_matrix_mismatches,matrix_abs_tolerance,max_matrix_abs_error,first_nonconverged_old_frame,first_nonconverged_guarded_frame,last_map_update_old_frame,last_map_update_guarded_frame,first_guard_rejection_frame,old_1267_1350_total_s_median,guarded_1267_1350_total_s_median,old_1267_1350_total_s_max,guarded_1267_1350_total_s_max
+"PCL GICP stock vs exact AABB no-pair guard; scan 0–1350, same frozen data/state",1351,1351,0,1e-6,0,1118,1118,1117,1117,1267,19.339920053,0.02313939,45.118232949,1.57548589
