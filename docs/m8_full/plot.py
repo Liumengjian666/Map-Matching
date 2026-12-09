@@ -74,6 +74,7 @@ if table.exists():
         x,y=float(row['core_median_ms']),float(row['ATE_RMSE_m'])
         ax.scatter(x,y,s=65)
         ax.annotate(row['method'],(x,y),xytext=(5,3),textcoords='offset points')
-    ax.set(xlabel='Core latency median (ms)',ylabel='ATE RMSE (m)',title=f'{a.dataset} • full-run accuracy and computation')
+    ax.set_yscale('log')
+    ax.set(xlabel='Core latency median (ms)',ylabel='ATE RMSE (m, log scale)',title=f'{a.dataset} • full-run accuracy and computation')
     ax.grid(alpha=.22)
     fig.savefig(a.output/(a.dataset+'_ACCURACY_RUNTIME.png'),dpi=170)
