@@ -151,14 +151,23 @@
       "md5_verified": true
     },
     "method": "resumable 1,000,000 B HTTP Range chunks with Content-Range, ETag, byte-length and final MD5 validation where ETag is a single-part MD5",
-    "status": "IN_PROGRESS",
-    "pending_at_checkpoint": 849,
-    "spring_verified_objects_at_checkpoint": 8017,
+    "status": "COMPLETE_GICP_IN_PROGRESS",
+    "range_repair_status": "COMPLETE",
+    "range_repair_objects": 3057,
+    "range_repair_bytes": 15231526536,
+    "range_repair_exit_code": 0,
+    "pending_at_checkpoint": 0,
+    "spring_verified_objects_at_checkpoint": 8866,
     "spring_total_objects": 8866,
-    "decoded_pcd_frames_at_checkpoint": 8017,
-    "A_trajectory_frames_at_checkpoint": 8017,
-    "ordered_replay_frames_at_checkpoint": 8017,
-    "persisted_partial_bytes_at_checkpoint": 49000000,
-    "checkpoint_utc": "2026-12-09T15:24:59+00:00"
+    "decoded_pcd_frames_at_checkpoint": 8866,
+    "A_status": "COMPLETE",
+    "A_trajectory_frames_at_checkpoint": 8866,
+    "A_trajectory_frame_range": [0, 8865],
+    "A_runtime_seconds": 29371,
+    "A_max_rss_kb": 1560796,
+    "GICP_status": "IN_PROGRESS",
+    "GICP_trajectory_frames_at_checkpoint": 172,
+    "ordered_replay_frames_at_checkpoint": 8866,
+    "checkpoint_utc": "2026-12-09T16:10:21+00:00"
   }
 }
