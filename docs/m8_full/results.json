@@ -152,13 +152,13 @@
     },
     "method": "resumable 1,000,000 B HTTP Range chunks with Content-Range, ETag, byte-length and final MD5 validation where ETag is a single-part MD5",
     "status": "IN_PROGRESS",
-    "pending_at_checkpoint": 1361,
-    "spring_verified_objects_at_checkpoint": 7505,
+    "pending_at_checkpoint": 849,
+    "spring_verified_objects_at_checkpoint": 8017,
     "spring_total_objects": 8866,
-    "decoded_pcd_frames_at_checkpoint": 7505,
-    "A_trajectory_frames_at_checkpoint": 7505,
-    "ordered_replay_frames_at_checkpoint": 7505,
-    "persisted_partial_bytes_at_checkpoint": 33000000,
-    "checkpoint_utc": "2026-12-09T14:58:45+00:00"
+    "decoded_pcd_frames_at_checkpoint": 8017,
+    "A_trajectory_frames_at_checkpoint": 8017,
+    "ordered_replay_frames_at_checkpoint": 8017,
+    "persisted_partial_bytes_at_checkpoint": 49000000,
+    "checkpoint_utc": "2026-12-09T15:24:59+00:00"
   }
 }
