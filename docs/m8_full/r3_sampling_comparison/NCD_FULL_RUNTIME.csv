@@ -1,0 +1,8 @@
+metric,value
+ndt_align_ms,"{""rmse"":10.87878413375497,""mean"":9.6547476804784,""median"":9.234555,""p95"":13.620272,""max"":560.605624}"
+publish_to_ekf_ack_ms,"{""rmse"":75.2155987823513,""mean"":61.39928560211459,""median"":56.76388740539551,""p95"":66.62392616271973,""max"":1816.6859149932861}"
+wall_elapsed_sec_from_first_publish_to_last_ack,4944.740315198898
+causal_replay_throughput_hz,3.0943991038252388
+ndt_converged_scans,15301
+diagnostic_ack_scans,15301
+ekf_ack_scans,15301

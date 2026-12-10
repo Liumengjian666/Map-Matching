@@ -1,0 +1,13 @@
+dataset,frame_index,selection_rule,common_pose,offline_axis_source
+FusionPortable,1,uniform temporal strata across full 5726-scan input,A causal prediction,NDT Hessian translation block at A prediction
+FusionPortable,1145,uniform temporal strata across full 5726-scan input,A causal prediction,NDT Hessian translation block at A prediction
+FusionPortable,2290,uniform temporal strata across full 5726-scan input,A causal prediction,NDT Hessian translation block at A prediction
+FusionPortable,3435,uniform temporal strata across full 5726-scan input,A causal prediction,NDT Hessian translation block at A prediction
+FusionPortable,4580,uniform temporal strata across full 5726-scan input,A causal prediction,NDT Hessian translation block at A prediction
+FusionPortable,5724,uniform temporal strata across full 5726-scan input,A causal prediction,NDT Hessian translation block at A prediction
+Boreas,1773,uniform temporal stratum, A causal prediction,NDT Hessian translation block at A prediction
+Boreas,4433,uniform temporal stratum, A causal prediction,NDT Hessian translation block at A prediction
+Boreas,7092,uniform temporal stratum, A causal prediction,NDT Hessian translation block at A prediction
+Boreas,8755,pre-existing R2 severe-error event onset near 908 s,A causal prediction,NDT Hessian translation block at A prediction
+Boreas,8774,pre-existing R2 sustained-error interval onset,A causal prediction,NDT Hessian translation block at A prediction
+Boreas,8865,pre-existing R2 late sustained-error interval endpoint,A causal prediction,NDT Hessian translation block at A prediction

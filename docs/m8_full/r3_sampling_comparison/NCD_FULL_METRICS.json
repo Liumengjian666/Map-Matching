@@ -1,0 +1,109 @@
+{
+  "protocol": "conditional Base-axis, map-related reference; no alignment",
+  "reference_online": false,
+  "scan_count": 15301,
+  "scan_start_ns": 1583836591182590976,
+  "scan_end_ns": 1583838121156355584,
+  "reference_samples": 15301,
+  "map_updated": false,
+  "per_trajectory_alignment": false,
+  "sources": {
+    "NDT": {
+      "output_samples": 15301,
+      "reference_paired_samples": 15301,
+      "output_reference_coverage": 1.0,
+      "position_error_m": {
+        "rmse": 0.17754217505382056,
+        "mean": 0.16675267211397157,
+        "median": 0.16750963395798188,
+        "p95": 0.2601584945609712,
+        "max": 0.6603444907102072
+      },
+      "orientation_error_deg": {
+        "rmse": 2.034230474717415,
+        "mean": 1.9488208460749736,
+        "median": 1.8587876748520595,
+        "p95": 3.0270610804060496,
+        "max": 7.791005423540624
+      },
+      "rpe_1s_position_m": {
+        "rmse": 0.062329571091341025,
+        "mean": 0.05565806022025442,
+        "median": 0.05299614990822475,
+        "p95": 0.10441680388875987,
+        "max": 0.1947661470765374
+      },
+      "rpe_1s_rotation_deg": {
+        "rmse": 1.453827358505269,
+        "mean": 1.2615011428191254,
+        "median": 1.1583990324072286,
+        "p95": 2.553724723893695,
+        "max": 5.431104489501883
+      },
+      "severe_events_gt_0_5m_duration_ge_1s": [],
+      "first_position_error_m": 0.20226555349832034,
+      "last_paired_position_error_m": 0.04792502539039224,
+      "first_stamp_ns": 1583836591182590976,
+      "last_paired_stamp_ns": 1583838121156355584
+    },
+    "EKF_CORRECTED": {
+      "output_samples": 15301,
+      "reference_paired_samples": 15299,
+      "output_reference_coverage": 0.9998692895889157,
+      "position_error_m": {
+        "rmse": 0.1764859622554529,
+        "mean": 0.16592990750479636,
+        "median": 0.16652538424424304,
+        "p95": 0.2581744270278348,
+        "max": 0.6540859457571709
+      },
+      "orientation_error_deg": {
+        "rmse": 2.1581724386566994,
+        "mean": 2.0902696078495744,
+        "median": 2.014834110861013,
+        "p95": 3.05800991281551,
+        "max": 7.563768995083071
+      },
+      "rpe_1s_position_m": {
+        "rmse": 0.0672187916021239,
+        "mean": 0.05983018611746848,
+        "median": 0.0565155987767507,
+        "p95": 0.11392155270049552,
+        "max": 0.2502696764630456
+      },
+      "rpe_1s_rotation_deg": {
+        "rmse": 1.4349539362001316,
+        "mean": 1.238640794852527,
+        "median": 1.1342394132006504,
+        "p95": 2.565530040800796,
+        "max": 4.7810788376197095
+      },
+      "severe_events_gt_0_5m_duration_ge_1s": [],
+      "first_position_error_m": 0.20380024659915422,
+      "last_paired_position_error_m": 0.062074509863848305,
+      "first_stamp_ns": 1583836591288596153,
+      "last_paired_stamp_ns": 1583838121058636189
+    }
+  },
+  "runtime": {
+    "ndt_align_ms": {
+      "rmse": 10.87878413375497,
+      "mean": 9.6547476804784,
+      "median": 9.234555,
+      "p95": 13.620272,
+      "max": 560.605624
+    },
+    "publish_to_ekf_ack_ms": {
+      "rmse": 75.2155987823513,
+      "mean": 61.39928560211459,
+      "median": 56.76388740539551,
+      "p95": 66.62392616271973,
+      "max": 1816.6859149932861
+    },
+    "wall_elapsed_sec_from_first_publish_to_last_ack": 4944.740315198898,
+    "causal_replay_throughput_hz": 3.0943991038252388,
+    "ndt_converged_scans": 15301,
+    "diagnostic_ack_scans": 15301,
+    "ekf_ack_scans": 15301
+  }
+}
