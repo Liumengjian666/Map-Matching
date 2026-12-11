@@ -1,0 +1,7 @@
+window,frames,NORMAL,DEGENERATE_SINGLE,DEGENERATE_MULTI,UNKNOWN,current_coverage_pct,last_single_pct,proposals,proposal_coverage_pct,pairs,qualifying_pair_coverage_pct,good_pairs,good_pct,good_all_pct,angle_median_deg,angle_max_deg,false_proposals,false_all_pct,false_on_unqualified_pct,normal_proxy_false_pct,first_valid_min,first_valid_median,last_h_at_fit,commits
+shield_early,200,0,200,0,0,100.0,100.0,199,99.5,199,99.5,199,100.0,99.5,0.43058600565594396,1.1455092484779237,0,0.0,,,3109,4821.5,127,200
+shield_late,100,43,0,0,57,0.0,0.0,0,0.0,0,0.0,0,,0.0,,,0,0.0,0.0,0.0,0,860.5,37,88
+shield_late_pre_loss,33,22,0,0,11,0.0,0.0,0,0.0,0,0.0,0,,0.0,,,0,0.0,0.0,0.0,613,1433.0,11,33
+iilabs_east,169,169,0,0,0,0.0,0.0,0,0.0,0,0.0,0,,0.0,,,0,0.0,0.0,0.0,2905,3960.0,71,169
+iilabs_west,389,389,0,0,0,0.0,0.0,0,0.0,0,0.0,0,,0.0,,,0,0.0,0.0,0.0,3339,3950.0,142,389
+iilabs_turn,119,119,0,0,0,0.0,0.0,0,0.0,0,0.0,0,,0.0,,,0,0.0,0.0,0.0,3311,3646.0,48,119

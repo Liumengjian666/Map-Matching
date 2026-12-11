@@ -9,7 +9,7 @@
 1. 冻结地图、原始 IMU 及因果完整状态产生本帧种子。在 ID 首次匹配查询前，`Session::begin` 根据上一帧的状态检查提议资格。
 2. 始终调用冻结 BIEVR ID 点数规则，保持 fine/coarse 有序点池。ON 的 `ObservedRegistration::linearize` 记录真实姿态、H、b、扫描尾时标、支撑和外迭代编号。代价试探只记录作者分支结果。
 3. 继承匹配终检和一次观测门控，`tracker.correct` 完成后调用 `Session::finish`。以当前首个 H 离线评分，以末次合格 H 提供下一帧提议。开始处理下一帧前，该提议已固定。无参考轨迹输入。
-4. `Session::write` 导出 `MATCHER_LINEARIZATIONS.csv.gz` 的原始列。每行保存姿态齐次矩阵、H 及 A 上三角、六维 b、尝试序列和最终提交标记。试探 R 表示 `rho<0`，A 表示有限的接受分支，N 表示作者未显式拒收且 `rho` 非有限。最后的 `pose_is_final` 以实际双精度齐次矩阵相等判定。日志序列化独立计时。
+4. `Session::write` 导出 `linearizations/*.csv.gz` 的原始列。每行保存姿态齐次矩阵、H 及 A 上三角、六维 b、尝试序列和最终提交标记。试探 R 表示 `rho<0`，A 表示有限的接受分支，N 表示作者未显式拒收且 `rho` 非有限。最后的 `pose_is_final` 以实际双精度齐次矩阵相等判定。日志序列化独立计时。
 
 右乘增量 `T' = T (exp(δω_L), δt_L)` 对应同一源原点的世界轴表达。以 5 m/rad 缩放后 `D = diag(R_WLᵀ/5, R_WLᵀ)`，故 `H_W = Dᵀ H D`，`b_W = Dᵀ b`，没有位移×转角的原点平移项。Schur 补处理旋转可辨空间，六维联合谱和三维条件平移谱分别报告。单轴符号任意，角度以绝对内积计算。多维弱空间输出投影，低支撑或不稳方向输出 UNKNOWN。具体资格见 [冻结规则](DIRECTION_ESTIMATION_DEFINITION.md)。
 
