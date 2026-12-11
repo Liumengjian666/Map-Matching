@@ -1,0 +1,7 @@
+frame,reference_dt_ms,eligible_strict_reference,pred_to_ref_translation_m,original_neither,ref_pose_neither_raw_near_010m,ref_pose_neither_raw_near_030m,ref_pose_neither_two_scan_support_030m,all_source_raw_near_030m,all_source_raw_nearest_p50_m,all_source_raw_nearest_p95_m,note
+75,0.0,True,0.48568062213902424,55.0,19.0,51.0,50.0,4907.0,0.14562195271895617,0.27924288291621674,
+2524,0.0,True,0.2981617958997838,3732.0,35.0,138.0,134.0,2282.0,4.559590762383785,52.85537909316407,
+2548,0.0,True,0.5516542526092548,3933.0,0.0,6.0,5.0,408.0,7.725035310893428,41.94530366795361,
+2557,0.0,True,2.145386464419188,4682.0,0.0,1.0,1.0,30.0,6.7430218120576715,34.91917793618511,
+2580,99.825986,False,,,,,,,,,outside 60 ms strict association; not evaluated
+2605,199.669257,False,,,,,,,,,outside 60 ms strict association; not evaluated

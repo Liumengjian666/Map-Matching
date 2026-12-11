@@ -1,0 +1,12 @@
+{
+  "capture_sha256": "7609261d2a730c001fe7dddfb0c1eb70c078558114c4001e89f181dfa4e42f37",
+  "pcd_sha256": "ccf6f12178a6ae0aaa5ea88b5c726c2e86d490bfcca7c02797d2fb62fd1a2022",
+  "support_points_sha256": "1492adbff2bb940c7b0b151e555e75600d71c2183906227a98ee21b640aefab5",
+  "integrated_scans": 2400,
+  "integrated_returns": 56862207,
+  "temporary_raw_xyz_dtype": "float64 world coordinates",
+  "exact_nearest_raw_tree": "scipy cKDTree over all 56,862,207 integrated returns",
+  "support_radius_m": 0.3,
+  "pixel_or_test_gt_used": false,
+  "elapsed_s": 53.59522724151611
+}

@@ -1,0 +1,369 @@
+{
+  "task": "M4-R5-RAW-MAPPING-COVERAGE-AND-REPRESENTATION-RECOVERY",
+  "plan_version": "V2.17",
+  "plan_commit": "27214f34d1ff764809b38d1809aacf76443da980",
+  "inherited_experiment_commit": "0c8c7e34da46fffdb3deaa8128720a8f20c04245",
+  "status": "COMPLETE_WITH_U_NOT_TRIGGERED",
+  "decision": "Shield1 old-map coarse/fine U eligibility fails; preserve map and stop this implementation. Continue original multi-resolution NDT research on already qualified public datasets after controller approval.",
+  "gates": {
+    "mapping_asset_provenance": "PASS",
+    "raw_pointwise_coverage_audit": "PASS",
+    "same_state_reason_replay_equivalence": "PASS",
+    "map_rebuild_eligibility": "FAIL",
+    "map_rebuild": "NOT_TRIGGERED",
+    "U_implementation": "BLOCKED_NOT_ELIGIBLE",
+    "U_fixed_frame_and_continuous_localization": "BLOCKED_NOT_RUN",
+    "cross_dataset_next_experiment_qualification": "PASS_CONDITIONAL",
+    "new_algorithm_or_parameter_search": "NOT_RUN"
+  },
+  "mapping_capture": {
+    "path": "/home/jian/shield1_mechanism_ws/run/prefix/capture.bin",
+    "sha256": "7609261d2a730c001fe7dddfb0c1eb70c078558114c4001e89f181dfa4e42f37",
+    "integrated_mapping_scans": 2400,
+    "accepted_integrated_returns": 56862207,
+    "last_stamp_ns": 1706671529600216790,
+    "unique_scan_capture_complete": true,
+    "bias_ready_scan_extra_unrecorded_undeskewed_duplicate_in_online_author_map": true,
+    "pre_bias_scans_excluded_due_no_valid_pose": true,
+    "test_scans_or_GT_used_for_map": false,
+    "note": "Capture records the normal deskewed mapping update for every unique accepted scan. The bias-ready scan is also integrated once directly before the normal pipeline path; this same-scan duplicate is not included as an independent support record."
+  },
+  "frozen_map": {
+    "15cm_centroid_path": "/home/jian/shield1_mechanism_ws/run/fixed/prior_ndt_15cm.pcd",
+    "sha256": "ccf6f12178a6ae0aaa5ea88b5c726c2e86d490bfcca7c02797d2fb62fd1a2022",
+    "points": 601555,
+    "ndt_leaf_count": 11078,
+    "below_native_minimum_or_bad_leaf_count": 1544,
+    "planar_qualified_leaf_count": 9447,
+    "max_recomputed_leaf_mean_delta_m": 0.0,
+    "bievr_map_voxels": 48277,
+    "bievr_observed_voxels": 42778,
+    "max_size_configured": 1500000,
+    "lru_eviction_triggered": false,
+    "same_2400_scan_source_for_both_maps": true,
+    "map_changed_this_task": false
+  },
+  "thresholds": {
+    "raw_near_m": 0.3,
+    "raw_near_sensitivity_m": 0.1,
+    "cell_centroid_radius_bound_m": 0.259807621,
+    "coarse_leaf_physical_footprint_m": 0.3,
+    "minimum_c_only_points": 250,
+    "minimum_c_only_fraction_of_fine": 0.2,
+    "frames_required": 2
+  },
+  "focus_frame_summary": [
+    {
+      "frame": 75,
+      "id_source_points": 4928,
+      "raw_nearest_p50_m": 0.0285710097775722,
+      "raw_nearest_p95_m": 0.0822765400489482,
+      "source_points_raw_near_010m": 4782,
+      "source_points_raw_near_030m": 4927,
+      "source_points_with_two_mapping_scans_030m": 4926,
+      "raw_supported_but_no_15cm_representative_030m": 0,
+      "certified_no_raw_030m_by_cell_bound": 1,
+      "ndt_legal": 4057,
+      "height_chart_legal": 4806,
+      "optimizer_effective": 4896,
+      "classes": {
+        "Neither": 55,
+        "F-only": 816,
+        "C-only": 67,
+        "Both": 3990
+      }
+    },
+    {
+      "frame": 2524,
+      "id_source_points": 5896,
+      "raw_nearest_p50_m": 4.516576529051594,
+      "raw_nearest_p95_m": 52.857573050328405,
+      "source_points_raw_near_010m": 2083,
+      "source_points_raw_near_030m": 2285,
+      "source_points_with_two_mapping_scans_030m": 2281,
+      "raw_supported_but_no_15cm_representative_030m": 19,
+      "certified_no_raw_030m_by_cell_bound": 3523,
+      "ndt_legal": 1762,
+      "height_chart_legal": 2101,
+      "optimizer_effective": 2111,
+      "classes": {
+        "Neither": 3732,
+        "F-only": 402,
+        "C-only": 63,
+        "Both": 1699
+      }
+    },
+    {
+      "frame": 2548,
+      "id_source_points": 4676,
+      "raw_nearest_p50_m": 7.235865315180574,
+      "raw_nearest_p95_m": 41.50581614256389,
+      "source_points_raw_near_010m": 711,
+      "source_points_raw_near_030m": 775,
+      "source_points_with_two_mapping_scans_030m": 773,
+      "raw_supported_but_no_15cm_representative_030m": 4,
+      "certified_no_raw_030m_by_cell_bound": 3876,
+      "ndt_legal": 641,
+      "height_chart_legal": 723,
+      "optimizer_effective": 729,
+      "classes": {
+        "Neither": 3933,
+        "F-only": 102,
+        "C-only": 20,
+        "Both": 621
+      }
+    },
+    {
+      "frame": 2557,
+      "id_source_points": 5424,
+      "raw_nearest_p50_m": 4.867634221508107,
+      "raw_nearest_p95_m": 32.793712449569824,
+      "source_points_raw_near_010m": 685,
+      "source_points_raw_near_030m": 777,
+      "source_points_with_two_mapping_scans_030m": 769,
+      "raw_supported_but_no_15cm_representative_030m": 18,
+      "certified_no_raw_030m_by_cell_bound": 4577,
+      "ndt_legal": 625,
+      "height_chart_legal": 708,
+      "optimizer_effective": 729,
+      "classes": {
+        "Neither": 4682,
+        "F-only": 117,
+        "C-only": 34,
+        "Both": 591
+      }
+    },
+    {
+      "frame": 2580,
+      "id_source_points": 5434,
+      "raw_nearest_p50_m": 4.274849299691416,
+      "raw_nearest_p95_m": 35.92472970672555,
+      "source_points_raw_near_010m": 1485,
+      "source_points_raw_near_030m": 1692,
+      "source_points_with_two_mapping_scans_030m": 1682,
+      "raw_supported_but_no_15cm_representative_030m": 16,
+      "certified_no_raw_030m_by_cell_bound": 3668,
+      "ndt_legal": 1358,
+      "height_chart_legal": 1477,
+      "optimizer_effective": 1379,
+      "classes": {
+        "Neither": 3832,
+        "F-only": 244,
+        "C-only": 125,
+        "Both": 1233
+      }
+    },
+    {
+      "frame": 2605,
+      "id_source_points": 5567,
+      "raw_nearest_p50_m": 1.953416739225666,
+      "raw_nearest_p95_m": 4.021550218904158,
+      "source_points_raw_near_010m": 0,
+      "source_points_raw_near_030m": 4,
+      "source_points_with_two_mapping_scans_030m": 2,
+      "raw_supported_but_no_15cm_representative_030m": 4,
+      "certified_no_raw_030m_by_cell_bound": 5475,
+      "ndt_legal": 0,
+      "height_chart_legal": 8,
+      "optimizer_effective": 0,
+      "classes": {
+        "Neither": 5559,
+        "F-only": 8,
+        "C-only": 0,
+        "Both": 0
+      }
+    }
+  ],
+  "focus_neither_attribution": [
+    {
+      "frame": 2524,
+      "neither_points": 3732,
+      "no_direct7_leaf": 3455,
+      "no_qualifying_plane": 0,
+      "normal_distance_fail": 169,
+      "finite_footprint_fail": 108,
+      "raw_near_010m": 28,
+      "raw_near_030m": 128,
+      "raw_two_scans_030m": 125,
+      "raw_near_but_rep_over_030m": 14,
+      "raw_near_and_rep_within_030m": 114,
+      "certified_no_raw_030m_by_centroid_bound": 3523,
+      "exact_no_raw_030m": 3604
+    },
+    {
+      "frame": 2548,
+      "neither_points": 3933,
+      "no_direct7_leaf": 3846,
+      "no_qualifying_plane": 0,
+      "normal_distance_fail": 43,
+      "finite_footprint_fail": 44,
+      "raw_near_010m": 6,
+      "raw_near_030m": 40,
+      "raw_two_scans_030m": 38,
+      "raw_near_but_rep_over_030m": 4,
+      "raw_near_and_rep_within_030m": 36,
+      "certified_no_raw_030m_by_centroid_bound": 3876,
+      "exact_no_raw_030m": 3893
+    },
+    {
+      "frame": 2557,
+      "neither_points": 4682,
+      "no_direct7_leaf": 4437,
+      "no_qualifying_plane": 0,
+      "normal_distance_fail": 85,
+      "finite_footprint_fail": 160,
+      "raw_near_010m": 7,
+      "raw_near_030m": 48,
+      "raw_two_scans_030m": 44,
+      "raw_near_but_rep_over_030m": 14,
+      "raw_near_and_rep_within_030m": 34,
+      "certified_no_raw_030m_by_centroid_bound": 4576,
+      "exact_no_raw_030m": 4634
+    }
+  ],
+  "focus_totals": {
+    "neither_source_points": 12347,
+    "neither_with_raw_near_030m": 216,
+    "fraction_raw_near_030m": 0.017494128128290272,
+    "neither_with_two_distinct_scan_ids_030m": 207,
+    "fraction_two_scan_support": 0.016765206122944847,
+    "raw_near_010m": 41,
+    "no_direct7_leaf": 11738,
+    "no_direct7_leaf_with_raw_near_030m": 0,
+    "normal_distance_fail": 297,
+    "finite_footprint_fail": 312,
+    "no_qualifying_plane": 0,
+    "raw_near_but_nearest_15cm_rep_over_030m": 32,
+    "raw_near_and_nearest_rep_within_030m": 184,
+    "old_c_only": [
+      63,
+      20,
+      34
+    ],
+    "old_fine_effective": [
+      2101,
+      723,
+      708
+    ],
+    "old_c_only_ratios": [
+      0.029985721085197526,
+      0.027662517289073305,
+      0.0480225988700565
+    ],
+    "frames_passing_original_c_only_threshold": 0,
+    "frames_required": 2
+  },
+  "orientation_proxy_qualification": {
+    "two_scan_support_is_only_neighbor_scan_proxy": true,
+    "two_scan_view_angle_median_deg_by_focus_frame": [
+      0.920687615,
+      0.32362495,
+      1.137509375
+    ],
+    "two_scan_origin_baseline_median_by_focus_frame": [
+      0.0720381899,
+      0.00438379394,
+      0.047804421
+    ],
+    "independent_survey_or_measurement_claim": false
+  },
+  "reference_position_counterfactual": [
+    {
+      "frame": 75,
+      "reference_dt_ms": 0.0,
+      "eligible_strict_reference": true,
+      "pred_to_ref_translation_m": 0.4856806221390242,
+      "original_neither": 55.0,
+      "ref_pose_neither_raw_near_010m": 19.0,
+      "ref_pose_neither_raw_near_030m": 51.0,
+      "ref_pose_neither_two_scan_support_030m": 50.0,
+      "all_source_raw_near_030m": 4907.0,
+      "all_source_raw_nearest_p50_m": 0.1456219527189561,
+      "all_source_raw_nearest_p95_m": 0.2792428829162167,
+      "note": null
+    },
+    {
+      "frame": 2524,
+      "reference_dt_ms": 0.0,
+      "eligible_strict_reference": true,
+      "pred_to_ref_translation_m": 0.2981617958997838,
+      "original_neither": 3732.0,
+      "ref_pose_neither_raw_near_010m": 35.0,
+      "ref_pose_neither_raw_near_030m": 138.0,
+      "ref_pose_neither_two_scan_support_030m": 134.0,
+      "all_source_raw_near_030m": 2282.0,
+      "all_source_raw_nearest_p50_m": 4.559590762383785,
+      "all_source_raw_nearest_p95_m": 52.85537909316407,
+      "note": null
+    },
+    {
+      "frame": 2548,
+      "reference_dt_ms": 0.0,
+      "eligible_strict_reference": true,
+      "pred_to_ref_translation_m": 0.5516542526092548,
+      "original_neither": 3933.0,
+      "ref_pose_neither_raw_near_010m": 0.0,
+      "ref_pose_neither_raw_near_030m": 6.0,
+      "ref_pose_neither_two_scan_support_030m": 5.0,
+      "all_source_raw_near_030m": 408.0,
+      "all_source_raw_nearest_p50_m": 7.725035310893428,
+      "all_source_raw_nearest_p95_m": 41.94530366795361,
+      "note": null
+    },
+    {
+      "frame": 2557,
+      "reference_dt_ms": 0.0,
+      "eligible_strict_reference": true,
+      "pred_to_ref_translation_m": 2.145386464419188,
+      "original_neither": 4682.0,
+      "ref_pose_neither_raw_near_010m": 0.0,
+      "ref_pose_neither_raw_near_030m": 1.0,
+      "ref_pose_neither_two_scan_support_030m": 1.0,
+      "all_source_raw_near_030m": 30.0,
+      "all_source_raw_nearest_p50_m": 6.743021812057672,
+      "all_source_raw_nearest_p95_m": 34.91917793618511,
+      "note": null
+    },
+    {
+      "frame": 2580,
+      "reference_dt_ms": 99.825986,
+      "eligible_strict_reference": false,
+      "pred_to_ref_translation_m": null,
+      "original_neither": null,
+      "ref_pose_neither_raw_near_010m": null,
+      "ref_pose_neither_raw_near_030m": null,
+      "ref_pose_neither_two_scan_support_030m": null,
+      "all_source_raw_near_030m": null,
+      "all_source_raw_nearest_p50_m": null,
+      "all_source_raw_nearest_p95_m": null,
+      "note": "outside 60 ms strict association; not evaluated"
+    },
+    {
+      "frame": 2605,
+      "reference_dt_ms": 199.669257,
+      "eligible_strict_reference": false,
+      "pred_to_ref_translation_m": null,
+      "original_neither": null,
+      "ref_pose_neither_raw_near_010m": null,
+      "ref_pose_neither_raw_near_030m": null,
+      "ref_pose_neither_two_scan_support_030m": null,
+      "all_source_raw_near_030m": null,
+      "all_source_raw_nearest_p50_m": null,
+      "all_source_raw_nearest_p95_m": null,
+      "note": "outside 60 ms strict association; not evaluated"
+    }
+  ],
+  "limitations": [
+    "Raw-near distance is measured at the causal F-ID predicted pose and is a geometric proximity statistic, not a surface correspondence or independent physical-visibility truth.",
+    "Reference counterfactual is position-only, strict <=60ms, keeps causal attitude, and is offline only; it cannot identify orientation error.",
+    "A/B/C/D physical root cause cannot be uniquely separated without independent return attitude/visibility ground truth.",
+    "No map rebuild, U optimization, continuous U trajectory, or ROS replay was run because the preregistered U eligibility failed."
+  ],
+  "cross_dataset_eligibility": {
+    "Boreas": "PRIORITY_CONDITIONAL_FULL_ROUTE_MULTISCALE_NDT; independent winter map and spring query; full 8866 history, two severe events; reference shares Applanix IMU hardware.",
+    "FusionPortable_Corridor": "CONDITIONAL_FULL_ROUTE_NDT_MULTISCALE; frozen TLS map and 5726 history; 4404 strict map-related reference pairs; no BIEVR raw echo claims.",
+    "IILABS": "NORMAL_REGRESSION_ONLY; independent DIFF map, OMNI/OptiTrack; previously exposed 677/910 scan runs.",
+    "Newer_College_Short": "CONDITIONAL_SUPPLEMENT; full 15301 historical NDT run, map-derived reference and conditional Base/CSV orientation semantics; not 10Hz."
+  },
+  "github": "PENDING"
+}

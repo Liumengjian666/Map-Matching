@@ -1,0 +1,28 @@
+{
+  "frames": [
+    75,
+    2524,
+    2548,
+    2557,
+    2580,
+    2605
+  ],
+  "focus_frames": [
+    2524,
+    2548,
+    2557
+  ],
+  "same_state_replay_matches_previous_f_trace": true,
+  "pointwise_reason_replay_matches_previous_layer_classes": true,
+  "reference_counterfactual_allowed_frames": [
+    75,
+    2524,
+    2548,
+    2557
+  ],
+  "generated_figures": [
+    "raw_map_coverage_layers.png",
+    "mapping_start_return_views.png",
+    "coverage_loss_attribution.png"
+  ]
+}
