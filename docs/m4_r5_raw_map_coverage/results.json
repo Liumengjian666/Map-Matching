@@ -365,5 +365,15 @@
     "IILABS": "NORMAL_REGRESSION_ONLY; independent DIFF map, OMNI/OptiTrack; previously exposed 677/910 scan runs.",
     "Newer_College_Short": "CONDITIONAL_SUPPLEMENT; full 15301 historical NDT run, map-derived reference and conditional Base/CSV orientation semantics; not 10Hz."
   },
-  "github": "PENDING"
+  "github": {
+    "status": "PASS_READBACK_VERIFIED",
+    "experiment_branch": "research/m4-r5-raw-map-coverage",
+    "experiment_commit": "cc21b064f5a99fa096f64738e9336958b75f20cc",
+    "plan_branch": "research/current-innovation-plan",
+    "plan_commit": "d0af582ccd40860da06e3a8ad2427a0c36b0615c",
+    "raw_map_coverage_blob_sha1": "591528d50a1d99c63c34a427cd299bde38961f66",
+    "raw_map_coverage_rows": 31925,
+    "report_blob_sha1": "7153d247f9e97f8a688680e93bbfcf7cba9878c3",
+    "readback_record": "docs/m4_r5_raw_map_coverage/GITHUB_READBACK.md"
+  }
 }
