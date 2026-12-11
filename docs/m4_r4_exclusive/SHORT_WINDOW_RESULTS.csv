@@ -1,0 +1,3 @@
+dataset,window,frames,f_axis_rmse_m,u_axis_rmse_m,status,reason
+Shield1,0–20 s,200,0.262896,,BLOCKED,Exclusive support admission failed in all three focus frames
+Shield1,252.4–262.4 s,100,4.227756,,BLOCKED,Exclusive support admission failed in all three focus frames

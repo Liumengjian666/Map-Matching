@@ -1,0 +1,11 @@
+frame,pose,input,fine_ms,coarse_ms,scope
+75,seed,4928,8.44572199999959,12.7579779999999,serial_audit_queries_only
+75,reference_position_causal_attitude,4928,7.65513599999955,9.96980699999973,serial_audit_queries_only
+2524,seed,5896,8.36793799999959,9.27317799999985,serial_audit_queries_only
+2524,reference_position_causal_attitude,5896,7.8588149999995,8.40141399999961,serial_audit_queries_only
+2548,seed,4676,6.46561099999967,6.68435399999963,serial_audit_queries_only
+2548,reference_position_causal_attitude,4676,6.28660899999969,6.25040499999966,serial_audit_queries_only
+2557,seed,5424,7.64043599999955,7.66934599999953,serial_audit_queries_only
+2557,reference_position_causal_attitude,5424,7.36283099999956,6.97831399999958,serial_audit_queries_only
+2580,seed,5434,7.61626599999954,8.44620699999963,serial_audit_queries_only
+2605,seed,5567,7.51463899999956,7.99979799999953,serial_audit_queries_only

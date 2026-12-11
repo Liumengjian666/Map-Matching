@@ -1,0 +1,98 @@
+{
+  "task": "M4-R4-EXCLUSIVE-COARSE-SUPPORT-FINE-REGISTRATION",
+  "gates": {
+    "asset_and_classification": "PASS",
+    "exclusive_support": "FAIL",
+    "fixed_state": "BLOCKED",
+    "shield_short": "BLOCKED",
+    "iilabs": "BLOCKED",
+    "production_runtime": "BLOCKED",
+    "full_return": "BLOCKED",
+    "ros1": "BLOCKED"
+  },
+  "focus_frames": [
+    2524,
+    2548,
+    2557
+  ],
+  "focus_qualified": 0,
+  "focus_required": 2,
+  "fine_counts_equal_m2_r2": true,
+  "baseline_pose_and_observations_equal_frozen": true,
+  "coarse_index": {
+    "cloud_points": 601555.0,
+    "grid_leaves": 11078.0,
+    "below_native_min_or_bad": 1544.0,
+    "planar_leaves": 9447.0,
+    "valid_leaf_representatives": 597961.0,
+    "max_mean_delta_m": 0.0,
+    "build_ms": 39.215,
+    "peak_replay_rss_kib": 303716
+  },
+  "seed_counts": [
+    {
+      "frame": 75,
+      "input": 4928,
+      "f_only": 816,
+      "c_only": 67,
+      "both": 3990,
+      "neither": 55,
+      "fine": 4806,
+      "c_only_ratio_fine": 0.0139409071993342
+    },
+    {
+      "frame": 2524,
+      "input": 5896,
+      "f_only": 402,
+      "c_only": 63,
+      "both": 1699,
+      "neither": 3732,
+      "fine": 2101,
+      "c_only_ratio_fine": 0.0299857210851975
+    },
+    {
+      "frame": 2548,
+      "input": 4676,
+      "f_only": 102,
+      "c_only": 20,
+      "both": 621,
+      "neither": 3933,
+      "fine": 723,
+      "c_only_ratio_fine": 0.0276625172890733
+    },
+    {
+      "frame": 2557,
+      "input": 5424,
+      "f_only": 117,
+      "c_only": 34,
+      "both": 591,
+      "neither": 4682,
+      "fine": 708,
+      "c_only_ratio_fine": 0.0480225988700565
+    },
+    {
+      "frame": 2580,
+      "input": 5434,
+      "f_only": 244,
+      "c_only": 125,
+      "both": 1233,
+      "neither": 3832,
+      "fine": 1477,
+      "c_only_ratio_fine": 0.0846310088016249
+    },
+    {
+      "frame": 2605,
+      "input": 5567,
+      "f_only": 8,
+      "c_only": 0,
+      "both": 0,
+      "neither": 5559,
+      "fine": 8,
+      "c_only_ratio_fine": 0.0
+    }
+  ],
+  "reference_baseline_only": {
+    "focus_pair_axial_rmse_m": 1.5310150795364827,
+    "matches": 4
+  }
+}
