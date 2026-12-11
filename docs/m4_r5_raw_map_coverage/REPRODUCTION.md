@@ -44,4 +44,6 @@ python3 research/m4_r5_raw_map_coverage/summarize_and_plot.py
 
 `RAW_MAP_COVERAGE_RECEIPT.json`保存捕获、PCD、源点池哈希、样本数量和精确KD树信息；`analysis_receipt.json`记录同状态一致性检查及输出图。`RAW_MAP_COVERAGE.csv`是最终逐点主表，附最近回波和两条不同扫描支持细节。条件参考位置反事实只记录在 `REFERENCE_POSITION_COUNTERFACTUAL.csv`，不能用于在线运行。
 
+2,624帧原因重放原始轨迹、共同初始状态和输入接收回执分别保存在 `CAUSE_REPLAY_TRACE.csv`、`CAUSE_REPLAY_INITIAL_STATE.txt`、`CAUSE_REPLAY_RECEIPT.csv`。逐点拒绝原因在 `RAW_MAP_COVERAGE.csv` 中，不需保留临时 `run/` 索引文件。
+
 全量Python输出可在重算后与已归档数据对照；所有linux命令均为一行。该验证不是定位算法精度实验，不要从近邻覆盖统计推导位置真值或U的优化性能。

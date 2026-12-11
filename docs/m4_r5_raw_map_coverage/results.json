@@ -221,6 +221,16 @@
       "exact_no_raw_030m": 4634
     }
   ],
+  "same_state_reason_replay": {
+    "test_outputs": 2624,
+    "trace_path": "docs/m4_r5_raw_map_coverage/CAUSE_REPLAY_TRACE.csv",
+    "trace_sha256": "550a1b12ba736e5481adfb1e99277a516bc618a97f4ac58b2c96a9bcff1ba76d",
+    "initial_state_path": "docs/m4_r5_raw_map_coverage/CAUSE_REPLAY_INITIAL_STATE.txt",
+    "initial_state_sha256": "6d63474bec8adf11f856291f1d89c8a08975e7612c371ca75483aa3cf622f18a",
+    "receipt_path": "docs/m4_r5_raw_map_coverage/CAUSE_REPLAY_RECEIPT.csv",
+    "receipt_sha256": "ddf82e5faaafccd5854d61d0c7e9602bfb474b8ca715578ebe5abb14bd52c1ca",
+    "matches_historical_f_id_pose_observation_and_selection_hash": true
+  },
   "focus_totals": {
     "neither_source_points": 12347,
     "neither_with_raw_near_030m": 216,

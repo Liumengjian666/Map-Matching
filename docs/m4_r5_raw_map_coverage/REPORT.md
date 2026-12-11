@@ -22,6 +22,8 @@
 
 去程捕获来自原作者实际积分后的2400个唯一扫描、56,862,207个测距回波；捕获SHA `7609261d2a730c001fe7dddfb0c1eb70c078558114c4001e89f181dfa4e42f37`。作者`point_filter_num=1`、测距范围0.5–200 m；0.1 m只用于匹配采样，地图积分使用距离筛选并去畸变后的整帧点。作者bias就绪帧另有一次同扫描、未去畸变初始化积分，但捕获不记录这次重复调用；它不是独立扫描，不被本轮作为额外支持。冻结BIEVR图未触发1,500,000体素的LRU上限。
 
+同状态原因重放的完整2,624扫描轨迹、输入初始状态及接收回执已归档为 [CAUSE_REPLAY_TRACE.csv](CAUSE_REPLAY_TRACE.csv)、[CAUSE_REPLAY_INITIAL_STATE.txt](CAUSE_REPLAY_INITIAL_STATE.txt) 和 [CAUSE_REPLAY_RECEIPT.csv](CAUSE_REPLAY_RECEIPT.csv)。该探针只增加逐源点拒绝阶段输出；逐帧位姿、地图观测决定及选点哈希与既有F-ID轨迹一致，重放的点级原因表与历史四类标签逐点一致。
+
 0.15 m地图点、1 m Gaussian叶和0.5 m图表均由同一冻结2400帧构建。15 cm→1 m叶重算均值最大偏差0 m。映射/测试扫描严格分离。[捕获与视向合同](MAP_CAPTURE_AND_VIEW_CONTRACT.md) 列出源代码路径、配置、哈希和完整边界。
 
 ## 参考位置敏感性
