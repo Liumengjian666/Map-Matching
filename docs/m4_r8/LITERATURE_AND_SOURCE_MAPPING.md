@@ -1,0 +1,8 @@
+# 成熟机制与实现追溯
+
+- Eckart、Kim、Kautz，[HGMR，ECCV 2018](https://www.ecva.net/papers/eccv_2018/papers_ECCV/papers/Benjamin_Eckart_Fast_and_Accurate_ECCV_2018_paper.pdf)，[DOI](https://doi.org/10.1007/978-3-030-01267-0_43)。§4.1、Algorithm 1 第10行按最小特征值占迹的比率决定是否停止树搜索，经验阈值0.01。§4.2 式4–6由分量后验到固定责任的加权马氏距离，式7以后按分量聚合并分解到轴。原 GPU 软聚类、树递归与完整作者配置未取得可核验源码和许可，作者原版复现 BLOCKED。这里独立适配硬归属两层冻结图，加入全子合法与有限父邻域。阈值、EM、混合分量和尺度自适应均有前例。
+- [probreg 第三方 CPU 实现](https://github.com/neka-nat/probreg/blob/6ffd5969723ab8dfcf6c644039ad399d7f36bdf0/probreg/gmmtree.py#L35-L83)，MIT。build_gmmtree 根据源点生成混合树，expectation_step 调用 gmmtree_reg_estep，M 步用 lstsq。现成入口不接受指定的父子排他规则与 DIRECT7 截断图，未当成作者代码或作为对照运行。
+- Cao 等，[Adaptive and Efficient Mixture-Based Representation for Range Data](https://www.mdpi.com/1424-8220/20/11/3272)，Sensors 2020，DOI 10.3390/s20113272。§3 式6父权重乘条件子权重，Algorithm 1 用责任阈值分区。硬子集下 (N父/N总)(N子/N父)=N子/N总。该题名文献首作者为 Cao。另查 [GIRA3D](https://github.com/gira3d/gira3d-reconstruction/tree/3fee892d989f29799f5e550632896e3f3ddf590e)，BSD-3-Clause，README 指向 Tabib 团队 SOGMM 的建模与重建，非该题名的源码。
+- [HV-LIOM](https://www.mdpi.com/1424-8220/25/24/7558)，Sensors 2025，DOI 10.3390/s25247558。§3.4 在初始重定位时串行使用10、5、3、1 m 概率地图，协方差用中心散布除以 n−1，最少5点。这里不采用该阈值或串行流程。未核验 HV-LIOM、Cao 论文匹配的作者代码、SHA 和许可。
+- 沿用 [R7 原文映射](../m4_r7/E_MATH_AND_SOURCE.md) 中 Smoothed NDT 的邻格矩汇合与边界不连续限制、MRSMap 细子节点排他关联和 MARS 的局部分量责任权重，未合成新回波。[Variable Resolution NDT](https://doi.org/10.3390/machines10121200) §3.2–3.3 按曲率及点数调整采样，未取得核验代码。
+- 实际 NDT-OMP 为 M8 依赖，源于 koide3/ndt_omp 5495fd9214945afcb4b35d5a1da385e405c52bf9，BSD-2-Clause，派生 PCL 头保留 BSD 条款。voxel_grid_covariance_omp.h 第107、211行与 voxel_grid_covariance_omp_impl.hpp 第177、237、329–361行核对原始累加与正则。此处用 Eigen 独立计算等价统计。复现范围是关键机制和本项目公开数据适配，没有移植作者求解器。未凭名称差异主张原创。
