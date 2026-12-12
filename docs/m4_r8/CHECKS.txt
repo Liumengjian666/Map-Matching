@@ -1,0 +1,5 @@
+0 shift 4 hits objective -2.83424 abs_error 0
+0.06 shift 4 hits objective -2.83403 abs_error 0
+-1 shift 4 hits objective -1.2586 abs_error 0
+60 shift 0 hits objective 2.98919 abs_error 0
+coordinate and unit conversion OK (fixed association)
