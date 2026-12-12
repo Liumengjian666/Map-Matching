@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$(realpath "$0")")/../.."
+python3 docs/workflow/resume.py
+exec codex "$@" -m gpt-6.3-astra -c 'model_reasoning_effort="xhigh"'
