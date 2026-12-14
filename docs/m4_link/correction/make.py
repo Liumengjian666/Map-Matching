@@ -29,5 +29,6 @@ Path('correction/observed.cpp').write_text(s)
 for name in ['suite.sh','build.sh','evaluate_link.py']:
  t=Path(name).read_text().replace('../../run','../../run2').replace("parents[1]/'run'","parents[1]/'run2'").replace('python3 generate.py','python3 correction/make.py').replace(' link.cpp',' correction/observed.cpp').replace('Path(__file__).resolve().parent','Path(__file__).resolve().parent.parent')
  if name=='evaluate_link.py':
+  t=t.replace("rows=[];cost", "run=Path(__file__).resolve().parents[3]/'run2'\nrows=[];cost")
   t=t.replace("df.to_csv(","import os;os.chdir('correction')\ndf.to_csv(")
  Path('correction/'+name).write_text(t)

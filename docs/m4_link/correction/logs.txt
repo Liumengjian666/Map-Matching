@@ -1,0 +1,308 @@
+fixed/Boreas/H1.log
+finite_diff 1.01305e-07
+
+fixed/Boreas/H1.time
+	Command being timed: "env LC_ALL=C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LD_LIBRARY_PATH=/opt/ros/noetic/lib LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0 build/causal Boreas.in /media/jian/HIKVISION/M8_Boreas_Full/replay/map.pcd fixed/Boreas/H1 H1 -1"
+	User time (seconds): 5.23
+	System time (seconds): 0.53
+	Percent of CPU this job got: 108%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 809784
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 279185
+	Voluntary context switches: 72
+	Involuntary context switches: 782
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 55368
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+short/Boreas/H1.log
+
+short/Boreas/H1.time
+	Command being timed: "env LC_ALL=C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LD_LIBRARY_PATH=/opt/ros/noetic/lib LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0 build/causal /media/jian/HIKVISION/M8_Boreas_Full/replay /media/jian/HIKVISION/M8_Boreas_Full/replay/map.pcd short/Boreas/H1 H1 100"
+	User time (seconds): 24.20
+	System time (seconds): 0.55
+	Percent of CPU this job got: 310%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 812508
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 283837
+	Voluntary context switches: 1439
+	Involuntary context switches: 3180
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 55576
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+fixed/FusionPortable/H1.log
+finite_diff 2.43409e-09
+
+fixed/FusionPortable/H1.time
+	Command being timed: "env LC_ALL=C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LD_LIBRARY_PATH=/opt/ros/noetic/lib LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0 build/causal FusionPortable.in /home/jian/p64_r3_q11_r5_ws/run/corridor_complete/ndt_map_v015.pcd fixed/FusionPortable/H1 H1 -1"
+	User time (seconds): 0.26
+	System time (seconds): 0.03
+	Percent of CPU this job got: 182%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 62988
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 13429
+	Voluntary context switches: 28
+	Involuntary context switches: 38
+	Swaps: 0
+	File system inputs: 168
+	File system outputs: 808
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+short/FusionPortable/H1.log
+
+short/FusionPortable/H1.time
+	Command being timed: "env LC_ALL=C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LD_LIBRARY_PATH=/opt/ros/noetic/lib LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0 build/causal /home/jian/m8_full_ws/run/fp_complete /home/jian/p64_r3_q11_r5_ws/run/corridor_complete/ndt_map_v015.pcd short/FusionPortable/H1 H1 100"
+	User time (seconds): 9.09
+	System time (seconds): 0.19
+	Percent of CPU this job got: 471%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 72540
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 57475
+	Voluntary context switches: 1422
+	Involuntary context switches: 1264
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 992
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+short/Slippage/H1.log
+Failed to find match for field 'intensity'.
+
+short/Slippage/H1.time
+	Command being timed: "env LC_ALL=C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LD_LIBRARY_PATH=/opt/ros/noetic/lib LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0 build/causal /home/jian/m8_supplement_ws/run/iilabs_v2/full /home/jian/p64_r3_q11_r5_t13_ws/run/iilabs_map/map.pcd short/Slippage/H1 H1 100"
+	User time (seconds): 4.14
+	System time (seconds): 0.02
+	Percent of CPU this job got: 695%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 41240
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 81
+	Minor (reclaiming a frame) page faults: 6392
+	Voluntary context switches: 62
+	Involuntary context switches: 649
+	Swaps: 0
+	File system inputs: 11320
+	File system outputs: 504
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+fixed/east/H1.log
+Failed to find match for field 'intensity'.
+finite_diff 9.93305e-10
+
+fixed/east/H1.time
+	Command being timed: "env LC_ALL=C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LD_LIBRARY_PATH=/opt/ros/noetic/lib LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0 build/causal east.in /home/jian/p64_r3_q11_r5_t13_ws/run/iilabs_map/map.pcd fixed/east/H1 H1 -1"
+	User time (seconds): 0.13
+	System time (seconds): 0.02
+	Percent of CPU this job got: 164%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 40376
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5637
+	Voluntary context switches: 1
+	Involuntary context switches: 19
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 304
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+short/east/H1.log
+Failed to find match for field 'intensity'.
+
+short/east/H1.time
+	Command being timed: "env LC_ALL=C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LD_LIBRARY_PATH=/opt/ros/noetic/lib LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0 build/causal /home/jian/p64_r3_q11_r5_t11_ws/run/assets/east/full /home/jian/p64_r3_q11_r5_t13_ws/run/iilabs_map/map.pcd short/east/H1 H1 100"
+	User time (seconds): 3.17
+	System time (seconds): 0.02
+	Percent of CPU this job got: 676%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.47
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 41328
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6341
+	Voluntary context switches: 1
+	Involuntary context switches: 501
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 504
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+fixed/west/H1.log
+Failed to find match for field 'intensity'.
+finite_diff 9.93305e-10
+
+fixed/west/H1.time
+	Command being timed: "env LC_ALL=C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LD_LIBRARY_PATH=/opt/ros/noetic/lib LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0 build/causal west.in /home/jian/p64_r3_q11_r5_t13_ws/run/iilabs_map/map.pcd fixed/west/H1 H1 -1"
+	User time (seconds): 0.10
+	System time (seconds): 0.01
+	Percent of CPU this job got: 154%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 40212
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5641
+	Voluntary context switches: 1
+	Involuntary context switches: 24
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 304
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+short/west/H1.log
+Failed to find match for field 'intensity'.
+
+short/west/H1.time
+	Command being timed: "env LC_ALL=C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LD_LIBRARY_PATH=/opt/ros/noetic/lib LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0 build/causal /home/jian/p64_r3_q11_r5_t11_ws/run/assets/west/full /home/jian/p64_r3_q11_r5_t13_ws/run/iilabs_map/map.pcd short/west/H1 H1 100"
+	User time (seconds): 3.33
+	System time (seconds): 0.02
+	Percent of CPU this job got: 683%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.49
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 41824
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6519
+	Voluntary context switches: 1
+	Involuntary context switches: 544
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 504
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+fixed/turn/H1.log
+Failed to find match for field 'intensity'.
+finite_diff 9.93305e-10
+
+fixed/turn/H1.time
+	Command being timed: "env LC_ALL=C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LD_LIBRARY_PATH=/opt/ros/noetic/lib LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0 build/causal turn.in /home/jian/p64_r3_q11_r5_t13_ws/run/iilabs_map/map.pcd fixed/turn/H1 H1 -1"
+	User time (seconds): 0.12
+	System time (seconds): 0.01
+	Percent of CPU this job got: 168%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 40096
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5629
+	Voluntary context switches: 1
+	Involuntary context switches: 25
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 312
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+short/turn/H1.log
+Failed to find match for field 'intensity'.
+
+short/turn/H1.time
+	Command being timed: "env LC_ALL=C OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 LD_LIBRARY_PATH=/opt/ros/noetic/lib LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0 build/causal /home/jian/p64_r3_q11_r5_t11_ws/run/assets/turn/full /home/jian/p64_r3_q11_r5_t13_ws/run/iilabs_map/map.pcd short/turn/H1 H1 100"
+	User time (seconds): 3.59
+	System time (seconds): 0.01
+	Percent of CPU this job got: 677%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 41192
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 6358
+	Voluntary context switches: 9
+	Involuntary context switches: 516
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 504
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -4,6 +4,7 @@ from scipy.spatial.transform import Rotation
 out=Path(__file__).resolve().parent.parent
 run=out.parents[1]/'run2'
 exec(Path('../m4_r6/eval.py').read_text().split('def rms')[0])
+run=Path(__file__).resolve().parents[3]/'run2'
 rows=[];cost=[];scans=[];fix=[];logs=[]
 def rms(x):return np.sqrt(np.nanmean(x*x))
 for ds,src in data.items():

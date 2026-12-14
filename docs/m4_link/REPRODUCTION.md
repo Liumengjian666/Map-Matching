@@ -5,3 +5,10 @@
 cd /home/jian/direction_ws/docs/m4_link && bash build.sh && python3 ../m4_r8/prepare.py
 cd /home/jian/direction_ws/docs/m4_link && bash suite.sh fixed && bash suite.sh short && python3 evaluate_link.py
 ```
+
+有限修正仅在首版结果冻结后执行，使用独立 run2 和同一份固定输入。在上级工作树的 docs/m4_link 运行。用 correction/observed.cpp 替换编译核，数据字典不变。离线评价先读取全长参考以满足 IILABS 全长时标核对，然后按前100个扫描取对应条目，不使用后续参考作估计。
+
+```bash
+cd /home/jian/direction_ws/docs/m4_link && mkdir -p ../../run2/build && cp ../../run/*.in ../../run2/ && python3 correction/make.py && bash correction/build.sh
+cd /home/jian/direction_ws/docs/m4_link && bash correction/suite.sh fixed && bash correction/suite.sh short && python3 correction/evaluate_link.py
+```
