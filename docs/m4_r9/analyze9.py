@@ -5,7 +5,7 @@ def run(script,mods):
  for a,b in mods:
   assert a in s,a
   s=s.replace(a,b)
- exec(compile(s,script,'exec'),{})
+ exec(compile(s,script,'exec'),{'__file__':__file__})
 run('analyze',[("a=pd.concat([r6,s])","a=pd.concat([pd.read_csv('../m4_r8/FULL_LOCALIZATION_RESULTS.csv'),s.assign(arm=s.arm+'c')])"),("f=pd.concat(frames);","f=pd.concat(frames);assert len(f)==32358;f.arm+='c';"),("pd.DataFrame(maps).","pd.DataFrame(maps).assign(arm=lambda x:x.arm+'c')."),("pd.DataFrame(runtime).","pd.DataFrame(runtime).assign(arm=lambda x:x.arm+'c')."),("events.append([ds,arm,","events.append([ds,arm+'c',")])
 run('receipts',[('assert a.updates.sum()==len(a)','assert a.updates.isin([0,1]).all()'),("a['arm']=p.parent.name","a['arm']=p.parent.name+'c'")])
 run('plots',[("'H0'","'H0c'"),("'H1'","'H1c'"),("H1 fine","H1c fine")])
