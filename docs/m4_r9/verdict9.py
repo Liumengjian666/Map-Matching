@@ -33,3 +33,8 @@ for ds,g in s.groupby('dataset'):
    if a.loc[y,k]!=0:row[k+'_pct']=100*row[k+'_delta']/a.loc[y,k]
   rows.append(row)
 pd.DataFrame(rows).to_csv('FACTORIAL_COMPARISON.csv',index=False)
+m=pd.DataFrame(rows)
+keys=[k for k in m if k.endswith('_delta')]
+d=m[m.test.eq('H1c') & m.base.eq('H0c')].set_index('dataset')[keys]-m[m.test.eq('H1') & m.base.eq('H0')].set_index('dataset')[keys]
+d['test']='H1c-H0c';d['base']='H1-H0'
+pd.concat([m,d.reset_index()]).to_csv('FACTORIAL_COMPARISON.csv',index=False)

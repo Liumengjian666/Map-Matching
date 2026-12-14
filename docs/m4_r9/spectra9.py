@@ -40,3 +40,10 @@ for i,ds in enumerate(['FusionPortable','east','Boreas']):
       out.append(['DIFF' if ds=='east' else ds,arm+'→'+arm+'c',.5 if fine else 1,name,len(x),int(n[mask].sum()),unit,metric,np.average(x,weights=weights),*q,x.min(),x.max()])
 pd.DataFrame(out,columns='map contrast scale bin leaves points weight metric mean p05 median p95 min max'.split()).to_csv('MAP_COVARIANCE_RECEIPT.csv',index=False)
 fig.savefig('scale.png',dpi=145)
+for ax in axs.flat:
+ for line in ax.lines:
+  line.set_xdata(np.square(line.get_xdata()))
+  line.set_label(line.get_label().replace('σ','λ'))
+ ax.legend(fontsize=7,ncol=3)
+ ax.set(xlim=(1e-8,1),xlabel='Eigenvalue (m²)')
+fig.savefig('eigenvalues.png',dpi=145)
