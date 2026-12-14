@@ -1,0 +1,17 @@
+{
+  "axis": [
+    0.99999986388633,
+    0.0005217540816583519
+  ],
+  "ratio": 282.42752813810597,
+  "angle": 0.8290549235152348,
+  "points": 53809,
+  "scans": 607,
+  "sha256": {
+    "/home/jian/p64_r3_q11_r5_ws/run/corridor_complete/ndt_map_v015.pcd": "11bf09c94d71c10f123f7229c0291229da958ef72718464e981591b3df6ebdbb",
+    "/home/jian/m4_r9_ws/run/full/FusionPortable/H0/trajectory.csv": "f0c69de001bbbdfbc8d3c2f082040f4b88bbce500a2b0873b4630d6458634ce0",
+    "/home/jian/m8_full_ws/run/fp_complete/anchor.tsv": "d448ffdfe19a7df4d88935abfdced7d8bb77d76efdbbca45c017bb0be74a7309",
+    "/home/jian/m8_full_ws/run/fp_complete/imu.tsv": "20cd8c8a8ba09d720b64d99adf9fac3cb3c4dffa2cabd0465399b032b194b56f",
+    "/home/jian/m8_full_ws/run/fp_complete/scans.tsv": "8c7110e67d0308f039ed5a125670716fd2f6f0f8814bbe1d3f6c9292d587af91"
+  }
+}
