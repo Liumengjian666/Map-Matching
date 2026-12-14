@@ -1,0 +1,4 @@
+run/observed_optimizer.cpp: In member function ‘double bievr::ObservedRegistration::linearize(const bievr::Transform&, bievr::Matrix66*, bievr::Vector6*)’:
+run/observed_optimizer.cpp:159:24: error: ‘struct bievr::Accumulator’ has no member named ‘dense’
+  159 |   identity_accumulator.dense.huber_delta = identity_accumulator.huber_delta = config_.huber_delta;
+      |                        ^~~~~

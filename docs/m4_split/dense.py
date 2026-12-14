@@ -4,7 +4,7 @@ def edit(name,*pairs):
  s=p.read_text()
  for a,b in pairs:
   assert a in s,a
-  s=s.replace(a,b)
+  s=s.replace(a,b,1 if a=="identity_accumulator.huber_delta =" else -1)
  p.write_text(s)
 for name in ['trace.hpp','direction.hpp']:
  (Path('run')/name).write_bytes((Path('docs/m2_r2_native')/name).read_bytes())
