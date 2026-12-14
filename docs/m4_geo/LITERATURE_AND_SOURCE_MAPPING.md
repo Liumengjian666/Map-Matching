@@ -1,0 +1,4 @@
+# 成熟依据与边界
+沿用既有原文和源码核验，无新增作者复现。方向分析继承[项目M2-R2](https://github.com/Liumengjian666/Map-Matching/blob/0cabbf8dd72974950a04aecaa540fccec0564e07/docs/m2_r2_native/direction.hpp#L26-L84)及[既有文献表](https://github.com/Liumengjian666/Map-Matching/blob/0cabbf8dd72974950a04aecaa540fccec0564e07/docs/m2_r2_native/LITERATURE_AND_SOURCE_MAPPING.md)中X-ICP点面方向和[DCReg §4.2](https://arxiv.org/html/2509.06285v1)旋转消元。此处改为世界轴平移在前，使用实际父格代表源点，不复现作者约束求解。
+沿用[第53节机制记录](https://github.com/Liumengjian666/Map-Matching/blob/24dba298dfff2ab64c6e255e7747acb54abdc3b6/docs/m4_link/LITERATURE_AND_SOURCE_MAPPING.md)的竞争位置问题。这次比较地图子平面而非源点高斯密度，局部对比为待验证工程假设，未把测试物理轴输入匹配。
+高斯混合沿用[R8来源、版本及许可边界](../m4_r8/LITERATURE_AND_SOURCE_MAPPING.md)、[R9统计](../m4_r9/COVARIANCE_SOURCE_AND_MATH.md)及[走廊基线](../m4_corridor/LITERATURE_AND_SOURCE_MAPPING.md)。HGMR的复杂度与多尺度分配已有前例，不主张原创。
