@@ -42,7 +42,11 @@ def run(mode,k,kind,seed):
   first=int(ix.sum())
   if first<n:
    assert np.array_equal(x.loc[first,cols[:3]],v.loc[first,cols[:3]])
-   assert np.array_equal(pd.read_csv(dst/'desk.csv').iloc[first,:-1],pd.read_csv(g/'desk.csv').iloc[first,:-1])
+   # OpenMP reduction of diagnostic delta_mean has non-deterministic last bits.
+   lhs,rhs=[pd.read_csv(path/'desk.csv',float_precision='round_trip').iloc[[first]] for path in (dst,g)]
+   fields=[c for c in lhs if c not in ('delta_mean','front_ms')]
+   assert lhs[fields].equals(rhs[fields])
+   assert abs(lhs.delta_mean.item()-rhs.delta_mean.item())<=8*np.finfo(float).eps*lhs.delta_mean.item()
  if mode=='smoke':assert x.hits.iloc[0]>=250 and x.valid.sum()>0
  else:
   pre=root/'smoke'/dst.name
