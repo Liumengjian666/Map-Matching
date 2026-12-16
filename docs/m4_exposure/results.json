@@ -1,0 +1,20 @@
+{
+  "east": {
+    "scans": 2390,
+    "sha256": "977898c28b050827cd49e523c2a288f81280fd751d72755dc8f74fbb57b79af8",
+    "blocks": 4,
+    "status": "BLOCKED",
+    "qualified": 400,
+    "nonempty": 89,
+    "eligible": 89
+  },
+  "west": {
+    "scans": 1770,
+    "sha256": "0ee300c12a9a5a576bac493e0d2bed7ff59479793a1a7efe1b1533be6d7905ff",
+    "blocks": 6,
+    "status": "BLOCKED",
+    "qualified": 573,
+    "nonempty": 156,
+    "eligible": 156
+  }
+}

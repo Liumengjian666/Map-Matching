@@ -1,0 +1,2 @@
+east 2390 archive == driver logs; all 12 blocks verified
+west 1770 archive == driver logs; all 12 blocks verified
