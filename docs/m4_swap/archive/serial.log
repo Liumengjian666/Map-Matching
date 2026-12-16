@@ -1,0 +1,102 @@
+../../run/build/causal.cpp: 成功
+../../run/build/causal: 成功
+../../run/build/driver.o: 成功
+../../run/build/mix.o: 成功
+../../run/build/compile: 成功
+../../run/build/link: 成功
+/home/jian/m1_r1_ws/run/m1-build/tracker.o: 成功
+../../run/evaluate_rt.py: 成功
+../../run/evidence.py: 成功
+../../run/execute.py: 成功
+../../run/launch.py: 成功
+../../run/prepare_rt.py: 成功
+../../run/times.py: 成功
+../../run/objects.tsv: 成功
+../../run/14-28/lidar_poses.csv: 成功
+../../run/14-34/lidar_poses.csv: 成功
+../../run/14-38/lidar_poses.csv: 成功
+../../run/14-44/lidar_poses.csv: 成功
+../../run/14-28/T_applanix_dmu.txt: 成功
+../../run/14-28/T_applanix_lidar.txt: 成功
+../../run/14-34/T_applanix_dmu.txt: 成功
+../../run/14-34/T_applanix_lidar.txt: 成功
+../../run/14-38/T_applanix_dmu.txt: 成功
+../../run/14-38/T_applanix_lidar.txt: 成功
+../../run/14-44/T_applanix_dmu.txt: 成功
+../../run/14-44/T_applanix_lidar.txt: 成功
+../../run/14-28/dmu_imu.csv: 成功
+../../run/14-44/dmu_imu.csv: 成功
+/home/jian/m8_full_ws/docs/m8_full/prepare.py: 成功
+/home/jian/m8_full_ws/docs/m8_full/evaluate.py: 成功
+/home/jian/m8_full_ws/docs/m8_full/fetch_ranges.py: 成功
+MAPPED 100 239
+MAPPED 200 239
+MAPPED 239 239
+east verified 239 2744
+MAPPED 100 177
+MAPPED 177 177
+west verified 177 1627
+east 2744 verified
+west 1627 verified
+START /home/jian/m4_swap_ws/run/smoke/east_A
+VERIFIED /home/jian/m4_swap_ws/run/smoke/east_A 20 20 92958
+START /home/jian/m4_swap_ws/run/smoke/west_A
+VERIFIED /home/jian/m4_swap_ws/run/smoke/west_A 20 20 94585
+START /home/jian/m4_swap_ws/run/smoke/east_H0c
+VERIFIED /home/jian/m4_swap_ws/run/smoke/east_H0c 20 20 92971
+START /home/jian/m4_swap_ws/run/smoke/west_H0c
+VERIFIED /home/jian/m4_swap_ws/run/smoke/west_H0c 20 20 94564
+START /home/jian/m4_swap_ws/run/smoke/east_Geo
+VERIFIED /home/jian/m4_swap_ws/run/smoke/east_Geo 20 20 92971
+START /home/jian/m4_swap_ws/run/smoke/west_Geo
+VERIFIED /home/jian/m4_swap_ws/run/smoke/west_Geo 20 20 94564
+START /home/jian/m4_swap_ws/run/smoke/east_Shuffle
+VERIFIED /home/jian/m4_swap_ws/run/smoke/east_Shuffle 20 20 92971
+START /home/jian/m4_swap_ws/run/smoke/west_Shuffle
+VERIFIED /home/jian/m4_swap_ws/run/smoke/west_Shuffle 20 20 94564
+START /home/jian/m4_swap_ws/run/full/east_A
+VERIFIED /home/jian/m4_swap_ws/run/full/east_A 2744 2744 38730
+START /home/jian/m4_swap_ws/run/full/west_A
+VERIFIED /home/jian/m4_swap_ws/run/full/west_A 1627 1627 39131
+START /home/jian/m4_swap_ws/run/full/east_H0c
+VERIFIED /home/jian/m4_swap_ws/run/full/east_H0c 2744 2744 38725
+START /home/jian/m4_swap_ws/run/full/west_H0c
+VERIFIED /home/jian/m4_swap_ws/run/full/west_H0c 1627 1627 39114
+START /home/jian/m4_swap_ws/run/full/east_Geo
+VERIFIED /home/jian/m4_swap_ws/run/full/east_Geo 2744 2744 38725
+START /home/jian/m4_swap_ws/run/full/west_Geo
+VERIFIED /home/jian/m4_swap_ws/run/full/west_Geo 1627 1627 39113
+START /home/jian/m4_swap_ws/run/full/east_Shuffle
+VERIFIED /home/jian/m4_swap_ws/run/full/east_Shuffle 2744 2744 38725
+START /home/jian/m4_swap_ws/run/full/west_Shuffle
+VERIFIED /home/jian/m4_swap_ws/run/full/west_Shuffle 1627 1627 39114
+direction     arm    n  pairs_1s      ate      rpe    along   across  vertical  att_deg  events  duration  updates  fine_frames  gap_frames    rss_mib  process_hz   loop_hz  core_median   core_p95     mean   median      p95  maximum
+     east       A 2744      2734 0.100838 0.057757 0.060700 0.032793  0.073542 0.157148       0         0     2744            0           9 431.726562    8.044562  8.066402   105.744354 216.334361 0.086677 0.093756 0.130667 0.486822
+     east     H0c 2744      2734 0.088253 0.045438 0.051581 0.019918  0.068784 0.072886       0         0     2744            0           9 314.074219   28.432287 28.706653    30.151927  39.981815 0.076285 0.079982 0.111474 0.397252
+     east     Geo 2744      2734 0.094172 0.045356 0.061051 0.020300  0.068768 0.072852       0         0     2744          152           9 366.582031   26.609775 27.014815    32.225775  42.090452 0.079276 0.083315 0.120074 0.419720
+     east Shuffle 2744      2734 0.088307 0.045377 0.051671 0.019923  0.068784 0.072936       0         0     2744          152           9 365.667969   27.095882 27.535006    31.583649  41.188800 0.076297 0.079819 0.111474 0.392385
+     west       A 1627      1617 0.074340 0.052594 0.064096 0.023153  0.029699 0.157027       0         0     1627            0           7 415.253906    7.244957  7.270932   119.353143 250.812399 0.060600 0.045404 0.156142 0.355939
+     west     H0c 1627      1617 0.048660 0.041781 0.035632 0.016198  0.028910 0.107058       0         0     1627            0           7 298.714844   26.606705 26.949401    30.811549  39.554135 0.041780 0.040222 0.078229 0.218226
+     west     Geo 1627      1617 0.048721 0.041850 0.035712 0.016207  0.028909 0.107011       0         0     1627          218           7 350.070312   23.447183 23.934495    35.757605  45.405866 0.041803 0.040292 0.078110 0.224508
+     west Shuffle 1627      1617 0.048729 0.041936 0.035721 0.016209  0.028910 0.107029       0         0     1627          218           7 349.875000   24.528871 25.042704    33.861679  43.098977 0.041802 0.040280 0.078243 0.222017
+east
+gaps [(36.3, 36.563), (94.74, 95.015), (185.08, 185.369), (268.99, 269.285)]
+Geo 438 147 285 30829 844
+Shuffle 438 147 285 34271 1021
+west
+gaps [(36.46, 36.715), (99.63, 99.902), (144.29, 144.588)]
+Geo 425 216 440 25490 575
+Shuffle 425 216 440 26732 633
+   k     arm    points      hits  raw_min  iters  fine_hits  selected  diff  qualified  map_to_sensor_max  median
+east       A 83009.919 81236.027    38730  2.134          0         0     0          0              2.227   1.987
+east     H0c 83009.919 81242.746    38725  2.553          0         0     0          0              2.227   1.987
+east     Geo 83009.919 81242.635    38725  2.550      30829       285   147        438              2.227   1.987
+east Shuffle 83009.919 81242.752    38725  2.552      34271       285   147        438              2.227   1.987
+west       A 88454.961 86873.989    39131  2.176          0         0     0          0              2.142   1.186
+west     H0c 88454.961 86872.494    39114  2.425          0         0     0          0              2.142   1.186
+west     Geo 88454.961 86872.470    39113  2.425      25490       440   216        425              2.142   1.186
+west Shuffle 88454.961 86872.488    39114  2.427      26732       440   216        425              2.142   1.186
+Empty DataFrame
+Columns: []
+Index: []
+VERIFIED
