@@ -1,0 +1,7 @@
+direction,baseline,new_events,noninferior,gain,no_added
+east,A,0,True,True,True
+east,H0c,0,True,False,True
+east,Shuffle,0,True,False,True
+west,A,0,True,True,True
+west,H0c,0,True,False,True
+west,Shuffle,0,True,False,True
