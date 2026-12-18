@@ -73,14 +73,6 @@ s=pd.DataFrame(summ,columns='site arm frames pairs axial transverse ATE RPE mean
 c=pd.DataFrame(timing,columns='site arm metric mean median p95 max RSS_KiB process_s process_hz'.split())
 s.to_csv(OUT/'EXPERIMENT_RESULTS.csv',index=False);c.to_csv(OUT/'RUNTIME_RESULTS.csv',index=False)
 g=pd.concat(frames);g.to_csv(OUT/'TRAJECTORIES.csv.gz',index=False)
-f=RUN/'fixed/shield/X'
-z=choice(f)
-base=pd.read_csv(f/'F.csv').iloc[[0,40,80,119,159,199]]
-b=base[['frame','stamp_ns','match_x','match_y','match_z']].rename(columns=lambda s:s.replace('match_','')).assign(mode='A')
-# Use actual map-frame matches for the driver and map-frame optimizer outputs for shadows.
-fixed=pd.concat([b,z]).merge(base[['stamp_ns','pred_x','pred_y','pred_z']],on='stamp_ns')
-fixed['move']=np.linalg.norm(fixed[['x','y','z']].values-fixed[['pred_x','pred_y','pred_z']].values,axis=1)
-shield_errors(fixed).to_csv(OUT/'FIXED.csv',index=False)
 print(s.iloc[:,:20].round(6).to_string(index=False))
 print(c[c.metric=='core_ms'].round(4).to_string(index=False))
 for arm in 'ABC':
@@ -100,7 +92,7 @@ for arm,label in zip('ABC',['F','Shuffle','Directional']):
  ax[1].plot(v.frame,v.effective,label=label)
  if arm!='A':ax[2].plot(v.frame,v.bad,label=label)
 ax[0].set_yscale('symlog',linthresh=.01)
-for a,title in zip(ax,['Prediction to match (mm)','Effective matches (last linearization)','Support vetoes per scan']):
+for a,title in zip(ax,['Prediction to match (mm)','Effective matches (last linearization)','All trial rejections per scan']):
  a.grid(alpha=.25);a.legend();a.set_ylabel(title)
 ax[2].set_xlabel('Shield1 scan (zero-based)')
 fig.savefig(OUT/'guard.png',dpi=115)

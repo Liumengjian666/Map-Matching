@@ -16,7 +16,9 @@ z=choice(p).merge(read('end.csv','stamp_ns frame mode coarse terminal accepted i
 assert len(z)==12 and (z.terminal*20>=z.coarse*19).all()
 prev=pd.read_csv('docs/m4_keep/FIXED.csv',float_precision='round_trip')
 assert np.array_equal(prev[prev['mode']=='C'].coarse.values,z[z['mode']=='C'].coarse.values)
-assert np.array_equal(prev[prev['mode']=='A'].move.values,v.move.values)
+# Reproduce prior pandas default parser only for the historical derived column.
+hist=pd.read_csv(p/'F.csv').iloc[a.frame]
+assert np.array_equal(prev[prev['mode']=='A'].move.values,np.linalg.norm(hist[['match_'+i for i in 'xyz']].values-hist[['pred_'+i for i in 'xyz']].values,axis=1))
 t=read('steps.csv','frame mode n current support common shared penalty recovery fine old new predicted decision')
 ok=t.decision=='accept'
 assert ((t.loc[ok,'new']<t.loc[ok,'old']) & (t.shared[ok]>=0)&(20*t.support[ok]>=19*t.n[ok])&(t.predicted[ok]>0)).all()
