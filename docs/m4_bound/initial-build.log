@@ -1,0 +1,7 @@
+run/closure_localizer.cpp: In member function ‘virtual void Matcher::computeTransformation(Cloud&, const Matrix4&)’:
+run/closure_localizer.cpp:468:74: error: ‘which’ was not declared in this scope
+  468 |         end<<std::setprecision(17)<<trace_stamp<<','<<frame_number<<','<<which<<','<<k.chosen.size()<<','<<k.terminal<<','<<k.accepted<<','<<k.initial<<','<<k.final_cost<<','<<(fit.translation()-seed.translation()).norm()<<'\n';
+      |                                                                          ^~~~~
+run/closure_localizer.cpp:468:86: error: ‘k’ was not declared in this scope
+  468 |         end<<std::setprecision(17)<<trace_stamp<<','<<frame_number<<','<<which<<','<<k.chosen.size()<<','<<k.terminal<<','<<k.accepted<<','<<k.initial<<','<<k.final_cost<<','<<(fit.translation()-seed.translation()).norm()<<'\n';
+      |                                                                                      ^

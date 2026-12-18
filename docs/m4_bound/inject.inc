@@ -54,12 +54,5 @@
         bievr::LsqRegistration solve(*map,chosen,config);
         const auto fit=solve.computeTransformation(seed);
         final_transformation_=fit.matrix().cast<float>();
-        static std::ofstream end(std::string(std::getenv("SPLIT_DIR"))+"/end.csv");
-        end<<std::setprecision(17)<<trace_stamp<<','<<frame_number<<','<<which<<','<<k.chosen.size()<<','<<k.terminal<<','<<k.accepted<<','<<k.initial<<','<<k.final_cost<<','<<(fit.translation()-seed.translation()).norm()<<'\n';
-        if(mode=='X'){
-          static std::ofstream log(std::string(std::getenv("SPLIT_DIR"))+"/steps.csv");
-          for(const auto& t:k.attempts)
-            log<<std::setprecision(17)<<frame_number<<','<<which<<','<<k.chosen.size()<<','<<t.current<<','<<t.support<<','<<t.common<<','<<t.shared<<','<<t.penalty<<','<<t.recovery<<','<<t.fine_gain()<<','<<t.y0<<','<<t.yi<<','<<t.pred<<','<<t.decision(k.chosen.size())<<'\n';
-        }
         stats.effective=solve.numEffectivePoints();
       }
