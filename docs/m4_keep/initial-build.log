@@ -1,0 +1,120 @@
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:13:18: error: redefinition of ‘constexpr const double m2native::missing’
+   13 | constexpr double missing=std::numeric_limits<double>::quiet_NaN();
+      |                  ^~~~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:13:18: note: ‘constexpr const double m2native::missing’ previously defined here
+   13 | constexpr double missing=std::numeric_limits<double>::quiet_NaN();
+      |                  ^~~~~~~
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:14:18: error: redefinition of ‘constexpr const double m2native::cos20’
+   14 | constexpr double cos20=.9396926207859084;
+      |                  ^~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:14:18: note: ‘constexpr const double m2native::cos20’ previously defined here
+   14 | constexpr double cos20=.9396926207859084;
+      |                  ^~~~~
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:19:8: error: redefinition of ‘struct m2native::Spectrum’
+   19 | struct Spectrum {
+      |        ^~~~~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:19:8: note: previous definition of ‘struct m2native::Spectrum’
+   19 | struct Spectrum {
+      |        ^~~~~~~~
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:26:17: error: redefinition of ‘m2native::Spectrum m2native::spectrum(const Mat&, const Pose&, size_t, bool)’
+   26 | inline Spectrum spectrum(const Mat& H,const Pose& t,size_t count,bool full=false){
+      |                 ^~~~~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:26:17: note: ‘m2native::Spectrum m2native::spectrum(const Mat&, const Pose&, size_t, bool)’ previously defined here
+   26 | inline Spectrum spectrum(const Mat& H,const Pose& t,size_t count,bool full=false){
+      |                 ^~~~~~~~
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:63:8: error: redefinition of ‘struct m2native::Direction’
+   63 | struct Direction {
+      |        ^~~~~~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:63:8: note: previous definition of ‘struct m2native::Direction’
+   63 | struct Direction {
+      |        ^~~~~~~~~
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:70:18: error: redefinition of ‘m2native::Direction m2native::qualify(const bievr::IterationTrace&, size_t)’
+   70 | inline Direction qualify(const bievr::IterationTrace& t,size_t input) {
+      |                  ^~~~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:70:18: note: ‘m2native::Direction m2native::qualify(const bievr::IterationTrace&, size_t)’ previously defined here
+   70 | inline Direction qualify(const bievr::IterationTrace& t,size_t input) {
+      |                  ^~~~~~~
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:86:15: error: redefinition of ‘double m2native::angular(const Pose&, const Pose&)’
+   86 | inline double angular(const Pose& a,const Pose& b){
+      |               ^~~~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:86:15: note: ‘double m2native::angular(const Pose&, const Pose&)’ previously defined here
+   86 | inline double angular(const Pose& a,const Pose& b){
+      |               ^~~~~~~
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:92:22: error: redefinition of ‘std::ostream& m2native::vector(std::ostream&, const Vec&)’
+   92 | inline std::ostream& vector(std::ostream& out,const Vec& p){
+      |                      ^~~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:92:22: note: ‘std::ostream& m2native::vector(std::ostream&, const Vec&)’ previously defined here
+   92 | inline std::ostream& vector(std::ostream& out,const Vec& p){
+      |                      ^~~~~~
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:96:8: error: redefinition of ‘struct m2native::Previous’
+   96 | struct Previous {
+      |        ^~~~~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:96:8: note: previous definition of ‘struct m2native::Previous’
+   96 | struct Previous {
+      |        ^~~~~~~~
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:104:8: error: redefinition of ‘struct m2native::Frame’
+  104 | struct Frame {
+      |        ^~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:104:8: note: previous definition of ‘struct m2native::Frame’
+  104 | struct Frame {
+      |        ^~~~~
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:114:7: error: redefinition of ‘class m2native::Session’
+  114 | class Session {
+      |       ^~~~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:114:7: note: previous definition of ‘class m2native::Session’
+  114 | class Session {
+      |       ^~~~~~~
+In file included from /home/jian/m4_split_ws/docs/m2_r2_native/support_probe.hpp:2,
+                 from run/closure_localizer.cpp:315:
+/home/jian/m4_split_ws/docs/m2_r2_native/direction.hpp:206:17: error: redefinition of ‘uint64_t m2native::hashPoints(const Pointcloud&, const Pointcloud&)’
+  206 | inline uint64_t hashPoints(const bievr::Pointcloud& fine,const bievr::Pointcloud& coarse){
+      |                 ^~~~~~~~~~
+In file included from docs/m4_keep/keep.hpp:2,
+                 from run/closure_localizer.cpp:36:
+run/direction.hpp:206:17: note: ‘uint64_t m2native::hashPoints(const Pointcloud&, const Pointcloud&)’ previously defined here
+  206 | inline uint64_t hashPoints(const bievr::Pointcloud& fine,const bievr::Pointcloud& coarse){
+      |                 ^~~~~~~~~~
