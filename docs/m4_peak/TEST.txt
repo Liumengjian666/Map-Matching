@@ -1,0 +1,4 @@
+../../run/build/old.o: 成功
+finite_diff 2.09874e-10
+enabled=0 hits=1944 fine=1834 trials=2
+enabled=1 hits=1944 fine=0 trials=3
