@@ -1,0 +1,4 @@
+# 已有机制
+- [BIEVR-LIO](https://arxiv.org/html/2604.14421v2) III、VI-C，继承项目已验证的[作者提交](https://github.com/ethz-asl/BIEVR-LIO/tree/ccb78282786c3e191e7bb8a8069f751b42ef759e)，BSD-3-Clause。BIEVR/src/preprocess.cpp 68–165 sampleInformed，src/ls_optimizer.cpp 54–132、160–206，include/bievr_lio/ls_optimizer.h 154–182。沿用此前清零修复及像素差分，本轮修改配准分工，非作者原版。
+- [X-ICP](https://arxiv.org/abs/2211.16335)，T-RO 2024，平移贡献为法向投影，旋转还含力臂。[同团队后续代码](https://github.com/leggedrobotics/perfectlyconstrained/blob/0fbe4175ea205a271f85287abfd8048e5f7dd32a/libpointmatcher/pointmatcher/ICP.cpp#L2071) 0fbe4175ea205a271f85287abfd8048e5f7dd32a，仓顶 MIT，子库按原许可。方向资格继承本项目，未复跑 X-ICP。
+- Magnusson 2009 三维正态分布变换的高斯表示沿用项目已核源码与统计。本轮本地全文副本不完整，不宣称重新核完原文。高斯最小谱法向用于点面残差，未使用其指数奖励。实际项目 [§57](https://github.com/Liumengjian666/Map-Matching/tree/9d50e3ee1ed8f451ccf28dcc259464d5066f029f/docs/m4_split) r4.hpp 42–110。方向投影、图表梯度及点面距离均有前例，组合实测失败，未建立原创性。期刊分区未复核。
