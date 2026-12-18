@@ -1,0 +1,26 @@
+assets verified east
+assets verified west
+START /home/jian/m6_rt_seed_ws/run/smoke/east_A
+VERIFIED /home/jian/m6_rt_seed_ws/run/smoke/east_A 20 20 97086
+PRE east_A 20 equal True triggers 0
+START /home/jian/m6_rt_seed_ws/run/smoke/west_A
+VERIFIED /home/jian/m6_rt_seed_ws/run/smoke/west_A 20 20 95649
+PRE west_A 20 equal True triggers 0
+START /home/jian/m6_rt_seed_ws/run/smoke/east_H0c
+VERIFIED /home/jian/m6_rt_seed_ws/run/smoke/east_H0c 20 20 97097
+PRE east_H0c 20 equal True triggers 0
+START /home/jian/m6_rt_seed_ws/run/smoke/west_H0c
+VERIFIED /home/jian/m6_rt_seed_ws/run/smoke/west_H0c 20 20 95642
+PRE west_H0c 20 equal True triggers 0
+START /home/jian/m6_rt_seed_ws/run/full/east_A
+VERIFIED /home/jian/m6_rt_seed_ws/run/full/east_A 2390 2390 3317
+PRE east_A 901 equal True triggers 66
+START /home/jian/m6_rt_seed_ws/run/full/west_A
+VERIFIED /home/jian/m6_rt_seed_ws/run/full/west_A 1770 1232 0
+PRE west_A 342 equal True triggers 39
+START /home/jian/m6_rt_seed_ws/run/full/east_H0c
+VERIFIED /home/jian/m6_rt_seed_ws/run/full/east_H0c 2390 2384 0
+PRE east_H0c 901 equal True triggers 52
+START /home/jian/m6_rt_seed_ws/run/full/west_H0c
+VERIFIED /home/jian/m6_rt_seed_ws/run/full/west_H0c 1770 1254 0
+PRE west_H0c 342 equal True triggers 44
