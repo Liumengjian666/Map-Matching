@@ -1,0 +1,7 @@
+# 文献、查重与代码
+本阶段复用[上一阶段原文来源及核对记录](../m4_peak/LITERATURE_AND_SOURCE_MAPPING.md)，不重复作者全序列。ICRA为会议，无中科院期刊分区。没有新增期刊分区判断。
+
+- Edwin Olson，ICRA 2009，[Real-Time Correlative Scan Matching](https://april.eecs.umich.edu/media/pdfs/olson2009icra.pdf)，[DOI](https://doi.org/10.1109/ROBOT.2009.5152375)。图1和查表栅格化部分解释多极值及全范围离散搜索。本项目复用上轮三维表，固定朝向后搜索水平位移。Intel室内测试不等于本走廊协议。没有锁定对应作者实现或软件许可。
+- W. Hess、D. Kohler、H. Rapp、D. Andor，ICRA 2016，[Real-Time Loop Closure in 2D LIDAR SLAM](https://doi.org/10.1109/ICRA.2016.7487258)。本阶段核对实际[Cartographer局部轨迹构建代码74–88行](https://github.com/cartographer-project/cartographer/blob/877157a0d91788a7700221d87232d412cb3c1ef4/cartographer/mapping/internal/2d/local_trajectory_builder_2d.cc#L74-L88)，Apache 2.0。启用在线相关匹配后，把改过的初值与原预测平移分别传给Ceres局部求解器。[相关匹配器118–149行](https://github.com/cartographer-project/cartographer/blob/877157a0d91788a7700221d87232d412cb3c1ef4/cartographer/mapping/internal/2d/scan_matching/real_time_correlative_scan_matcher_2d.cc#L118-L149)对候选评分并输出最优位姿。本轮借鉴接口分离，并未复现其二维闭环、先验项和Ceres。前置相关搜索不能登记为自主原创。
+- 多假设沿用[M6既有核对](https://github.com/Liumengjian666/Map-Matching/blob/86ca7ed157c69f6e5d448bb4d77cdf126d295b66/docs/m6_recovery/LITERATURE_AND_SOURCE_MAPPING.md)，Park与Chung §2.2–2.3、Adurthi §2.4及§3–4。原R按单轴候选、三帧运动和最终恢复守卫处理。本轮保留整个水平网格，只给一次原配准一个初值，不维护粒子，不修改原滤波器。第60节 guided.inc 用粗层一次局部优化后换表；上阶段仅换区域。本阶段两张底图分别固定，完全没有换表。
+- 复用第58节 driver.inc 和第51节匹配器，来源及数学定义见[协方差合同](../m4_r9/COVARIANCE_SOURCE_AND_MATH.md)与[高斯联合目标](../m4_r8/OBJECTIVE_AND_ASSOCIATION_CONTRACT.md)。唯一增量是有条件选择初值，奇偶点组共享观测及地图，未独立校准。
