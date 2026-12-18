@@ -1,0 +1,10 @@
+{
+  "support_hypothesis": true,
+  "F_over_Off": {
+    "ax_rmse_m": 0.00253357966103761,
+    "rpe10_ax_rmse_m": 0.00520292793536304,
+    "severity_total_observed_s": 0.025124002644447682,
+    "position_rmse_m": 0.0028976295689774573
+  },
+  "F_new_events": 0
+}
