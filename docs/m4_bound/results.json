@@ -1,0 +1,57 @@
+{
+  "fixed_gate": {
+    "pass_count": 5,
+    "passed": true,
+    "fd_max": 1.2780534519585274e-08
+  },
+  "windows": {
+    "shield": {
+      "accuracy": false,
+      "cost": false,
+      "median_pct": 32.521087650003366,
+      "p95_pct": 23.92359132903612
+    },
+    "east": {
+      "accuracy": true,
+      "cost": false,
+      "median_pct": 16.204417473253606,
+      "p95_pct": 21.39366953028199
+    },
+    "west": {
+      "accuracy": true,
+      "cost": false,
+      "median_pct": 15.522722740207273,
+      "p95_pct": 16.001772401002423
+    },
+    "turn": {
+      "accuracy": true,
+      "cost": false,
+      "median_pct": 6.599002609881421,
+      "p95_pct": 11.205875556510492
+    }
+  },
+  "formal_frames": 2631,
+  "engineering": "PASS",
+  "full": "NOT_RUN",
+  "ros1": "NOT_RUN",
+  "orin": "NOT_RUN",
+  "B": {
+    "active": 116,
+    "active_no_accept": 25,
+    "tiny_under_mm": 63,
+    "active_updates": 116,
+    "min_support": 0.9507042253521126,
+    "first_no_update_frame": 178,
+    "first_over_2m": 7.200506229
+  },
+  "C": {
+    "active": 141,
+    "active_no_accept": 24,
+    "tiny_under_mm": 54,
+    "active_updates": 141,
+    "min_support": 0.95,
+    "first_no_update_frame": 172,
+    "first_over_2m": 7.200506229
+  },
+  "status": "FAIL"
+}
