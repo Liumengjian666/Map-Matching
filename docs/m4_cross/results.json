@@ -1,0 +1,60 @@
+{
+  "metrics": {
+    "H0c": {
+      "updates": 2874,
+      "input_mean": 14335.9422407794,
+      "effective_mean": 13051.72164231037,
+      "fine_frames": 0,
+      "fine_per_hit": 0.0,
+      "iterations": 3.4899095337508697,
+      "median_ms": 3.8796815000000002,
+      "p95_ms": 8.381235399999992,
+      "rss_KiB": 268580,
+      "process_Hz": 170.36158861885002,
+      "last_update_s": 287.30003434400004
+    },
+    "H1c": {
+      "updates": 2874,
+      "input_mean": 14321.2369519833,
+      "effective_mean": 13027.589074460682,
+      "fine_frames": 2874,
+      "fine_per_hit": 0.2722039418993325,
+      "iterations": 3.130132219902575,
+      "median_ms": 4.385721,
+      "p95_ms": 7.707285599999995,
+      "rss_KiB": 268896,
+      "process_Hz": 159.13621262458472,
+      "last_update_s": 287.30003434400004
+    }
+  },
+  "gates": {
+    "H0c_vs_F": {
+      "ratios": {
+        "ax_rmse_m": 69.50332215859754,
+        "rpe10_ax_rmse_m": 13.460751636381193,
+        "position_rmse_m": 12.235144074791101
+      },
+      "uncontained_runs": 3,
+      "passed": false
+    },
+    "H1c_vs_F": {
+      "ratios": {
+        "ax_rmse_m": 56.91894845522693,
+        "rpe10_ax_rmse_m": 12.550944508880407,
+        "position_rmse_m": 10.01939919848892
+      },
+      "uncontained_runs": 3,
+      "passed": false
+    },
+    "H1c_vs_H0c": {
+      "ratios": {
+        "ax_rmse_m": 0.8189385296625864,
+        "rpe10_ax_rmse_m": 0.9324103770667758,
+        "position_rmse_m": 0.8189032460298173
+      },
+      "uncontained_runs": 1,
+      "passed": false
+    },
+    "cost": true
+  }
+}
