@@ -1,0 +1,13 @@
+{
+  "development": "PASS",
+  "formal_frames": 6139,
+  "own_half": true,
+  "vs_A_half": false,
+  "accuracy": false,
+  "cost": false,
+  "wins": 2,
+  "full": "NOT_RUN",
+  "ros1": "NOT_RUN",
+  "orin": "NOT_RUN",
+  "status": "FAIL"
+}
