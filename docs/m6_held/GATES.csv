@@ -1,0 +1,3 @@
+direction,arm,accuracy,cost,duration,no_new,opportunity,ate_delta_pct,rpe_delta_pct,core_delta_pct,p95_delta_pct
+east,A,False,False,False,False,True,703423.4014835577,25927.47935925634,32.37007014877624,94.58767447369453
+west,A,False,False,False,False,True,263144.37633800594,93785.27706387642,-10.096176364552589,66.31263220950134

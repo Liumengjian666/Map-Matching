@@ -1,0 +1,14 @@
+assets verified east
+assets verified west
+START /home/jian/m6_held_ws/run/smoke/east_A
+VERIFIED /home/jian/m6_held_ws/run/smoke/east_A 20 20 97086
+PRE east_A 20 equal True triggers 0
+START /home/jian/m6_held_ws/run/smoke/west_A
+VERIFIED /home/jian/m6_held_ws/run/smoke/west_A 20 20 95649
+PRE west_A 20 equal True triggers 0
+START /home/jian/m6_held_ws/run/full/east_A
+VERIFIED /home/jian/m6_held_ws/run/full/east_A 2390 2390 7838
+PRE east_A 901 equal True triggers 27
+START /home/jian/m6_held_ws/run/full/west_A
+VERIFIED /home/jian/m6_held_ws/run/full/west_A 1770 1423 0
+PRE west_A 487 equal True triggers 24

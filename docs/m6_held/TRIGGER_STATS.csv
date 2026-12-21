@@ -1,0 +1,5 @@
+direction,status,n,worse,matched_worse,fine_both_min,verified_ms,during_error,imu_gap
+east,approved,27,20,18,0,1.97491399012506,24,0
+east,vetoed,14,9,4,0,2.0396930049173534,14,0
+west,approved,24,16,15,0,2.0279585151001815,23,0
+west,vetoed,30,13,13,0,2.027887967415154,27,0
