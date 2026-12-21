@@ -1,0 +1,5 @@
+# 作者原文与代码依据
+复用[第77节文献档案](../m3_tangent_rt/LITERATURE_AND_SOURCE_MAPPING.md)及其历史结果，复核本地全文 m3_r2_ws/run/papers/bievr.txt 189–202行与冻结源码。Pfreundschuh 等 [BIEVR-LIO](https://arxiv.org/abs/2604.14421v2)，2026预印本，未核实期刊分区。III-A 式2和图3给出体素均值、协方差和主平面。附录C给出高度对姿态的导数。表VII的在线建图消融与本阶段的固定地图、同掩码消融任务不同。未重复作者在线里程计。
+- [作者地图](https://github.com/ethz-asl/BIEVR-LIO/blob/ccb78282786c3e191e7bb8a8069f751b42ef759e/BIEVR/src/bievr_map.cpp#L164)，BSD 3-Clause。updateNormal 取最小特征向量作z轴，以当次均值为原点。已有法向变化不超过配置容差时不重置。reprojectImage 第272–277行在原坐标中取(u_min,v_min,0)并保留旋转。因而新原点位于原平面，图表z=0合法。用的是最后一次更新的面，不能解释成对全部最终回波重新拟合。第303–313行融合点的局部z值。
+- 同提交 [ls_optimizer.h](https://github.com/ethz-asl/BIEVR-LIO/blob/ccb78282786c3e191e7bb8a8069f751b42ef759e/BIEVR/include/bievr_lio/ls_optimizer.h#L27) 的 getSubPixelValue、sampleValueAndGradient 都要求中心四角在界内且正权有效和非零。合法不要求四个角都真实观测。使用已平滑的值，梯度邻域可能不足。高度均方根包含噪声、面原点偏移、栅格化和视向差异，不能当真结构复现率。
+- [优化器](https://github.com/ethz-asl/BIEVR-LIO/blob/ccb78282786c3e191e7bb8a8069f751b42ef759e/BIEVR/src/ls_optimizer.cpp#L55)沿用第77节已修复关闭项清零的本地版本。build.sh逐项核对历史对象及源摘要。Boreas同日异趟运动补偿、完整输入合同见[历史复现](../m3_tangent_rt/REPRODUCTION.md)。此处为因果控制实验，不主张新的平面或高度模型。
