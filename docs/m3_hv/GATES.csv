@@ -1,0 +1,3 @@
+direction,accuracy,events,duration,axis,ate_off_change_pct,rpe_off_change_pct,along_off_change_pct,core_median_off_change_pct,core_p95_off_change_pct
+east,True,True,True,True,-0.4618377706995913,-5.59979504579683,-5.3722396550851315,0.8155386907694684,-2.284052114094659
+west,True,True,True,True,-9.788390611035435,-4.7851478650474455,-11.823674342080837,1.6413822697201486,0.976050803927131

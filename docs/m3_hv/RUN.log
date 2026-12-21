@@ -1,0 +1,12 @@
+START /home/jian/m3_hv_ws/run/fixed/east_both
+east matched pools [10275, 10304, 3609, 3611, 11336, 11293] [6963, 6963, 2341, 2341, 6935, 6935]
+START /home/jian/m3_hv_ws/run/fixed/west_both
+west matched pools [9590, 9591, 4123, 4138, 10742, 10743] [6030, 6030, 2527, 2527, 6173, 6173]
+START /home/jian/m3_hv_ws/run/smoke/east_Plane
+END smoke east Plane 20 20 20 6889.0
+START /home/jian/m3_hv_ws/run/smoke/west_Plane
+END smoke west Plane 20 20 20 5220.5
+START /home/jian/m3_hv_ws/run/full/east_Plane
+END full east Plane 2390 2390 2390 4878.5
+START /home/jian/m3_hv_ws/run/full/west_Plane
+END full west Plane 1770 1770 1770 4034.5
