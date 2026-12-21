@@ -1,0 +1,20 @@
+START /home/jian/m4_ha_ws/run/fixed/east_both
+east matched pools [10304, 10304, 3617, 3637, 11293, 11293] [6963, 6963, 2341, 2341, 6935, 6935]
+START /home/jian/m4_ha_ws/run/fixed/west_both
+west matched pools [9591, 9591, 4131, 4135, 10743, 10743] [6030, 6030, 2527, 2527, 6173, 6173]
+START /home/jian/m4_ha_ws/run/smoke/east_Random
+END smoke east Random 20 20 20 6889.0
+START /home/jian/m4_ha_ws/run/smoke/east_Direction
+END smoke east Direction 20 20 20 6889.0
+START /home/jian/m4_ha_ws/run/smoke/west_Random
+END smoke west Random 20 20 20 5220.5
+START /home/jian/m4_ha_ws/run/smoke/west_Direction
+END smoke west Direction 20 20 20 5220.5
+START /home/jian/m4_ha_ws/run/full/east_Random
+END full east Random 2390 2390 2390 4878.0
+START /home/jian/m4_ha_ws/run/full/east_Direction
+END full east Direction 2390 2390 2390 4877.0
+START /home/jian/m4_ha_ws/run/full/west_Random
+END full west Random 1770 1770 1770 4033.0
+START /home/jian/m4_ha_ws/run/full/west_Direction
+END full west Direction 1770 1770 1770 4034.5
