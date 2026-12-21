@@ -1,0 +1,4 @@
+finite_diff 2.97591e-10
+finite_diff 2.14361e-10
+grid result 0.2 0
+disjoint, boundary, full loss, fallback and positive seed OK
