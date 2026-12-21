@@ -1,0 +1,5 @@
+fixed shield 200 {'DEGENERATE_SINGLE': 6}
+/home/jian/m4_st_ws/run/fixed/east
+east 3 {'NORMAL': 2, 'DEGENERATE_SINGLE': 1}
+/home/jian/m4_st_ws/run/fixed/west
+west 3 {'NORMAL': 2, 'DEGENERATE_SINGLE': 1}

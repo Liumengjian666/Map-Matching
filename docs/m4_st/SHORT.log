@@ -1,0 +1,5 @@
+short shield 200 {'DEGENERATE_SINGLE': 200}
+/home/jian/m4_st_ws/run/short/east
+east 200 {'NORMAL': 200}
+/home/jian/m4_st_ws/run/short/west
+west 200 {'NORMAL': 196, 'UNKNOWN': 4}
