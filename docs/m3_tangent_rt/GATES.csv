@@ -1,0 +1,3 @@
+direction,accuracy,events,duration,axis,cost,along_vs_off,along_vs_H0c,median_vs_H0c,p95_vs_H0c
+east,False,False,False,False,False,54165.88980464278,29919.13571927964,49.465704878848314,47.38371366177321
+west,False,False,False,False,False,16123256.635783337,6179937.294387117,1.6311535890993323,23.64481827475

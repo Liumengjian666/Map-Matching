@@ -1,0 +1,20 @@
+START /home/jian/m3_tangent_rt_ws/run/fixed/east_both
+east matched pools [10296, 10275, 3631, 3609, 11267, 11336] [6963, 6963, 2341, 2341, 6935, 6935]
+START /home/jian/m3_tangent_rt_ws/run/fixed/west_both
+west matched pools [9584, 9590, 4119, 4123, 10737, 10742] [6030, 6030, 2527, 2527, 6173, 6173]
+START /home/jian/m3_tangent_rt_ws/run/smoke/east_F
+END smoke east F 20 20 20 6855.5
+START /home/jian/m3_tangent_rt_ws/run/smoke/east_Off
+END smoke east Off 20 20 20 6834.5
+START /home/jian/m3_tangent_rt_ws/run/smoke/west_F
+END smoke west F 20 20 20 5132.0
+START /home/jian/m3_tangent_rt_ws/run/smoke/west_Off
+END smoke west Off 20 20 20 5191.5
+START /home/jian/m3_tangent_rt_ws/run/full/east_F
+END full east F 2390 2324 2324 4683.0
+START /home/jian/m3_tangent_rt_ws/run/full/east_Off
+END full east Off 2390 2390 2390 4894.0
+START /home/jian/m3_tangent_rt_ws/run/full/west_F
+END full west F 1770 475 475 0.0
+START /home/jian/m3_tangent_rt_ws/run/full/west_Off
+END full west Off 1770 1770 1770 4044.0
