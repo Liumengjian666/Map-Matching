@@ -22,3 +22,5 @@
 运行下列命令生成历史P对照和图。灰线只标历史P多向时刻，不用于选段评分。
 
     python3 -B compare.py
+
+    python3 -B feedback.py
