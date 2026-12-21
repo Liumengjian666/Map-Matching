@@ -1,0 +1,5 @@
+full shield 2874 {'DEGENERATE_SINGLE': 2386, 'UNKNOWN': 282, 'NORMAL': 200, 'DEGENERATE_MULTI': 6}
+/home/jian/m4_tproj_ws/run/full/east
+east 2390 {'NORMAL': 1802, 'UNKNOWN': 291, 'DEGENERATE_SINGLE': 289, 'DEGENERATE_MULTI': 8}
+/home/jian/m4_tproj_ws/run/full/west
+west 1770 {'NORMAL': 1332, 'DEGENERATE_SINGLE': 360, 'UNKNOWN': 78}
