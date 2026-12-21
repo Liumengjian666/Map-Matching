@@ -14,3 +14,7 @@ build.sh核对原始对象并编译。固定六个状态用历史H0c矩阵独立
     python3 -B exposure.py
 
 exposure.py只读复核首次非零高度前与Plane逐帧位姿、点序摘要和更新一致，输出全程分配份额及配对图。
+
+    python3 -B attribution.py
+
+PARTITION.csv 按Direction实际资格拆解全程沿轴平方误差和。prefix是no的子集，不重复相加。仅用于事后解释。
