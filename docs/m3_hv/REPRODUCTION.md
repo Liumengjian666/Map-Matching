@@ -9,3 +9,7 @@
     python3 -B score.py
 
 launch.py 校验地图哈希、时标、IMU、锚点、初始状态及支持。按固定、20帧冒烟、东全程、西全程顺序执行。桥参数H0c沿用历史驱动名，链接对象为高度图适配器。固定重放用历史H0c完整矩阵重建，0和1分别为Off和Plane。正式只跑Plane。score.py只离线读取参考，A和H0c来自 ../m4_deskew/archive，Off来自 ../m3_tangent_rt/archive。新轨迹和全矩阵在archive，进程报告在RECEIPTS.txt.gz。过程计时不跨臂并行，历史成本有跨批限制。
+
+描述性附图按完整时间顺序等帧四分，仅作事后解释，不改变验收。
+
+    python3 -B paired.py
