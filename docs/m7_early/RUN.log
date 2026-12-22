@@ -1,0 +1,39 @@
+../../run/build/causal.cpp: 成功
+../../run/build/driver.o: 成功
+../../run/build/link: 成功
+../../run/build/mix.o: 成功
+../../run/build/causal: 成功
+../../run/build/compile: 成功
+../../run/build/motion.hpp: 成功
+START /home/jian/m7_early_ws/run/fixed/east_H7
+PASS fixed east_H7 3
+START /home/jian/m7_early_ws/run/fixed/west_H7
+PASS fixed west_H7 3
+START /home/jian/m7_early_ws/run/smoke/east_H7
+PASS smoke east_H7 20
+START /home/jian/m7_early_ws/run/smoke/west_H7
+PASS smoke west_H7 20
+START /home/jian/m7_early_ws/run/smoke/east_H19
+PASS smoke east_H19 20
+START /home/jian/m7_early_ws/run/smoke/west_H19
+PASS smoke west_H19 20
+START /home/jian/m7_early_ws/run/smoke/east_H31
+PASS smoke east_H31 20
+START /home/jian/m7_early_ws/run/smoke/west_H31
+PASS smoke west_H31 20
+START /home/jian/m7_early_ws/run/full/east_Full
+PASS full east_Full 2390
+START /home/jian/m7_early_ws/run/full/west_Full
+PASS full west_Full 1770
+START /home/jian/m7_early_ws/run/full/east_H7
+PASS full east_H7 2390
+START /home/jian/m7_early_ws/run/full/west_H7
+PASS full west_H7 1770
+START /home/jian/m7_early_ws/run/full/east_H19
+PASS full east_H19 2390
+START /home/jian/m7_early_ws/run/full/west_H19
+PASS full west_H19 1770
+START /home/jian/m7_early_ws/run/full/east_H31
+PASS full east_H31 2390
+START /home/jian/m7_early_ws/run/full/west_H31
+PASS full west_H31 1770

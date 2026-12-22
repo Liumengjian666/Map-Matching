@@ -1,0 +1,14 @@
+/home/jian/m4_balance_ws/run/build/causal.cpp: 成功
+/home/jian/m4_balance_ws/run/build/driver.o: 成功
+/home/jian/m4_balance_ws/run/build/link: 成功
+/home/jian/m4_balance_ws/run/build/kernel.cpp: 成功
+/home/jian/m4_balance_ws/run/build/mix.o: 成功
+/home/jian/m4_balance_ws/run/build/causal: 成功
+/home/jian/m4_deskew_ws/run/build/causal.cpp: 成功
+/home/jian/m4_deskew_ws/run/build/causal: 成功
+/home/jian/m4_deskew_ws/run/build/driver.o: 成功
+/home/jian/m4_deskew_ws/run/build/mix.o: 成功
+/home/jian/m4_deskew_ws/run/build/compile: 成功
+/home/jian/m4_deskew_ws/run/build/link: 成功
+/home/jian/m1_r1_ws/run/m1-build/tracker.o: 成功
+floor 802 cases and reference quota+ordering 63 cases PASS
