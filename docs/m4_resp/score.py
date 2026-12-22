@@ -17,6 +17,7 @@ for j,k in enumerate(pairs):
   name=k+'_'+arm
   folder=root/'full'/name
   if arm!='Linear' and not folder.exists():folder.symlink_to(old/name)
+  if arm!="Linear" and not folder.with_suffix(".time").exists():folder.with_suffix(".time").symlink_to(old/(name+".time"))
   measure(k,arm,ax)
   f=pd.read_csv(dst/(name+'.csv.gz'))
   assert np.array_equal(f.stamp,t)

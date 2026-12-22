@@ -1,0 +1,16 @@
+START /home/jian/m4_resp_ws/run/fixed/east_Full
+PASS /home/jian/m4_resp_ws/run/fixed/east_Full
+START /home/jian/m4_resp_ws/run/fixed/west_Full
+PASS /home/jian/m4_resp_ws/run/fixed/west_Full
+START /home/jian/m4_resp_ws/run/fixed/east_Linear
+PASS /home/jian/m4_resp_ws/run/fixed/east_Linear
+START /home/jian/m4_resp_ws/run/fixed/west_Linear
+PASS /home/jian/m4_resp_ws/run/fixed/west_Linear
+START /home/jian/m4_resp_ws/run/smoke/east_Linear
+PASS /home/jian/m4_resp_ws/run/smoke/east_Linear
+START /home/jian/m4_resp_ws/run/smoke/west_Linear
+PASS /home/jian/m4_resp_ws/run/smoke/west_Linear
+START /home/jian/m4_resp_ws/run/full/east_Linear
+PASS /home/jian/m4_resp_ws/run/full/east_Linear
+START /home/jian/m4_resp_ws/run/full/west_Linear
+PASS /home/jian/m4_resp_ws/run/full/west_Linear
