@@ -1,0 +1,6 @@
+# 成熟机制与实际调用
+沿用[已读原文、作者和许可记录](../m3_tangent_rt/LITERATURE_AND_SOURCE_MAPPING.md)中的BIEVR-LIO第三节及作者版本 ccb78282786c3e191e7bb8a8069f751b42ef759e，BSD-3-Clause。build.sh 从[preprocess.cpp](https://github.com/ethz-asl/BIEVR-LIO/blob/ccb78282786c3e191e7bb8a8069f751b42ef759e/BIEVR/src/preprocess.cpp#L68-L166)抽取原排序、查表及密集下标逻辑。点数大于300，按先验世界坐标0.5米格哈希，按哈希和原下标排序。格内仅有一点或无观测则得分零，其余用 mean_img_dist_。平分沿用原排序。前300格全保留，余格一个基础点。每格首点集合记B，密集格额外点记D，ID数为 |B|+|D|。随机保留B并从全体非B中无放回选 |D| 个。严格同额针对同一预测状态，分支独立递推后预算可不同。固定状态检查每一源坐标唯一，依次按三维双精度字节复核历史指纹及数量，验证锚点包含与无重复。指纹具碰撞理论可能。固定帧用历史预测回放，不进入连续路径。
+
+[历史七臂](https://github.com/Liumengjian666/Map-Matching/blob/45b1835faeb004f5b09a622e2270be335bc5097e/docs/m8_full/r3_sampling_comparison/REPORT.md)的RMS作者机制适配、旧M1全点信息统计和第65–66节半数预算都未固定此目标、此源池及相同锚点。这里只迁移成熟选点，无新评分。源点先按第64节运动补偿，输入不含测试参考。adapter.cpp 的 build8 调原build9加载统一粗图，Compact使用原hashIndex。align8 在原求解前调用select83，按选中下标复制原浮点坐标，align9仅调用一次。build9/align9为第64节原对象更名。主驱动 causal.cpp:197、352–371根据终点支撑≥250与旋转行列式误差<0.001决定地图校正，UKF不改。固定驱动复用OMIT_TANGENT环境位区分两次调用，仅标记随机臂。
+
+[原匹配核](../m4_r8/mix.cpp#L111-L180)与[总体协方差修正](../m4_r9/COVARIANCE_SOURCE_AND_MATH.md)保持。每个选中点累加 −log[0.55+0.45 V Σ π_j φ_j(Tp)]，只查1米父格和六面邻域。未做逆抽样概率补偿，每个选中点在目标中仍贡献一项。改变分布就会改变各表面的相对影响。高度属性仅影响输入保留，匹配目标看不到实际像素高度，也未直接测量弱方向。
