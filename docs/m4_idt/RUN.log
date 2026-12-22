@@ -1,0 +1,36 @@
+../../run/build/driver.o: 成功
+../../run/build/adapter.o: 成功
+../../run/build/mix.o: 成功
+../../run/build/causal: 成功
+../../run/build/select.h: 成功
+../../run/build/structs.h: 成功
+../../run/fixedbuild/driver.o: 成功
+../../run/fixedbuild/causal: 成功
+START /home/jian/m4_idt_ws/run/fixed/east_both
+FIXED east PASS
+START /home/jian/m4_idt_ws/run/fixed/west_both
+FIXED west PASS
+START /home/jian/m4_idt_ws/run/smoke/east_Full
+END smoke east Full 20 20 99012.5
+START /home/jian/m4_idt_ws/run/smoke/east_ID
+END smoke east ID 20 20 18705.35
+START /home/jian/m4_idt_ws/run/smoke/east_Random
+END smoke east Random 20 20 18701.85
+START /home/jian/m4_idt_ws/run/smoke/west_Full
+END smoke west Full 20 20 98333.85
+START /home/jian/m4_idt_ws/run/smoke/west_ID
+END smoke west ID 20 20 20895.0
+START /home/jian/m4_idt_ws/run/smoke/west_Random
+END smoke west Random 20 20 20886.95
+START /home/jian/m4_idt_ws/run/full/east_Full
+END full east Full 2390 2390 81031.93054393305
+START /home/jian/m4_idt_ws/run/full/east_ID
+END full east ID 2390 2390 16414.585355648534
+START /home/jian/m4_idt_ws/run/full/east_Random
+END full east Random 2390 1607 17328.55230125523
+START /home/jian/m4_idt_ws/run/full/west_Full
+END full west Full 1770 1770 87037.16271186441
+START /home/jian/m4_idt_ws/run/full/west_ID
+END full west ID 1770 1475 16740.60451977401
+START /home/jian/m4_idt_ws/run/full/west_Random
+END full west Random 1770 1185 17330.80903954802
