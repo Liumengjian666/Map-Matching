@@ -1,0 +1,20 @@
+../../run/build/driver.o: 成功
+../../run/build/adapter.o: 成功
+../../run/build/mix.o: 成功
+../../run/build/causal: 成功
+../../run/build/select.h: 成功
+../../run/build/structs.h: 成功
+../../run/fixedbuild/driver.o: 成功
+../../run/fixedbuild/causal: 成功
+START /home/jian/m4_mass_ws/run/fixed/east_both
+FIXED east PASS
+START /home/jian/m4_mass_ws/run/fixed/west_both
+FIXED west PASS
+START /home/jian/m4_mass_ws/run/smoke/east_Mass
+END smoke east Mass 20 20 18703.5
+START /home/jian/m4_mass_ws/run/smoke/west_Mass
+END smoke west Mass 20 20 20862.75
+START /home/jian/m4_mass_ws/run/full/east_Mass
+END full east Mass 2390 1484 17574.142677824268
+START /home/jian/m4_mass_ws/run/full/west_Mass
+END full west Mass 1770 969 18917.09661016949
