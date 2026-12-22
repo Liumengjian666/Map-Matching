@@ -1,0 +1,12 @@
+START /home/jian/m4_ga_ws/run/fixed/east_both
+east [{'frame': 0, 'expected': 'Plane', 'matrix_diff': 0.0, 'nonzero': 0}, {'frame': 1195, 'expected': 'Off', 'matrix_diff': 0.0, 'nonzero': 3546}, {'frame': 2389, 'expected': 'Plane', 'matrix_diff': 0.0, 'nonzero': 0}]
+START /home/jian/m4_ga_ws/run/fixed/west_both
+west [{'frame': 0, 'expected': 'Plane', 'matrix_diff': 0.0, 'nonzero': 0}, {'frame': 885, 'expected': 'Off', 'matrix_diff': 0.0, 'nonzero': 3898}, {'frame': 1769, 'expected': 'Plane', 'matrix_diff': 0.0, 'nonzero': 0}]
+START /home/jian/m4_ga_ws/run/smoke/east_GateAll
+END smoke east GateAll 20 20 20 6889.0
+START /home/jian/m4_ga_ws/run/smoke/west_GateAll
+END smoke west GateAll 20 20 20 5220.5
+START /home/jian/m4_ga_ws/run/full/east_GateAll
+END full east GateAll 2390 2390 2390 4876.5
+START /home/jian/m4_ga_ws/run/full/west_GateAll
+END full west GateAll 1770 1770 1770 4034.5
