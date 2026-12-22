@@ -1,0 +1,6 @@
+# 分箱排序与匹配接口
+- 本机 libpcl-dev 1.10.0+dfsg-5ubuntu1，BSD，filters/impl/voxel_grid.hpp 第328–342、398–415行，摘要 c731433d65aae43673f698ba31beb7e311c805c812cb7f31a28834779fc892e6。[PCL 1.10源码入口](https://github.com/PointCloudLibrary/pcl/blob/pcl-1.10.0/filters/include/pcl/filters/impl/voxel_grid.hpp)。原理是向下取整、线性格号、按键排序并分组求质心。本项目继承原始点时和既有804进制编码，不改变PCL安装。
+- Sedgewick与Wayne [Algorithms 第四版5.1及LSD.java](https://github.com/kevin-wayne/algs4/blob/7bb62c32f03fec900f0cc796a548ab992feffe4e/src/main/java/edu/princeton/cs/algs4/LSD.java#L90-L130)，GPL-3.0-or-later。读到的文件摘要65e795b8415ba6cd33620b678d35906a3fd93a545236a545de3f456495105eee。整数例程逐字节计数、前缀定位、稳定散布、交换缓冲，并处理有符号高位。本轮独立实现无符号双趟，不复制Java源码。该方法为成熟计算机制，不主张原创。
+- [第85节补偿与分层合同](../m7_early/MATH_AND_SOURCE.md)沿用。804³<2³⁰。对每个点，按原有单精度乘10、floor及偏置401生成非负坐标a,b,c，键K=a+804(b+804c)。radix.hpp 中低位 K mod 32768，高位 floor(K/32768)。一次遍历构建两个直方图，各自排他前缀和得起点。从输入到临时缓冲按低位前向稳定散布，再从缓冲到原数组按高位同法。高位相同者保持低位顺序，整键相同者保持输入序。时间O(N+32768)，工作区含两个32768项unsigned数组、峰值N个8字节键及编号，另有原有桶与临时数组。复用可变工作区只适用于本次串行扫描调用，不支持同一进程并发进入。
+- instrument.py对两版early85分段计时，radix.py只替换新路径排序和临时空间分配，并增加工程对照。原始成员逐点检查键、唯一性、排序及界限，再对原算法所有键和选中下标。历史std::sort可能改变等键顺序，组内求和顺序不同会改变浮点舍入。用同一扫描同一实际预测下的旧算法补偿后坐标检查最大绝对差。固定与短窗包含额外核验，front_ms不用于性能结论。完整段不重复旧算法，group_ok、max_xyz占位不作逐帧精度声明。逐帧核对选中编号摘要和数量，哈希仍有理论碰撞可能。历史矩阵摘要仅供对照，不要求半采样逐位相同。
+- 仍按原点时计算被选格每个回波。H0c沿用冻结1米高斯、原始离群项、同一优化内核、250实际点终检与一次滤波校正。时标、地图、观测和滤波参数未变。
