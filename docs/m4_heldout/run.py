@@ -27,7 +27,7 @@ def run(mode,k,seed,arm):
   with out.with_suffix('.log').open('xb') as log:
    subprocess.run(['/usr/bin/time','-v','-o',out.with_suffix('.time'),exe,d,d/'map.pcd','H0c' if full else 'H1c','0',out],env=env,cwd=cfg,stdout=log,stderr=subprocess.STDOUT,check=True)
  assert 'Exit status: 0' in out.with_suffix('.time').read_text()
- a=pd.read_csv(out/'frames.csv',usecols=range(9)) if mode=='fixed' else pd.read_csv(out/'frames.csv');hist=pd.read_csv(ref/'frames.csv')
+ a=pd.read_csv(out/'frames.csv',skiprows=1,names='window frame stamp imu points valid iter hits fine'.split()+list(range(32))) if mode=='fixed' else pd.read_csv(out/'frames.csv');hist=pd.read_csv(ref/'frames.csv')
  b=pd.read_csv(out/'desk.csv')
  ii=[0,n//2,n-1] if mode=='fixed' else np.arange(n)
  assert np.array_equal(a.frame,ii) and np.array_equal(b.timestamp,ts[ii])

@@ -1,0 +1,17 @@
+../../run/build/causal.cpp: 成功
+../../run/build/driver.o: 成功
+../../run/build/link: 成功
+../../run/build/kernel.cpp: 成功
+../../run/build/mix.o: 成功
+../../run/build/causal: 成功
+../../run/build/compile: 成功
+../../run/build/balance.hpp: 成功
+../../run/build/motion.hpp: 成功
+../../run/build/radix.hpp: 成功
+START /home/jian/m4_heldout_ws/run/fixed/east_D7
+Traceback (most recent call last):
+  File "run.py", line 66, in <module>
+    for k in pairs:run(mode,k,seed,arm)
+  File "run.py", line 33, in run
+    assert np.array_equal(a.frame,ii) and np.array_equal(b.timestamp,ts[ii])
+AssertionError
