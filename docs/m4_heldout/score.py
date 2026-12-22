@@ -81,6 +81,7 @@ fig.savefig('cost.png',dpi=125)
 with gzip.open('RECEIPTS.txt.gz','wb') as out:
  for mode in ['fixed','smoke','full']:
   for file in sorted((root/mode).rglob('*')):
+   if file.name=='grid.csv':out.write((str(file.relative_to(root))+' sha256 '+hashlib.sha256(file.read_bytes()).hexdigest()+'\n').encode());continue
    if file.name=='zero' and mode=='full':
     (dst/(file.parent.name+'_matrices.gz')).write_bytes(gzip.compress(file.read_bytes(),mtime=0));continue
    if file.is_file() and (mode!='full' or file.suffix!='.csv'):out.write(str(file.relative_to(root)).encode()+b'\n'+file.read_bytes()+b'\n')

@@ -1,0 +1,53 @@
+../../run/build/causal.cpp: 成功
+../../run/build/driver.o: 成功
+../../run/build/link: 成功
+../../run/build/kernel.cpp: 成功
+../../run/build/mix.o: 成功
+../../run/build/causal: 成功
+../../run/build/compile: 成功
+../../run/build/balance.hpp: 成功
+../../run/build/motion.hpp: 成功
+../../run/build/radix.hpp: 成功
+PASS fixed east_D7 3
+START /home/jian/m4_heldout_ws/run/fixed/west_D7
+PASS fixed west_D7 3
+START /home/jian/m4_heldout_ws/run/fixed/east_S7
+PASS fixed east_S7 3
+START /home/jian/m4_heldout_ws/run/fixed/west_S7
+PASS fixed west_S7 3
+START /home/jian/m4_heldout_ws/run/smoke/east_D7
+PASS smoke east_D7 20
+START /home/jian/m4_heldout_ws/run/smoke/west_D7
+PASS smoke west_D7 20
+START /home/jian/m4_heldout_ws/run/smoke/east_S7
+PASS smoke east_S7 20
+START /home/jian/m4_heldout_ws/run/smoke/west_S7
+PASS smoke west_S7 20
+START /home/jian/m4_heldout_ws/run/full/east_Full
+PASS full east_Full 2390
+START /home/jian/m4_heldout_ws/run/full/west_Full
+PASS full west_Full 1770
+START /home/jian/m4_heldout_ws/run/full/east_D7
+PASS full east_D7 2390
+START /home/jian/m4_heldout_ws/run/full/west_D7
+PASS full west_D7 1770
+START /home/jian/m4_heldout_ws/run/full/east_S7
+PASS full east_S7 2390
+START /home/jian/m4_heldout_ws/run/full/west_S7
+PASS full west_S7 1770
+START /home/jian/m4_heldout_ws/run/full/east_D19
+PASS full east_D19 2390
+START /home/jian/m4_heldout_ws/run/full/west_D19
+PASS full west_D19 1770
+START /home/jian/m4_heldout_ws/run/full/east_S19
+PASS full east_S19 2390
+START /home/jian/m4_heldout_ws/run/full/west_S19
+PASS full west_S19 1770
+START /home/jian/m4_heldout_ws/run/full/east_D31
+PASS full east_D31 2390
+START /home/jian/m4_heldout_ws/run/full/west_D31
+PASS full west_D31 1770
+START /home/jian/m4_heldout_ws/run/full/east_S31
+PASS full east_S31 2390
+START /home/jian/m4_heldout_ws/run/full/west_S31
+PASS full west_S31 1770
