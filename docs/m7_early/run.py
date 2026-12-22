@@ -1,0 +1,50 @@
+from pathlib import Path
+import os,subprocess,json
+import numpy as np,pandas as pd
+root=Path('../../run').resolve()
+old=Path.home()/'m4_deskew_ws/run'
+balance=Path.home()/'m4_balance_ws/run'
+pairs=['east','west']
+for k in pairs:
+ for key in [k,json.loads((old/k/'contract.json').read_text())['query']]:
+  if not (root/key).exists():(root/key).symlink_to(old/key)
+  assert (root/key).resolve()==(old/key).resolve()
+def run(mode,k,seed):
+ full=seed==0
+ name=k+'_'+('Full' if full else 'H'+str(seed))
+ d=root/k;out=root/mode/name;out.parent.mkdir(exist_ok=True)
+ ts=np.loadtxt(d/'scans.tsv',dtype='int64',usecols=0)
+ n=20 if mode=='smoke' else len(ts)
+ ref=(old if full else balance)/('smoke' if mode=='smoke' else 'full')/(k+'_H0c' if full else name)
+ cfg=old/('smoke' if mode=='smoke' else 'full')/(k+'-input')
+ env=dict(os.environ,LC_ALL='C',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',LD_LIBRARY_PATH='/opt/ros/noetic/lib',LD_PRELOAD='/usr/lib/x86_64-linux-gnu/libusb-1.0.so.0',POINT_SEED=str(seed))
+ for key in ['R9_AUDIT','R9_LEGACY','R9_SEED_ONLY','GEOMETRY','REPLAY85']:env.pop(key,None)
+ if mode=='fixed':env['REPLAY85']=str(ref/'zero')
+ exe=(old if full else root)/'build/causal'
+ if not out.exists():
+  print('START',out,flush=True)
+  with out.with_suffix('.log').open('xb') as log:
+   subprocess.run(['/usr/bin/time','-v','-o',out.with_suffix('.time'),exe,d,d/'map.pcd','H0c','0',out],env=env,cwd=cfg,stdout=log,stderr=subprocess.STDOUT,check=True)
+ assert 'Exit status: 0' in out.with_suffix('.time').read_text()
+ a=pd.read_csv(out/'frames.csv');hist=pd.read_csv(ref/'frames.csv')
+ b=pd.read_csv(out/'desk.csv')
+ ii=[0,n//2,n-1] if mode=='fixed' else np.arange(n)
+ assert np.array_equal(a.frame,ii) and np.array_equal(b.timestamp,ts[ii])
+ assert (out/'states').read_bytes()==(ref/'states').read_bytes()
+ cols='frame stamp imu valid iter hits'.split()
+ if mode!='fixed':
+  cols+='fine px py pz mx my mz x y z qx qy qz qw'.split()
+  assert (out/'zero').read_bytes()==(ref/'zero').read_bytes()
+ for col in cols:assert np.array_equal(a[col],hist[col].iloc[ii]),col
+ if not full:
+  pick=pd.read_csv(ref/'budget.csv').iloc[ii]
+  assert np.array_equal(b.id_hash,pick.id_hash) and np.array_equal(b.source,pick.source)
+  assert np.array_equal(a.points,pick.used) and (a.points==b.source//2).all()
+  assert (b.compensated<=b.raw_count).all() and (b.compensated>=a.points).all()
+  if mode=='fixed':a.iloc[:,:8].join(b).to_csv(k+'_fixed.csv',index=False)
+ assert (a.hits>=250).all() and a.valid.all()
+ print('PASS',mode,name,len(a),flush=True)
+for k in pairs:run('fixed',k,7)
+for mode in ['smoke','full']:
+ for seed in ([7,19,31] if mode=='smoke' else [0,7,19,31]):
+  for k in pairs:run(mode,k,seed)
