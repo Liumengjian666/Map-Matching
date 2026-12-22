@@ -26,8 +26,8 @@ for i,k in enumerate(pairs):
    rows[k,arm]=rec
    f=pd.read_csv(past/(name+'.csv.gz'))
    assert abs(rms(f.error_m)-rec['ate'])<1e-8
-  elif arm=='Off':
-   src=Path('../m3_tangent_rt')
+  elif arm!='GateAll':
+   src=Path('../m3_tangent_rt' if arm=='Off' else '../m3_hv' if arm=='Plane' else '../m4_ha')
    rec=pd.read_csv(src/'EXPERIMENT_RESULTS.csv').set_index(['direction','arm']).loc[k,arm].to_dict()
    rec.update(direction=k,arm=arm)
    f=pd.read_csv(src/'archive'/(name+'.csv.gz'))
