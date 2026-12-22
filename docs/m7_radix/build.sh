@@ -11,6 +11,9 @@ cmp "$b/budget.hpp" ../m4_budget/budget.hpp
 python3 instrument.py "$b"
 if test "$1" = build;then
  python3 radix.py "$b"
+ cp ../m4_balance/test.cpp "$b/quota.cpp"
+ g++ -std=c++17 -O3 -I"$b" "$b/quota.cpp" -o "$b/quota"
+ "$b/quota"
  g++ -std=c++17 -O3 -I"$b" test.cpp -o "$b/test"
  "$b/test"
 fi
