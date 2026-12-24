@@ -1,0 +1,20 @@
+start /home/jian/classic_hdl_ws/run/smoke/east_HDL
+done 20 99012.5 405.1247945
+start /home/jian/classic_hdl_ws/run/smoke/west_HDL
+done 20 98333.85 614.82575
+start /home/jian/classic_hdl_ws/run/smoke/east_H0c
+max position delta 0.0
+done 20 99012.5 43.7003605
+start /home/jian/classic_hdl_ws/run/smoke/west_H0c
+max position delta 0.0
+done 20 98333.85 43.816264000000004
+start /home/jian/classic_hdl_ws/run/full/east_HDL
+done 2390 81031.93054393305 78.76242999999998
+start /home/jian/classic_hdl_ws/run/full/west_HDL
+done 1770 87037.16271186441 98.17777699999999
+start /home/jian/classic_hdl_ws/run/full/east_H0c
+max position delta 0.0
+done 2390 81031.93054393305 34.035706
+start /home/jian/classic_hdl_ws/run/full/west_H0c
+max position delta 0.0
+done 1770 87037.16271186441 36.004689

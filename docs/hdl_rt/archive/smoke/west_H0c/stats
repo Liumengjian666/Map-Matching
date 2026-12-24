@@ -1,0 +1,2 @@
+points,occupied,legal,flat,single,sparse,eligible,parents,children,coarse_pts,fine_pts,volume,angle_deg,offset_m,moment_error,build_ms,index_bytes
+1509900,149889,92350,53243,45,38668,394,92350,0,1361308,0,24188701.62286452,0,0,1.18016945402336e-15,372.4263850599527,26214400

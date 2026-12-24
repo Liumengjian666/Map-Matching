@@ -1,0 +1,9 @@
+east H0c maximum replay difference (m) 0.0
+west H0c maximum replay difference (m) 0.0
+direction baseline  noninferior  gain  new_events  cost    ate_pct  along_pct    rpe_pct  core_median_pct  core_p95_pct
+     east      HDL         True  True           0  True -97.656906 -98.486346 -94.679639       -60.747692    -89.907425
+     east        A         True  True           0  True -22.055946 -31.265013 -14.801690       -71.219975    -86.263531
+     east  H0c_raw         True  True           0 False -94.224469 -96.262073 -81.367979         9.447414    -19.863503
+     west      HDL         True  True           0  True -99.071715 -99.199816 -96.895512       -67.235084    -92.036886
+     west        A         True  True           0  True -89.378202 -90.834020 -55.758782       -75.766480    -85.959941
+     west  H0c_raw         True  True           0 False -98.524339 -98.728131 -93.471136        -0.348222    -38.946502
