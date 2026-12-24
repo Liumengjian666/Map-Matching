@@ -58,7 +58,7 @@ assert len(scans)==len(ids)==meta['n']
 if mode=='smoke':scans=scans[:20]
 log=open(out/'frames.csv','x',buffering=1);fix=open(out/'fixes.csv','x',buffering=1)
 cols=lambda s:','.join(s+str(j) for j in range(16))
-print('i,mid,end,raw,kept,imu,imu_age_ms,n,used,tree,localized,fix_i,io_ms,local_ms,active_ms,delay_ms,queue_ms,elapsed,'+cols('o')+','+cols('m'),file=log)
+print('i,mid,end,raw,kept,imu,imu_age_ms,n,down,used,tree,localized,fix_i,io_ms,local_ms,active_ms,delay_ms,queue_ms,elapsed,'+cols('o')+','+cols('m'),file=log)
 print('i,start,finish,ms,map_points,coarse_fitness,fitness,accepted,'+cols('m'),file=fix)
 future=None;ready=-1;last=-1;nf=0
 def apply():
@@ -83,7 +83,10 @@ for i,(mid,name) in enumerate(scans):
  beg=mid/1e9+float(side['dt'].min())
  end=round((beg+float(pts[-1,4])*.001)*1e9)
  stop=ts.searchsorted(end,side='right')
- meas=imu[offset:stop];offset=stop
+ meas=imu[offset:stop];offset=stop;real_count=len(meas)
+ if not real_count:
+  assert stop>0
+  meas=imu[stop-1:stop].copy();meas[0,0]=end*1e-9
  report=np.zeros(19);world=np.empty((len(pts),3),'f4')
  t0=now();n=step(beg,len(pts),pts.ctypes.data,len(meas),meas.ctypes.data,report.ctypes.data,world.ctypes.data)
  local=now()-t0
@@ -94,7 +97,7 @@ for i,(mid,name) in enumerate(scans):
   if future and future.done():apply()
   if future is None and now()>=ready and (last>=0 or ready<0):future=pool.submit(correct,i,world,od.copy(),T.copy())
  finish=now()
- print(i,mid,end,len(raw),len(pts),len(meas),(end-ts[stop-1])/1e6,n,*report[16:],int(last>=0 and n>0),last,1000*(io-start),1000*local,1000*(finish-start),1000*(finish-due),1000*(start-due),finish-origin,*od.ravel(),*T.ravel(),file=log,sep=',')
+ print(i,mid,end,len(raw),len(pts),real_count,(end-ts[stop-1])/1e6,n,*report[16:],int(last>=0 and n>0),last,1000*(io-start),1000*local,1000*(finish-start),1000*(finish-due),1000*(start-due),finish-origin,*od.ravel(),*T.ravel(),file=log,sep=',')
  if not i%200:print(i,n,nf,finish-origin,flush=True)
  if ready>=0 and last<0:break
 if future:apply()
