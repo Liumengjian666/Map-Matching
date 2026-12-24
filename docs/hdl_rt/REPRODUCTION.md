@@ -14,3 +14,9 @@
 
     cd /home/jian/classic_hdl_ws/docs/hdl_rt
     sha256sum -c ARCHIVE.sha256
+
+附加同帧计时与图在 score.py 后执行：
+
+    python3 -B control.py
+
+archive 中 *_raw 为历史未补偿分支，A 为历史补偿分支，H0c 与 HDL 为本批。H0c 无控制台输出，空日志未上传。完整重新运行与历史结果的最后几位及耗时可能随线程调度和硬件变化。
