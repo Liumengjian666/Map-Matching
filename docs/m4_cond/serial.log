@@ -1,0 +1,12 @@
+START /home/jian/m4_cond_ws/run/fixed/east_Cond
+PASS /home/jian/m4_cond_ws/run/fixed/east_Cond
+START /home/jian/m4_cond_ws/run/fixed/west_Cond
+PASS /home/jian/m4_cond_ws/run/fixed/west_Cond
+START /home/jian/m4_cond_ws/run/smoke/east_Cond
+PASS /home/jian/m4_cond_ws/run/smoke/east_Cond
+START /home/jian/m4_cond_ws/run/smoke/west_Cond
+PASS /home/jian/m4_cond_ws/run/smoke/west_Cond
+START /home/jian/m4_cond_ws/run/full/east_Cond
+PASS /home/jian/m4_cond_ws/run/full/east_Cond
+START /home/jian/m4_cond_ws/run/full/west_Cond
+PASS /home/jian/m4_cond_ws/run/full/west_Cond
