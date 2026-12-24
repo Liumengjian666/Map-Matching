@@ -5,7 +5,6 @@ import numpy as np,pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-sys.path.insert(0,str(Path('../m8_full').resolve()))
 from evaluate import losses,nearest,read_reference,Rotation
 root=Path('../../run').resolve()
 hist=Path.home()/'m4_deskew_ws/run'
