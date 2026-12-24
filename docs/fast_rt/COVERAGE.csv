@@ -1,0 +1,3 @@
+direction,empty_groups,queue_over100ms,delay_over100ms,end_queue_ms,rejected,longest_reject,max_applied_age_s,last_accept_source,end_age_s,max_accept_or_end_interval_s,end_error,local_frames
+east,5,119,248,0.1544388942420482,38,36,99.941528,1428,99.941528,99.49346451205204,164.95223063409682,2388
+west,6,27,121,0.0968270469456911,39,29,73.237915,1065,73.237915,72.87973703304304,324.8056732286925,1768
