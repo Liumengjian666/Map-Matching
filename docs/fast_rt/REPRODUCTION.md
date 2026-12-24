@@ -11,6 +11,8 @@
     bash run.sh smoke
     bash run.sh full
     python3 -B score.py
+    python3 -B exposure.py
+    bash pack.sh
 
 正式前检查每洞首20帧、真实 IMU、首次地图匹配比例>0.95；不能据误差重新运行。初始冒烟用 b2a05277b，日志表头原漏 down，解析仅补列名，不改行。当前代码已补。全程 c33e099b9，按记录时间1倍供数，异步调度、点树重建与 CPU 竞争会使修正帧序列不同；回读归档可精确复算，无需再跑。原始运行无ROS通信、可视化与传感器硬件。
 
@@ -19,6 +21,8 @@
     sha256sum -c ARCHIVE.sha256
     mkdir -p ../../run
     cp -r archive/full ../../run/
+    gzip -dk ../../run/full/*/frames.csv.gz
     python3 -B score.py
+    python3 -B exposure.py
 
 对照轨迹取同分支 ../hdl_rt/archive；真值仅读取本机旧数据，未入 replay.py。frames.csv 中 o0–o15 为局部状态、m0–m15 为本次输出可用的全局变换（行主序），localized=0 时不可直接使用。fixes.csv 是每轮真实试探，accepted 为是否发布。archive 下 east/west.csv.gz 带共同误差与原始末端位置；原始扫描 PCD 与点时不上传。
