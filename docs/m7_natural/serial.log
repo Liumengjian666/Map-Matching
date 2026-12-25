@@ -1,0 +1,12 @@
+START /home/jian/m7_natural_ws/run/full/east_U7
+PASS full east_U7 2390
+START /home/jian/m7_natural_ws/run/full/west_U7
+PASS full west_U7 1770
+START /home/jian/m7_natural_ws/run/full/east_U19
+PASS full east_U19 2390
+START /home/jian/m7_natural_ws/run/full/west_U19
+PASS full west_U19 1770
+START /home/jian/m7_natural_ws/run/full/east_U31
+PASS full east_U31 2390
+START /home/jian/m7_natural_ws/run/full/west_U31
+PASS full west_U31 1770

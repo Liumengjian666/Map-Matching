@@ -1,0 +1,16 @@
+START /home/jian/m7_natural_ws/run/fixed/east_U7
+PASS fixed east_U7 3
+START /home/jian/m7_natural_ws/run/fixed/west_U7
+PASS fixed west_U7 3
+START /home/jian/m7_natural_ws/run/smoke/east_U7
+PASS smoke east_U7 20
+START /home/jian/m7_natural_ws/run/smoke/west_U7
+PASS smoke west_U7 20
+START /home/jian/m7_natural_ws/run/smoke/east_U19
+PASS smoke east_U19 20
+START /home/jian/m7_natural_ws/run/smoke/west_U19
+PASS smoke west_U19 20
+START /home/jian/m7_natural_ws/run/smoke/east_U31
+PASS smoke east_U31 20
+START /home/jian/m7_natural_ws/run/smoke/west_U31
+PASS smoke west_U31 20
