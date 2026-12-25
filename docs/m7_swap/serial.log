@@ -1,0 +1,28 @@
+START /home/jian/m7_swap_ws/run/full/east_Full
+PASS full east_Full 2744
+START /home/jian/m7_swap_ws/run/full/west_Full
+PASS full west_Full 1627
+START /home/jian/m7_swap_ws/run/full/east_H7
+PASS full east_H7 2744
+START /home/jian/m7_swap_ws/run/full/west_H7
+PASS full west_H7 1627
+START /home/jian/m7_swap_ws/run/full/east_U7
+PASS full east_U7 2744
+START /home/jian/m7_swap_ws/run/full/west_U7
+PASS full west_U7 1627
+START /home/jian/m7_swap_ws/run/full/east_U19
+PASS full east_U19 2744
+START /home/jian/m7_swap_ws/run/full/west_U19
+PASS full west_U19 1627
+START /home/jian/m7_swap_ws/run/full/east_H19
+PASS full east_H19 2744
+START /home/jian/m7_swap_ws/run/full/west_H19
+PASS full west_H19 1627
+START /home/jian/m7_swap_ws/run/full/east_H31
+PASS full east_H31 2744
+START /home/jian/m7_swap_ws/run/full/west_H31
+PASS full west_H31 1627
+START /home/jian/m7_swap_ws/run/full/east_U31
+PASS full east_U31 2744
+START /home/jian/m7_swap_ws/run/full/west_U31
+PASS full west_U31 1627
