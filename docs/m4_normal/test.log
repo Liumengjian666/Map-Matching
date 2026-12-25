@@ -1,0 +1,12 @@
+START /home/jian/m4_height_ctrl_ws/run/fixed/east_Gate
+PASS /home/jian/m4_height_ctrl_ws/run/fixed/east_Gate
+START /home/jian/m4_height_ctrl_ws/run/fixed/west_Gate
+PASS /home/jian/m4_height_ctrl_ws/run/fixed/west_Gate
+START /home/jian/m4_height_ctrl_ws/run/fixed/east_Flat
+PASS /home/jian/m4_height_ctrl_ws/run/fixed/east_Flat
+START /home/jian/m4_height_ctrl_ws/run/fixed/west_Flat
+PASS /home/jian/m4_height_ctrl_ws/run/fixed/west_Flat
+START /home/jian/m4_height_ctrl_ws/run/smoke/east_Flat
+PASS /home/jian/m4_height_ctrl_ws/run/smoke/east_Flat
+START /home/jian/m4_height_ctrl_ws/run/smoke/west_Flat
+PASS /home/jian/m4_height_ctrl_ws/run/smoke/west_Flat

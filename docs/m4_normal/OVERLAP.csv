@@ -1,0 +1,4 @@
+direction,scope,n,gate,flat,overlap,gate_only,flat_only,gate_fine,flat_fine,flat_exposed,both_fine
+east,all,2390,402,402,402,0,0,402,402,402,402
+west,all,1770,573,574,573,0,1,561,562,564,561
+west,A_event,209,209,209,209,0,0,209,209,209,209
