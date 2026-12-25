@@ -17,3 +17,4 @@
 复用[分层和均匀选择合同](../m7_swap/MATH_AND_SOURCE.md)、[原始格分箱与排序](../m7_radix/MATH_AND_SOURCE.md)及[点时补偿原文与实现](../m7_early/MATH_AND_SOURCE.md)。run.py设置UNIFORM_SWAP，沿用第94节build.sh中selectSwap、half64::select。对每帧N个0.1米质心组的编号、种子、帧号计算固定散列，取最小floor(N/2)项，保持原序。先确定组号，仅对选中组的原始成员按原点时补偿。当点池与预测相同时，提前选择不改变组成员，组内浮点累加次序可造成微小差异，经闭环传播后不要求轨迹逐位一致。后端保持统一1米H0c归一化高斯混合、250点守卫、至多一次UKF更新。全点与本次mix.o均为0e3c00f1b07a1502c9e8b41ed6a528f277903fe40bf8b405b8735a943ee236d4。
 
 score.py复用原m4_rt评价。轨迹位置差投影到建图首末水平轴，以有符号差的均方根评价纵向；1秒相对误差在各自起点坐标下比较平移，时间误差≤60毫秒。位置误差超过0.5米且持续至少1秒才记严重事件，间隔超过0.2秒切断。原生A事件掩码仅作事后评价，绝不反馈定位。COMPARISON中H为历史分层、Full为历史全点，U为本次。archive含完整轨迹与三矩阵，RECEIPTS含资源、短窗及日志。正式段group_ok和max_xyz不作证据。
+评分后运行 python3 -B compare.py 可复核历史同点号与分层差异。远端评分a8d61769e，数据d187dbaf8。
