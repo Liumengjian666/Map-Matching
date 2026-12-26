@@ -91,6 +91,32 @@ for k in pairs:
    part=f[w]; item=dict(direction=k,arm=arm,subset=region,n=len(part),along_sse=(part.along_m**2).sum(),along_rmse=rms(part.along_m),mean_hits=part.hits.mean(),no_update=sum(part.valid==0))
    if 'replaced' in part:
     use=part[part.replaced>0]
-    item.update(active=len(use),fine_hit_frames=(use.fine>0).sum(),mean_mass_per_input_active=use.mass.sum()/use.points.sum(),no_move_active=(use.start==use.end).sum(),median_iter_active=use['iter'].median(),core_active=use.core_ms.median())
+    item.update(active=len(use),fine_hit_frames=(use.fine>0).sum(),mean_mass_per_input_active=(use.mass.sum()/use.points.sum() if len(use) else None),no_move_active=(use.start==use.end).sum(),median_iter_active=use['iter'].median(),core_active=use.core_ms.median())
    audit.append(item)
 pd.DataFrame(audit).to_csv('SEGMENT_DETAIL.csv',index=False)
+# Failure accounting, shared time axis, never used by the tracker
+details=[];times=[]
+fig,axes=plt.subplots(3,1,figsize=(11,8),sharex=True,layout='constrained')
+for k in pairs:
+ data={arm:pd.read_csv(folder/(k+'_'+arm+'.csv.gz')) for arm,folder in [('Smooth',dst),('Zero',dst),('H0c',Path('../m4_open/archive')),('Surface',hist/'archive')]}
+ first=lambda x: int(np.flatnonzero(x)[0]) if x.any() else len(x)
+ stop=min(min(first(f.event),first(f.valid==0)) for f in data.values())
+ for arm,f in data.items():
+  hit=first(f.event);lost=first(f.valid==0)
+  for desc,i in [('first_event',hit),('first_no_update',lost),('first_fine',first(f.fine>0)),('peak',f.error_m.idxmax()),('last',len(f)-1)]:
+   if i==len(f):continue
+   z=f.iloc[i]
+   details.append(dict(direction=k,arm=arm,mark=desc,frame=i,t=z.elapsed_s,error=z.error_m,along=z.along_m,hits=z.hits,points=z.points,valid=z.valid,fine=z.fine,it=z['iter'],at_event_updates=f.valid[f.event].sum(),event_n=f.event.sum()))
+  for scope,m in [('common_prefix',f.index<stop),('no_update',f.valid==0),('event_and_update',f.event&(f.valid==1))]:
+   if m.sum():times.append(dict(direction=k,arm=arm,scope=scope,n=m.sum(),**stats(f.core_ms[m])))
+  if k=='west':
+   axes[0].plot(f.elapsed_s,f.error_m,label=arm)
+   axes[1].plot(f.elapsed_s,f.hits/f.points,label=arm)
+   axes[2].plot(f.elapsed_s,f.core_ms,label=arm,alpha=.75,lw=.65)
+axes[0].set_yscale('log');axes[2].set_yscale('log')
+for a,title in zip(axes,['3D error (m)','Support fraction','Core (ms)']):
+ a.set_ylabel(title);a.grid(alpha=.2);a.legend(ncol=4);a.axvspan(88.66626,110.285888,color='red',alpha=.09)
+axes[2].set_xlabel('West / time (s)')
+fig.savefig('west.png',dpi=125)
+pd.DataFrame(details).to_csv('FAILURE_TIMELINE.csv',index=False)
+pd.DataFrame(times).to_csv('PAIRED_TIME.csv',index=False)

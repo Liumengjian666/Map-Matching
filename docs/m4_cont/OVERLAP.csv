@@ -1,0 +1,4 @@
+direction,scope,n,smooth,zero,overlap,smooth_only,zero_only
+east,all,2390,355,350,337,18,13
+west,all,1770,130,195,129,1,66
+west,A_event,209,0,15,0,0,15

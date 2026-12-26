@@ -1,0 +1,8 @@
+START /home/jian/m4_cont_ws/run/full/east_Smooth
+PASS /home/jian/m4_cont_ws/run/full/east_Smooth
+START /home/jian/m4_cont_ws/run/full/west_Smooth
+PASS /home/jian/m4_cont_ws/run/full/west_Smooth
+START /home/jian/m4_cont_ws/run/full/east_Zero
+PASS /home/jian/m4_cont_ws/run/full/east_Zero
+START /home/jian/m4_cont_ws/run/full/west_Zero
+PASS /home/jian/m4_cont_ws/run/full/west_Zero
