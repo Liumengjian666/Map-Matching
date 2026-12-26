@@ -1,0 +1,8 @@
+START /home/jian/hdl_deskew_ws/run/fixed/east_HDLc
+PASS fixed east 0
+START /home/jian/hdl_deskew_ws/run/fixed/west_HDLc
+PASS fixed west 0
+START /home/jian/hdl_deskew_ws/run/smoke/east_HDLc
+PASS east 20 99012.5 412.09521
+START /home/jian/hdl_deskew_ws/run/smoke/west_HDLc
+PASS west 20 98333.85 460.051674
