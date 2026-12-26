@@ -18,3 +18,7 @@ archive 中 csv.gz 为各帧轨迹、误差与运行数据，front.gz 为压缩�
     for p in archive/*.part00; do test -f "$p" || continue; f=${p%.part00}; cat "$f".part* > "$f"; gzip -t "$f"; done
 
 数据合同为Boreas Road Trip东14-28建图14-38定位、西14-44建图14-34定位。同日不同趟，已知初姿，使用原融合参考，已接触。参考只离线评分，未逐算法对齐。相对运动取1秒且时差容限60毫秒。三维超0.5米持续至少1秒，间隔大于0.2秒截断。保留惯性间隙及全部困难时刻，拒收与超差分列。西洞209帧仅解释。
+
+归因表由完整归档离线生成，不进入匹配或验收。
+
+    python3 -B attribution.py
