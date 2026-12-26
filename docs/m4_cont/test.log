@@ -1,0 +1,24 @@
+START /home/jian/m4_cont_ws/run/fixed/east_Off
+PASS /home/jian/m4_cont_ws/run/fixed/east_Off
+START /home/jian/m4_cont_ws/run/fixed/west_Off
+PASS /home/jian/m4_cont_ws/run/fixed/west_Off
+START /home/jian/m4_cont_ws/run/fixed/east_Smooth
+EXPOSURE east Smooth [[0, 0, 0, 0], [224, 6797, 6796, 24], [0, 0, 0, 0]]
+PASS /home/jian/m4_cont_ws/run/fixed/east_Smooth
+START /home/jian/m4_cont_ws/run/fixed/west_Smooth
+EXPOSURE west Smooth [[0, 0, 0, 0], [214, 7880, 7880, 24], [0, 0, 0, 0]]
+PASS /home/jian/m4_cont_ws/run/fixed/west_Smooth
+START /home/jian/m4_cont_ws/run/fixed/east_Zero
+EXPOSURE east Zero [[0, 0, 0, 0], [224, 6796, 6795, 24], [0, 0, 0, 0]]
+PASS /home/jian/m4_cont_ws/run/fixed/east_Zero
+START /home/jian/m4_cont_ws/run/fixed/west_Zero
+EXPOSURE west Zero [[0, 0, 0, 0], [214, 7885, 7885, 24], [0, 0, 0, 0]]
+PASS /home/jian/m4_cont_ws/run/fixed/west_Zero
+START /home/jian/m4_cont_ws/run/smoke/east_Smooth
+PASS /home/jian/m4_cont_ws/run/smoke/east_Smooth
+START /home/jian/m4_cont_ws/run/smoke/west_Smooth
+PASS /home/jian/m4_cont_ws/run/smoke/west_Smooth
+START /home/jian/m4_cont_ws/run/smoke/east_Zero
+PASS /home/jian/m4_cont_ws/run/smoke/east_Zero
+START /home/jian/m4_cont_ws/run/smoke/west_Zero
+PASS /home/jian/m4_cont_ws/run/smoke/west_Zero
