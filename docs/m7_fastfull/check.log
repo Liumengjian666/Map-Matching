@@ -1,0 +1,8 @@
+START /home/jian/m7_fastfull_ws/run/fixed/east_Fast
+PASS fixed east_Fast 3
+START /home/jian/m7_fastfull_ws/run/fixed/west_Fast
+PASS fixed west_Fast 3
+START /home/jian/m7_fastfull_ws/run/smoke/east_Fast
+PASS smoke east_Fast 20
+START /home/jian/m7_fastfull_ws/run/smoke/west_Fast
+PASS smoke west_Fast 20

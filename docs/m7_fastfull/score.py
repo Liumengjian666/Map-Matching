@@ -64,7 +64,7 @@ ok=bool(g[g.arm=='Fast'].qualified.all())
 win=[a for a in 'HUP' if ok and g[g.arm.str.startswith(a)].qualified.all()]
 print(data[['direction','arm','ate','rpe','along','front','match','core_median','core_p95','events']].round(5).to_string(index=False))
 print(g[g.arm=='Fast'].to_string(index=False))
-print(g[g.base=='Fast'].groupby(g.arm.str[0]).agg({'accuracy':'sum','timing':'sum','qualified':'sum','core_median':['min','max']}))
+print(g[g.base=='Fast'].astype({'timing':int}).groupby(g.arm.str[0]).agg({'accuracy':'sum','timing':'sum','qualified':'sum','core_median':['min','max']}))
 for table,name in [(data,'EXPERIMENT_RESULTS'),(g,'GATES'),(pd.DataFrame(cost),'RUNTIME_RESULTS'),(pd.DataFrame(event),'WEST_EVENT'),(pd.DataFrame(diff),'POSTERIOR_DELTA')]:table.to_csv(name+'.csv',index=False)
 Path('results.json').write_text(json.dumps(dict(fast_control=ok,qualified_methods=win,verdict='PASS' if win else 'FAIL',ROS1='NOT_RUN',Orin='NOT_RUN',gates=json.loads(g.to_json(orient='records'))),indent=2))
 fig,ax=plt.subplots(2,2,figsize=(13,7),layout='constrained')

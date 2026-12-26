@@ -1,0 +1,4 @@
+START /home/jian/m7_fastfull_ws/run/full/east_Fast
+PASS full east_Fast 2390
+START /home/jian/m7_fastfull_ws/run/full/west_Fast
+PASS full west_Fast 1770
