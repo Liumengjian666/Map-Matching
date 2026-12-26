@@ -1,0 +1,4 @@
+direction,scope,n,surface,plane,overlap,surface_only,plane_only
+east,all,2390,399,400,399,0,1
+west,all,1770,573,573,573,0,0
+west,A_event,209,209,209,209,0,0

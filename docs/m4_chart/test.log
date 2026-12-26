@@ -1,0 +1,24 @@
+START /home/jian/m4_chart_ws/run/fixed/east_Off
+PASS /home/jian/m4_chart_ws/run/fixed/east_Off
+START /home/jian/m4_chart_ws/run/fixed/west_Off
+PASS /home/jian/m4_chart_ws/run/fixed/west_Off
+START /home/jian/m4_chart_ws/run/fixed/east_Surface
+EXPOSURE east Surface [[0, 0, 0, 0], [224, 6836, 6836, 24], [0, 0, 0, 0]]
+PASS /home/jian/m4_chart_ws/run/fixed/east_Surface
+START /home/jian/m4_chart_ws/run/fixed/west_Surface
+EXPOSURE west Surface [[0, 0, 0, 0], [214, 7903, 7902, 24], [0, 0, 0, 0]]
+PASS /home/jian/m4_chart_ws/run/fixed/west_Surface
+START /home/jian/m4_chart_ws/run/fixed/east_Plane
+EXPOSURE east Plane [[0, 0, 0, 0], [224, 6860, 6860, 24], [0, 0, 0, 0]]
+PASS /home/jian/m4_chart_ws/run/fixed/east_Plane
+START /home/jian/m4_chart_ws/run/fixed/west_Plane
+EXPOSURE west Plane [[0, 0, 0, 0], [214, 7913, 7912, 24], [0, 0, 0, 0]]
+PASS /home/jian/m4_chart_ws/run/fixed/west_Plane
+START /home/jian/m4_chart_ws/run/smoke/east_Surface
+PASS /home/jian/m4_chart_ws/run/smoke/east_Surface
+START /home/jian/m4_chart_ws/run/smoke/west_Surface
+PASS /home/jian/m4_chart_ws/run/smoke/west_Surface
+START /home/jian/m4_chart_ws/run/smoke/east_Plane
+PASS /home/jian/m4_chart_ws/run/smoke/east_Plane
+START /home/jian/m4_chart_ws/run/smoke/west_Plane
+PASS /home/jian/m4_chart_ws/run/smoke/west_Plane

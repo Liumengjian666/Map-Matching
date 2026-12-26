@@ -1,0 +1,8 @@
+START /home/jian/m4_chart_ws/run/full/east_Surface
+PASS /home/jian/m4_chart_ws/run/full/east_Surface
+START /home/jian/m4_chart_ws/run/full/west_Surface
+PASS /home/jian/m4_chart_ws/run/full/west_Surface
+START /home/jian/m4_chart_ws/run/full/east_Plane
+PASS /home/jian/m4_chart_ws/run/full/east_Plane
+START /home/jian/m4_chart_ws/run/full/west_Plane
+PASS /home/jian/m4_chart_ws/run/full/west_Plane
