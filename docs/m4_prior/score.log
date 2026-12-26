@@ -1,0 +1,18 @@
+direction     arm    n      ate    along      rpe  events  duration  updates  core_median   core_p95  maximum  min_support    rss_mib  process_hz
+     east       A 2390 0.099576 0.072745 0.056043       0  0.000000     2390   100.468752 290.296678 0.417843     0.895189 439.273438    7.667383
+     east     H0c 2390 0.077614 0.050001 0.047748       0  0.000000     2390    29.446273  41.428200 0.486642     0.895078 325.171875   27.729435
+     east Uniform 2390 0.077511 0.050026 0.047694       0  0.000000     2390    27.851860  38.415655 0.479941     0.895078 323.179688   29.096664
+     west       A 1770 0.603965 0.601273 0.128980       1 21.619628     1770   125.132719 277.660925 2.347282     0.905646 397.675781    6.637417
+     west     H0c 1770 0.064152 0.055113 0.057062       0  0.000000     1770    31.641747  41.769659 0.481458     0.904723 284.960938   25.884762
+     west Uniform 1770 0.063854 0.054674 0.057216       0  0.000000     1770    30.166929  39.107462 0.486286     0.904554 283.875000   27.143076
+  direction     test     base  ...  accuracy  events_ok   cost
+0      east  Uniform      H0c  ...      True       True   True
+1      east      H0c  Uniform  ...      True       True  False
+2      west  Uniform      H0c  ...     False       True   True
+3      west      H0c  Uniform  ...     False       True  False
+
+[4 rows x 11 columns]
+       arm    n     along       ate      peak  min_support  updates
+0        A  209  1.739817  1.744913  2.347282     0.948289      209
+1      H0c  209  0.071437  0.076012  0.216882     0.950002      209
+2  Uniform  209  0.068286  0.073077  0.203848     0.949953      209

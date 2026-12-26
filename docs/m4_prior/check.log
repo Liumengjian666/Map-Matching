@@ -1,0 +1,12 @@
+START /home/jian/m4_prior_ws/run/fixed/east_Full
+PASS /home/jian/m4_prior_ws/run/fixed/east_Full
+START /home/jian/m4_prior_ws/run/fixed/west_Full
+PASS /home/jian/m4_prior_ws/run/fixed/west_Full
+START /home/jian/m4_prior_ws/run/fixed/east_Uniform
+PASS /home/jian/m4_prior_ws/run/fixed/east_Uniform
+START /home/jian/m4_prior_ws/run/fixed/west_Uniform
+PASS /home/jian/m4_prior_ws/run/fixed/west_Uniform
+START /home/jian/m4_prior_ws/run/smoke/east_Uniform
+PASS /home/jian/m4_prior_ws/run/smoke/east_Uniform
+START /home/jian/m4_prior_ws/run/smoke/west_Uniform
+PASS /home/jian/m4_prior_ws/run/smoke/west_Uniform
