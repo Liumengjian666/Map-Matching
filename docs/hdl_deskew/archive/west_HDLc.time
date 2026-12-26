@@ -1,0 +1,23 @@
+	Command being timed: "/home/jian/hdl_deskew_ws/run/hdl /home/jian/m4_deskew_ws/run/west 1770 /home/jian/hdl_deskew_ws/run/full/west_HDLc"
+	User time (seconds): 1305.48
+	System time (seconds): 7.18
+	Percent of CPU this job got: 614%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:33.59
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 344804
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 41395
+	Minor (reclaiming a frame) page faults: 1691155
+	Voluntary context switches: 38331
+	Involuntary context switches: 137804
+	Swaps: 0
+	File system inputs: 13882744
+	File system outputs: 3344
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

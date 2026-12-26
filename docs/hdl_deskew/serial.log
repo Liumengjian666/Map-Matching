@@ -1,0 +1,6 @@
+START /home/jian/hdl_deskew_ws/run/full/east_HDLc
+prefix max m 0.0
+PASS east 2390 81031.93054393305 75.850098
+START /home/jian/hdl_deskew_ws/run/full/west_HDLc
+prefix max m 0.0
+PASS west 1770 87037.16271186441 91.26977400000001

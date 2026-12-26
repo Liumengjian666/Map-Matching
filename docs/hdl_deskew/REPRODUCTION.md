@@ -12,3 +12,4 @@
     python3 -B score.py
 
 archive 下 HDLc.csv.gz 为完整时标轨迹，motion.csv.gz 为各扫描校正前的状态和补偿记录。原HDL、H0c、A完整误差与轨迹在 ../hdl_rt/archive。离线评分用既有本机历史原始输出并逐帧对照旧归档。固定帧与冒烟日志另存。仅离线对照，不含ROS1消息链或Orin实机。
+    python3 -B compare.py
