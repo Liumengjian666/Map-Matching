@@ -1,0 +1,24 @@
+START /home/jian/m1_centroid_ws/run/fixed/east_P7
+PASS fixed east_P7 3
+START /home/jian/m1_centroid_ws/run/fixed/west_P7
+PASS fixed west_P7 3
+START /home/jian/m1_centroid_ws/run/fixed/east_P19
+PASS fixed east_P19 3
+START /home/jian/m1_centroid_ws/run/fixed/west_P19
+PASS fixed west_P19 3
+START /home/jian/m1_centroid_ws/run/fixed/east_P31
+PASS fixed east_P31 3
+START /home/jian/m1_centroid_ws/run/fixed/west_P31
+PASS fixed west_P31 3
+START /home/jian/m1_centroid_ws/run/smoke/east_P7
+PASS smoke east_P7 20
+START /home/jian/m1_centroid_ws/run/smoke/west_P7
+PASS smoke west_P7 20
+START /home/jian/m1_centroid_ws/run/smoke/east_P19
+PASS smoke east_P19 20
+START /home/jian/m1_centroid_ws/run/smoke/west_P19
+PASS smoke west_P19 20
+START /home/jian/m1_centroid_ws/run/smoke/east_P31
+PASS smoke east_P31 20
+START /home/jian/m1_centroid_ws/run/smoke/west_P31
+PASS smoke west_P31 20

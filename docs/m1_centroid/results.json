@@ -1,0 +1,25 @@
+{
+  "verdict": "FAIL",
+  "main": false,
+  "mechanism": true,
+  "centroid_gain": 0.3232862253688735,
+  "worst_excess": {
+    "P": 0.06151456807764166,
+    "H": 0.05472995858982421,
+    "U": 0.18133744726814194
+  },
+  "competition": {
+    "H": false,
+    "U": false
+  },
+  "events": {
+    "east_P7": [],
+    "east_P19": [],
+    "east_P31": [],
+    "west_P7": [],
+    "west_P19": [],
+    "west_P31": []
+  },
+  "ROS1": "NOT_RUN",
+  "Orin": "NOT_RUN"
+}

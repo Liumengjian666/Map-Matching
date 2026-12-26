@@ -1,0 +1,12 @@
+START /home/jian/m1_centroid_ws/run/full/east_P7
+PASS full east_P7 2390
+START /home/jian/m1_centroid_ws/run/full/west_P7
+PASS full west_P7 1770
+START /home/jian/m1_centroid_ws/run/full/east_P19
+PASS full east_P19 2390
+START /home/jian/m1_centroid_ws/run/full/west_P19
+PASS full west_P19 1770
+START /home/jian/m1_centroid_ws/run/full/east_P31
+PASS full east_P31 2390
+START /home/jian/m1_centroid_ws/run/full/west_P31
+PASS full west_P31 1770

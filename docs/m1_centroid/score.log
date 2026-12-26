@@ -1,0 +1,10 @@
+H 0.12913645791205575
+P 0.08738841987616083
+{'verdict': 'FAIL', 'main': False, 'mechanism': True, 'centroid_gain': 0.3232862253688735, 'worst_excess': {'P': 0.06151456807764166, 'H': 0.05472995858982421, 'U': 0.18133744726814194}, 'competition': {'H': False, 'U': False}, 'events': {'east_P7': [], 'east_P19': [], 'east_P31': [], 'west_P7': [], 'west_P19': [], 'west_P31': []}, 'ROS1': 'NOT_RUN', 'Orin': 'NOT_RUN'}
+direction arm      ate    along      rpe  core_median  core_p95        H       U  accuracy  events_ok  cost  half
+     east  P7  0.00248  0.00622  0.01183     -0.42788  -0.41564 -0.03416 0.07459      True       True  True  True
+     east P19  0.05245  0.03111  0.12429     -0.41975  -0.41065  0.01108 0.14303     False       True  True  True
+     east P31 -0.01121 -0.02757 -0.01668     -0.42214  -0.41330 -0.03747 0.12838      True       True  True  True
+     west  P7  0.04578  0.06151  0.05150     -0.42008  -0.41685 -0.00368 0.06522     False       True  True  True
+     west P19 -0.01287 -0.01773 -0.01600     -0.41534  -0.41494 -0.01900 0.09593      True       True  True  True
+     west P31 -0.00024  0.00014  0.00905     -0.41509  -0.41461 -0.03229 0.11090      True       True  True  True
