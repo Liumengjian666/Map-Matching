@@ -1,0 +1,8 @@
+/home/jian/m3_tangent_rt_ws/run/east.bin: 成功
+Traceback (most recent call last):
+  File "raw.py", line 24, in <module>
+    np.ascontiguousarray(np.c_[a,b.astype('f4').astype(float),np.full(len(a),j)]).tofile(sys.stdout.buffer)
+OSError: obtaining file position failed
+bind: bind.cpp:42: int main(int, char**): Assertion `cin.eof()&&cin.gcount()==0&&total==stol(argv[3])' failed.
+bind.sh：行 6: 821388 退出 1                python3 -B raw.py "$k"
+     821389 已放弃               （核心已转储） | "$b/bind" "$x" "../../run/$k.cells" "$n"
