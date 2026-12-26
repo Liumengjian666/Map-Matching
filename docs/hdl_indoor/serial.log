@@ -1,0 +1,15 @@
+START full FusionPortable
+prefix max m 0.0
+PASS FusionPortable 5726 17883.760915123996 51.828320500000004
+START full east
+prefix max m 0.0
+PASS east 169 10299.887573964497 26.021395
+START full west
+prefix max m 0.0
+PASS west 389 10810.809768637531 45.00914
+START full turn
+prefix max m 0.0
+PASS turn 119 9218.235294117647 37.063003
+START full Slippage
+prefix max m 0.0
+PASS Slippage 910 10875.552747252746 41.343027
